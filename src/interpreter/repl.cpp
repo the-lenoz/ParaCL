@@ -66,8 +66,8 @@ void ReplFsm::Greet() {
 
   fmt::print(lang_style, "ParaCL\n");
   fmt::print(greeting_style, "Type \"{}\" {}",
-            fmt::styled("Ctrl+D", command_style),
-            fmt::styled("to quit.\n", greeting_style));
+             fmt::styled("Ctrl+D", command_style),
+             fmt::styled("to quit.\n", greeting_style));
 }
 
 void ReplFsm::Invite() {
@@ -159,7 +159,6 @@ MachineState ReplFsm::ParseCommand(YY::Driver& drv) {
 }
 
 int REPL(const ReplFlags& repl_flags) {
-
   ReplFsm repl_fsm{repl_flags};
   repl_fsm.ExecuteState();
 
