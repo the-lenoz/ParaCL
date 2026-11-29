@@ -11,7 +11,7 @@ DEFAULT_MAX_TIME = 1
 
 def run_interpreter_file_mode(bin, argv, input, timeout = DEFAULT_MAX_TIME):
     try:
-        child = pexpect.spawn(bin + " ".join(str(x) for x in argv),
+        child = pexpect.spawn(bin + " " + " ".join(str(x) for x in argv),
                               timeout = timeout, echo=True, encoding='utf-8')
         child.sendline(str(input))
         output = child.read()

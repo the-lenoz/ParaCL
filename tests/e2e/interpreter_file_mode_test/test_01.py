@@ -1,2 +1,0 @@
-import interpreter_file_mode_test
-
