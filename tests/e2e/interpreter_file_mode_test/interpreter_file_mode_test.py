@@ -1,23 +1,23 @@
-import subprocess
-import pytest
+import pexpect
+from enum import Enum, auto
 
-"""
-Takes binary file of executor, file, and cin input in order
 
-Returns a list with this order
-    [stdout, stderr, return_code]
-"""
-def run_interpreter(bin, argv, cin):
-    return_value = [None, None, 0]
+class ReturnState(Enum):
+    OK = auto()
+    TIMEOUT = auto()
+
+# this param need for max waiting time
+DEFAULT_MAX_TIME = 1
+
+def run_interpreter_file_mode(bin, argv, input, timeout = DEFAULT_MAX_TIME):
     try:
-        subprocess.run([bin].extend(argv),
-                        stdout=subprocess.PIPE,
-                        stdin=subprocess.PIPE,
-                        Text=True,
-                        check=True)
+        child = pexpect.spawn(bin + " ".join(str(x) for x in argv),
+                              timeout = timeout, echo=True, encoding='utf-8')
+        child.sendline(str(input))
+        output = child.read()
+        child.close()
 
-        for test_in in cin:
-            
-    except subprocess.CalledProcessError as e:
-        return_value[2] = e.returncode
+        return ReturnState.OK, child.exitstatus, output
 
+    except pexpect.TIMEOUT:
+        return ReturnState.TIMEOUT, None, None
