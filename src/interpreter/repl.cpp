@@ -68,11 +68,9 @@ void ReplFsm::Greet() {
                         fmt::fg(fmt::color::gray));
 
   fmt::print(lang_style, "ParaCL\n");
-  fmt::print(greeting_style, "Type \"{}\" {} \"{}\" {}",
-            fmt::styled("--help", command_style),
-            fmt::styled("for more information, or", greeting_style),
+  fmt::print(greeting_style, "Type \"{}\" {}",
             fmt::styled("Ctrl+D", command_style),
-            fmt::styled(" to quit.\n", greeting_style));
+            fmt::styled("to quit.\n", greeting_style));
 }
 
 void ReplFsm::Invite() {
@@ -116,10 +114,13 @@ void ReplFsm::ExecuteCommand() try {
   }
 
   active_state_ = &ReplFsm::Invite;
-} catch (const exception::ParaCLException& e) {
+} catch (const exception::ParaCLError& e) {
   std::cout << e.what() << '\n';
-  e.Log();
+  exception::LogParaCLError(e.GetLocation());
   active_state_ = &ReplFsm::Invite;
+} catch (const std::ios_base::failure& e) {
+  std::cerr << e.what() << '\n';
+  std::cin.clear();
 }
 
 void ReplFsm::PrintInvitation(InviteLineType invite_line_type) {
@@ -158,6 +159,17 @@ MachineState ReplFsm::ParseCommand(YY::Driver& drv) {
   }
 
   return machine_state;
+}
+
+int REPL(const ReplFlags& repl_flags) {
+
+  ReplFsm repl_fsm{repl_flags};
+  repl_fsm.ExecuteState();
+
+  while (std::cin) {
+    repl_fsm.ExecuteState();
+  }
+  return 0;
 }
 } // namespace interpreter
 

@@ -27,7 +27,7 @@ export int ExecuteFile(const std::string& input_path) {
     for (auto& errcode : drv.GetErrorCodes())
       for (auto& err : drv.GetErrorsByCode(errcode))
         std::cerr << err.message << std::endl;
-    return -1;
+    return 1;
   }
 
   std::unique_ptr<ASTNode> root = drv.TakeAST();

@@ -1,38 +1,46 @@
 module;
 
-#include <exception>
+#include <stdexcept>
 #include <iostream>
 #include <source_location>
-#include <string>
+#include <utility>
 
 export module exceptions;
 
 namespace exception {
 
-export enum class ErrorCode {
-  kCorrect     = 0,
-  kZeroDiv     = 1,
-  kOpenStream  = 2,
-  kInputFlags  = 3,
-  kInputData   = 4
-};
+export void LogParaCLError(const std::source_location& location) {
+  std::cerr << "file: " << location.file_name()
+            << " (" << location.line() << " : " << location.column() << ")\n"
+            << "function: " << location.function_name() << '\n';
+}
 
-export class ParaCLException : public std::runtime_error {
+export class ParaCLError : public std::runtime_error {
  public:
-  explicit ParaCLException(const char* message, ErrorCode err_code)
-      : std::runtime_error(message), err_code_{err_code} {}
 
-  const ErrorCode& GetErrorCode() const noexcept { return err_code_; }
+  const std::source_location& GetLocation() const {
+    return location_;
+  };
 
-  void Log(const std::source_location location =
-               std::source_location::current()) const {
-
-    std::cout << "file: " << location.file_name()
-              << " (" << location.line() << " : " << location.column() << ")\n"
-              << "function: " << location.function_name();
-  }
+ protected:
+  ParaCLError(const char* message, std::source_location location)
+    : std::runtime_error(message), location_(std::move(location)) {}
 
  private:
-  ErrorCode err_code_;
+  std::source_location location_;
 };
-}  // namespace prog_error
+
+export class InterpError : public ParaCLError {
+ public:
+  explicit InterpError(const char* message, std::source_location location =
+                       std::source_location::current())
+    : ParaCLError(message, std::move(location)) {}
+};
+
+export class FileError : public ParaCLError {
+ public:
+  explicit FileError(const char* message, std::source_location location =
+                     std::source_location::current())
+    : ParaCLError(message, std::move(location)) {}
+};
+}  // namespace exception
