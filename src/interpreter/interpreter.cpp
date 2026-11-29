@@ -32,7 +32,8 @@ void InterpreterVisitor::VisitQuestionMarkNode(const QuestionMarkNode* node) {
     int next_symbol =
         std::cin.get();  // clean stream (after std::cin, delete '\n')
     if (next_symbol != EOF && next_symbol != '\n') {
-      throw exception::InterpError{"Incorrect input format!"};
+      throw exception::ParaCLException{"Incorrect input format!",
+                                       exception::ErrorCode::kInputData};
     }
   } catch (const std::ios_base::failure& e) {
     std::println(std::cerr, "{}, code: {}", e.what(), e.code().value());

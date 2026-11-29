@@ -9,11 +9,13 @@ export module exceptions;
 
 namespace exception {
 
-export void LogParaCLError(const std::source_location& location) {
-  std::cerr << "file: " << location.file_name() << " (" << location.line()
-            << " : " << location.column() << ")\n"
-            << "function: " << location.function_name() << '\n';
-}
+export enum class ErrorCode {
+  kCorrect = 0,
+  kZeroDiv = 1,
+  kOpenStream = 2,
+  kInputFlags = 3,
+  kInputData = 4
+};
 
 export class ParaCLError : public std::runtime_error {
  public:
@@ -23,16 +25,12 @@ export class ParaCLError : public std::runtime_error {
   ParaCLError(const char* message, std::source_location location)
       : std::runtime_error(message), location_(std::move(location)) {}
 
- private:
-  std::source_location location_;
-};
-
-export class InterpError : public ParaCLError {
- public:
-  explicit InterpError(const char* message, std::source_location location =
-                                                std::source_location::current())
-      : ParaCLError(message, std::move(location)) {}
-};
+  void Log(const std::source_location location =
+               std::source_location::current()) const {
+    std::cout << "file: " << location.file_name() << " (" << location.line()
+              << " : " << location.column() << ")\n"
+              << "function: " << location.function_name();
+  }
 
 export class FileError : public ParaCLError {
  public:

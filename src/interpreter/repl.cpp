@@ -65,9 +65,11 @@ void ReplFsm::Greet() {
       (repl_flags_.no_colors ? fmt::text_style() : fmt::fg(fmt::color::gray));
 
   fmt::print(lang_style, "ParaCL\n");
-  fmt::print(greeting_style, "Type \"{}\" {}",
+  fmt::print(greeting_style, "Type \"{}\" {} \"{}\" {}",
+             fmt::styled("--help", command_style),
+             fmt::styled("for more information, or", greeting_style),
              fmt::styled("Ctrl+D", command_style),
-             fmt::styled("to quit.\n", greeting_style));
+             fmt::styled(" to quit.\n", greeting_style));
 }
 
 void ReplFsm::Invite() {
@@ -156,15 +158,5 @@ MachineState ReplFsm::ParseCommand(YY::Driver& drv) {
   }
 
   return machine_state;
-}
-
-int REPL(const ReplFlags& repl_flags) {
-  ReplFsm repl_fsm{repl_flags};
-  repl_fsm.ExecuteState();
-
-  while (std::cin) {
-    repl_fsm.ExecuteState();
-  }
-  return 0;
 }
 }  // namespace interpreter

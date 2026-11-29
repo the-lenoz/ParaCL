@@ -27,8 +27,8 @@ int main(int argc, char** argv) try {
 
   int error_code = 0;
   if (input_file_numbers > 1) {
-    std::cerr << "You can choose only one input file!\n";
-    return 1;
+    throw exception::ParaCLException{"You can choose only one input file!",
+                                     exception::ErrorCode::kInputFlags};
   } else if (input_file_numbers == 1) {
     error_code = interpreter::ExecuteFile(input_path);
   } else {
