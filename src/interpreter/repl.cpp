@@ -1,9 +1,10 @@
 module;
 
 #include <fmt/color.h>
-#include <string>
-#include <sstream>
+
 #include <iostream>
+#include <sstream>
+#include <string>
 #include <utility>
 
 module repl;
@@ -11,7 +12,6 @@ module repl;
 namespace {
 
 std::istringstream CreateStream(std::string& command) {
-
   std::string line;
 
   std::getline(std::cin, line);
@@ -25,11 +25,10 @@ std::istringstream CreateStream(std::string& command) {
 }
 
 void DumpError(const YY::Driver& drv, YY::ParseErrorCode errcode) {
-
   for (auto& err : drv.GetErrorsByCode(errcode))
     std::cerr << err.message << std::endl;
 }
-} // namespace
+}  // namespace
 
 namespace interpreter {
 
@@ -52,27 +51,25 @@ void ReplFsm::Greet() {
   active_state_ = &ReplFsm::Invite;
 
   if (repl_flags_.quiet_output) {
-    return ;
+    return;
   }
 
-  auto command_style = (repl_flags_.no_colors ?
-                        fmt::text_style() :
-                        fmt::fg(fmt::color::yellow) | fmt::emphasis::bold);
+  auto command_style = (repl_flags_.no_colors ? fmt::text_style()
+                                              : fmt::fg(fmt::color::yellow) |
+                                                    fmt::emphasis::bold);
 
-  auto lang_style = (repl_flags_.no_colors ?
-                    fmt::text_style() :
-                    fmt::fg(fmt::color::green));
+  auto lang_style =
+      (repl_flags_.no_colors ? fmt::text_style() : fmt::fg(fmt::color::green));
 
-  auto greeting_style = (repl_flags_.no_colors ?
-                        fmt::text_style() :
-                        fmt::fg(fmt::color::gray));
+  auto greeting_style =
+      (repl_flags_.no_colors ? fmt::text_style() : fmt::fg(fmt::color::gray));
 
   fmt::print(lang_style, "ParaCL\n");
   fmt::print(greeting_style, "Type \"{}\" {} \"{}\" {}",
-            fmt::styled("--help", command_style),
-            fmt::styled("for more information, or", greeting_style),
-            fmt::styled("Ctrl+D", command_style),
-            fmt::styled(" to quit.\n", greeting_style));
+             fmt::styled("--help", command_style),
+             fmt::styled("for more information, or", greeting_style),
+             fmt::styled("Ctrl+D", command_style),
+             fmt::styled(" to quit.\n", greeting_style));
 }
 
 void ReplFsm::Invite() {
@@ -123,9 +120,9 @@ void ReplFsm::ExecuteCommand() try {
 }
 
 void ReplFsm::PrintInvitation(InviteLineType invite_line_type) {
-  auto invitation_style = (repl_flags_.no_colors ?
-                          fmt::text_style() :
-                          fmt::fg(fmt::color::purple) | fmt::emphasis::bold);
+  auto invitation_style = (repl_flags_.no_colors ? fmt::text_style()
+                                                 : fmt::fg(fmt::color::purple) |
+                                                       fmt::emphasis::bold);
 
   switch (invite_line_type) {
     case InviteLineType::kArrows:
@@ -140,7 +137,6 @@ void ReplFsm::PrintInvitation(InviteLineType invite_line_type) {
 }
 
 MachineState ReplFsm::ParseCommand(YY::Driver& drv) {
-
   MachineState machine_state = MachineState::kIntermediate;
 
   drv.Parse();
@@ -148,8 +144,9 @@ MachineState ReplFsm::ParseCommand(YY::Driver& drv) {
   if (drv.HasErrors()) {
     for (auto& errcode : drv.GetErrorCodes()) {
       if (errcode == YY::ParseErrorCode::UnexpectedEOF &&
-          ComparePriority(MachineState::kUnfinished, machine_state) == PrioritySystem::kHigher) {
-          machine_state = MachineState::kUnfinished;
+          ComparePriority(MachineState::kUnfinished, machine_state) ==
+              PrioritySystem::kHigher) {
+        machine_state = MachineState::kUnfinished;
       } else {
         DumpError(drv, errcode);
         machine_state = MachineState::kDead;
@@ -159,6 +156,4 @@ MachineState ReplFsm::ParseCommand(YY::Driver& drv) {
 
   return machine_state;
 }
-} // namespace interpreter
-
-
+}  // namespace interpreter

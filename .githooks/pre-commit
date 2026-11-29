@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if ! command -v clang-format >/dev/null 2>&1; then
+  echo 'pre-commit: clang-format не найден в PATH' >&2
+  exit 1
+fi
+
+cd "$(git rev-parse --show-toplevel)"
+tmp_dir=$(mktemp -d)
+trap 'rm -rf "$tmp_dir"' EXIT
+needs_update=0
+
+while IFS= read -r -d '' file; do
+  case "$file" in
+    *.c|*.cc|*.cpp|*.cxx|*.h|*.hh|*.hpp|*.hxx|*.cppm|*.ixx) ;;
+    *) continue ;;
+  esac
+
+  # Do not recreate files deleted from the working tree.
+  if [[ -f "$file" ]]; then
+    cp -- "$file" "$tmp_dir/before"
+    clang-format -i -- "$file"
+    if ! cmp -s -- "$tmp_dir/before" "$file"; then
+      printf 'Отформатирован: %s\n' "$file" >&2
+      needs_update=1
+    fi
+  fi
+
+  # Check the actual staged version, including partially staged files.
+  git show ":$file" > "$tmp_dir/staged"
+  clang-format --assume-filename="$file" < "$tmp_dir/staged" > "$tmp_dir/formatted"
+  if ! cmp -s -- "$tmp_dir/staged" "$tmp_dir/formatted"; then
+    printf 'В индексе требуется форматирование: %s\n' "$file" >&2
+    needs_update=1
+  fi
+done < <(git ls-files -z --cached)
+
+if (( needs_update )); then
+  echo 'pre-commit: проверьте изменения форматирования и добавьте нужные файлы в индекс.' >&2
+  exit 1
+fi
