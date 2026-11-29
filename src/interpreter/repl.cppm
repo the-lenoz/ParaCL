@@ -60,13 +60,5 @@ class ReplFsm {
   MachineState ParseCommand(YY::Driver& drv);
 };
 
-export int REPL(const ReplFlags& repl_flags) {
-  ReplFsm repl_fsm{repl_flags};
-  repl_fsm.ExecuteState();
-
-  while (std::cin) {
-    repl_fsm.ExecuteState();
-  }
-  return 0;
-}
-}  // namespace interpreter
+export int REPL(const ReplFlags& repl_flags);
+} // interpreter

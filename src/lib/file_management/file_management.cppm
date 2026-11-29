@@ -17,8 +17,7 @@ export class FileManager {
     std::ifstream file_stream(file_name);
 
     if (!file_stream.is_open()) {
-      throw exception::ParaCLException{"Error of opening stream!",
-                                       exception::ErrorCode::kZeroDiv};
+      throw exception::FileError{"Error of opening stream from file!"};
     }
 
     return file_stream;
