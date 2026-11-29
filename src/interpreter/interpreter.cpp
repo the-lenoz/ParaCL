@@ -3,8 +3,8 @@ module;
 #include <cassert>
 #include <cstdio>
 #include <iostream>
-#include <variant>
 #include <print>
+#include <variant>
 
 #include "AST.hpp"
 
@@ -29,13 +29,13 @@ void InterpreterVisitor::VisitQuestionMarkNode(const QuestionMarkNode* node) {
 
   try {
     std::cin >> val;
-    int next_symbol = std::cin.get();    // clean stream (after std::cin, delete '\n')
+    int next_symbol =
+        std::cin.get();  // clean stream (after std::cin, delete '\n')
     if (next_symbol != EOF && next_symbol != '\n') {
       throw exception::InterpError{"Incorrect input format!"};
     }
   } catch (const std::ios_base::failure& e) {
-    std::println(std::cerr, "{}, code: {}",
-                  e.what(), e.code().value());
+    std::println(std::cerr, "{}, code: {}", e.what(), e.code().value());
     std::cin.clear();
   }
   val_ = val;

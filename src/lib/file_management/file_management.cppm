@@ -1,7 +1,7 @@
 module;
 
-#include <string>
 #include <fstream>
+#include <string>
 
 export module file_management;
 
@@ -10,20 +10,19 @@ import exceptions;
 namespace file_manager {
 
 export class FileManager {
-  public:
-    FileManager() = default;
+ public:
+  FileManager() = default;
 
-    static std::ifstream OpenStream(const std::string& file_name) {
+  static std::ifstream OpenStream(const std::string& file_name) {
+    std::ifstream file_stream(file_name);
 
-      std::ifstream file_stream(file_name);
-
-      if (!file_stream.is_open()) {
-        throw exception::FileError{"Error of opening stream from file!"};
-      }
-
-      return file_stream;
+    if (!file_stream.is_open()) {
+      throw exception::FileError{"Error of opening stream from file!"};
     }
 
-  private:
+    return file_stream;
+  }
+
+ private:
 };
-} // file_manager
+}  // namespace file_manager
