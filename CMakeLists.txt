@@ -15,5 +15,6 @@ add_subdirectory(src)
 
 include(CTest)
 if(BUILD_TESTING)
+    list(PREPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
     add_subdirectory(tests)
 endif()
