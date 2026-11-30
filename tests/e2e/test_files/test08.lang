@@ -1,0 +1,10 @@
+// AI generated: print the results of all six comparisons for two inputs.
+left = ?;
+right = ?;
+
+print left == right;
+print left != right;
+print left < right;
+print left > right;
+print left <= right;
+print left >= right;

@@ -1,0 +1,13 @@
+// AI generated: check skipped loops and reinitialization of the inner counter.
+row = ?;
+width = ?;
+
+while (row > 0) {
+  column = width;
+  while (column > 0) {
+    print row * column;
+    column = column - 1;
+  }
+  row = row - 1;
+}
+print 0;

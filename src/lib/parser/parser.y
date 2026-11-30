@@ -157,7 +157,7 @@ expr:
 eq:		
   expr EQ arith {
     $$ = std::make_unique<EqNode>(std::move($1), std::move($3));
-  };
+  }
 neq:		
   expr NEQ arith {
     $$ = std::make_unique<NeqNode>(std::move($1), std::move($3));
