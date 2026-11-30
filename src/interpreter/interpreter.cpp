@@ -32,8 +32,7 @@ void InterpreterVisitor::VisitQuestionMarkNode(const QuestionMarkNode* node) {
     int next_symbol =
         std::cin.get();  // clean stream (after std::cin, delete '\n')
     if (next_symbol != EOF && next_symbol != '\n') {
-      throw exception::ParaCLException{"Incorrect input format!",
-                                       exception::ErrorCode::kInputData};
+      throw exception::InterpError{"Incorrect input format!"};
     }
   } catch (const std::ios_base::failure& e) {
     std::println(std::cerr, "{}, code: {}", e.what(), e.code().value());
@@ -111,8 +110,7 @@ void InterpreterVisitor::VisitDivNode(const DivNode* node) {
   int right_res = std::get<int>(Eval(right));
 
   if (right_res == 0) {
-    throw exception::ParaCLException{"Division by zero!",
-                                     exception::ErrorCode::kZeroDiv};
+    throw exception::InterpError{"Division by zero!"};
   }
 
   val_ = left_res / right_res;
