@@ -1,8 +1,8 @@
 module;
 
+#include <string>
 #include <fstream>
 #include <iostream>
-#include <string>
 
 #include "AST.hpp"
 
@@ -16,8 +16,8 @@ import dumper;
 namespace interpreter {
 
 export int ExecuteFile(const std::string& input_path) {
-  std::ifstream input_stream =
-      file_manager::FileManager::OpenStream(input_path);
+
+  std::ifstream input_stream = file_manager::FileManager::OpenStream(input_path);
 
   YY::Driver drv{input_stream};
 
@@ -38,4 +38,4 @@ export int ExecuteFile(const std::string& input_path) {
 
   return 0;
 }
-}  // namespace interpreter
+} // namespace interpreter
