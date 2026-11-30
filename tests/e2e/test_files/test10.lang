@@ -1,0 +1,2 @@
+// AI generated: check the evaluation order of three reads within one expression.
+print ? - ? * ?;

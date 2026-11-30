@@ -1,0 +1,3 @@
+// AI generated: trigger a runtime error by reading a zero divisor.
+divisor = ?;
+print 12 / divisor;

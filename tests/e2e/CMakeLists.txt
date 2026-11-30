@@ -1,13 +1,9 @@
 find_package(Pytest REQUIRED)
 
-include(Pytest.cmake)
-
 pytest_discover_tests(
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    LIBRARY_PATH_PREPEND
-        $<TARGET_FILE_DIR:MyLibrary>
-    PYTHON_PATH_PREPEND
-        $<TARGET_FILE_DIR:MyLibrary>
-    TRIM_FROM_NAME "^test_"
-    DEPENDS MyLibrary
+    paracl_e2e
+    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+    DEPENDS paracl
+    DISCOVERY_EXTRA_ARGS "--interpreter-bin=$<TARGET_FILE:paracl>"
+    EXTRA_ARGS "--interpreter-bin=$<TARGET_FILE:paracl>"
 )
