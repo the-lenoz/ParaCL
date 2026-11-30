@@ -39,7 +39,9 @@ int main(int argc, char** argv) try {
 } catch (const exception::ParaCLError& e) {
   std::cerr << e.what() << '\n';
   exception::LogParaCLError(e.GetLocation());
+  return 1;
 } catch (const std::ios_base::failure& e) {
   std::cerr << e.what() << '\n';
   std::cin.clear();
+  return 1;
 }
