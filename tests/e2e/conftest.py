@@ -8,4 +8,15 @@ def pytest_addoption(parser):
         required = True
     )
 
+@pytest.fixture
+def interpreter_bin(pytestconfig):
+    return pytestconfig.getoption("--interpreter-bin")
 
+
+@pytest.fixture
+def repl(interpreter_bin):
+    from e2e.common import Repl
+
+    session = Repl(interpreter_bin)
+    yield session
+    session.close()

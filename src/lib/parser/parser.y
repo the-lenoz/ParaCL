@@ -126,11 +126,6 @@ stmt:
     yyerrok;
     drv.RecoverError(YY::ParseErrorCode::BadStatement, @1,
                      "expected valid statement before ';'");
-  }
-  | error {
-    yyerrok;
-    drv.RecoverError(YY::ParseErrorCode::BadStatement, @1,
-                     "expected valid statement");
   };
 
 if:
