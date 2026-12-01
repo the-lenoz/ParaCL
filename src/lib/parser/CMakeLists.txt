@@ -1,6 +1,9 @@
 
 
 find_package(FLEX REQUIRED)
+if(NOT FLEX_INCLUDE_DIR OR NOT EXISTS "${FLEX_INCLUDE_DIR}/FlexLexer.h")
+    message(FATAL_ERROR "FlexLexer.h not found. Install the Flex development headers (libfl-dev on Ubuntu).")
+endif()
 find_package(BISON REQUIRED)
 
 set(GENERATED_DIR "${CMAKE_CURRENT_BINARY_DIR}/generated")

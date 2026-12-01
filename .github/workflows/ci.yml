@@ -15,7 +15,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang-18 clang-tools-18 g++-14 ninja-build flex bison libboost-graph-dev python3-pytest python3-pexpect
+          sudo apt-get install -y clang-18 clang-tools-18 g++-14 ninja-build flex libfl-dev bison libboost-graph-dev python3-pytest python3-pexpect
       - name: Configure
         run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_COMPILER=clang++-18 -DCMAKE_CXX_FLAGS=--gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/14 -DBUILD_TESTING=ON
       - name: Build
