@@ -6,7 +6,6 @@ module;
 #include <print>
 #include <variant>
 
-
 module interpreter;
 
 import parser;
@@ -22,7 +21,8 @@ IRV InterpreterVisitor::Eval(const paracl_parser::ASTNode* node) {
   return val_;
 }
 
-void InterpreterVisitor::VisitQuestionMarkNode(const paracl_parser::QuestionMarkNode* node) {
+void InterpreterVisitor::VisitQuestionMarkNode(
+    const paracl_parser::QuestionMarkNode* node) {
   assert(node);
   std::cin.exceptions(std::ios::badbit);
 
@@ -54,7 +54,8 @@ void InterpreterVisitor::VisitIntNode(const paracl_parser::IntNode* node) {
   val_ = node->GetValue();
 }
 
-void InterpreterVisitor::VisitParenExprNode(const paracl_parser::ParenExprNode* node) {
+void InterpreterVisitor::VisitParenExprNode(
+    const paracl_parser::ParenExprNode* node) {
   assert(node);
 
   const paracl_parser::ExprNode* expr_node = node->GetExprPtr();
@@ -63,7 +64,8 @@ void InterpreterVisitor::VisitParenExprNode(const paracl_parser::ParenExprNode* 
   expr_node->Accept(*this);
 }
 
-void InterpreterVisitor::VisitUnaryMinusNode(const paracl_parser::UnaryMinusNode* node) {
+void InterpreterVisitor::VisitUnaryMinusNode(
+    const paracl_parser::UnaryMinusNode* node) {
   assert(node);
 
   const paracl_parser::ExprNode* expr_node = node->GetAtomPtr();
@@ -74,7 +76,8 @@ void InterpreterVisitor::VisitUnaryMinusNode(const paracl_parser::UnaryMinusNode
   val_ = -std::get<int>(val_);
 }
 
-void InterpreterVisitor::VisitUnaryPlusNode(const paracl_parser::UnaryPlusNode* node) {
+void InterpreterVisitor::VisitUnaryPlusNode(
+    const paracl_parser::UnaryPlusNode* node) {
   assert(node);
 
   const paracl_parser::ExprNode* expr_node = node->GetAtomPtr();
@@ -243,7 +246,8 @@ void InterpreterVisitor::VisitBlockNode(const paracl_parser::BlockNode* node) {
   right->Accept(*this);
 }
 
-void InterpreterVisitor::VisitIfStmtNode(const paracl_parser::IfStmtNode* node) {
+void InterpreterVisitor::VisitIfStmtNode(
+    const paracl_parser::IfStmtNode* node) {
   assert(node);
 
   const paracl_parser::ExprNode* left = node->GetExprPtr();
@@ -256,7 +260,8 @@ void InterpreterVisitor::VisitIfStmtNode(const paracl_parser::IfStmtNode* node) 
   }
 }
 
-void InterpreterVisitor::VisitWhileStmtNode(const paracl_parser::WhileStmtNode* node) {
+void InterpreterVisitor::VisitWhileStmtNode(
+    const paracl_parser::WhileStmtNode* node) {
   assert(node);
 
   const paracl_parser::ExprNode* left = node->GetExprPtr();
@@ -268,7 +273,8 @@ void InterpreterVisitor::VisitWhileStmtNode(const paracl_parser::WhileStmtNode* 
   }
 }
 
-void InterpreterVisitor::VisitPrintStmtNode(const paracl_parser::PrintStmtNode* node) {
+void InterpreterVisitor::VisitPrintStmtNode(
+    const paracl_parser::PrintStmtNode* node) {
   assert(node);
 
   const paracl_parser::ExprNode* expr = node->GetExprPtr();

@@ -3,7 +3,6 @@ module;
 #include <string>
 #include <variant>
 
-
 export module interpreter;
 
 import parser;
@@ -27,7 +26,8 @@ export class InterpreterVisitor : public paracl_parser::Visitor {
 
   void SetVarValue(const std::string& var, int val) { environment[var] = val; }
 
-  void VisitQuestionMarkNode(const paracl_parser::QuestionMarkNode* node) override;
+  void VisitQuestionMarkNode(
+      const paracl_parser::QuestionMarkNode* node) override;
 
   void VisitIdNode(const paracl_parser::IdNode* node) override;
 
@@ -67,7 +67,8 @@ export class InterpreterVisitor : public paracl_parser::Visitor {
 
   void VisitPrintStmtNode(const paracl_parser::PrintStmtNode* node) override;
 
-  void VisitAssignmentStmtNode(const paracl_parser::AssignmentStmtNode* node) override;
+  void VisitAssignmentStmtNode(
+      const paracl_parser::AssignmentStmtNode* node) override;
 
  private:
   IRV val_;

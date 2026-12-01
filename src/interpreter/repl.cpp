@@ -26,7 +26,8 @@ std::istringstream CreateStream(std::string& command) {
   return input;
 }
 
-void DumpError(const paracl_parser::Driver& drv, paracl_parser::ParseErrorCode errcode) {
+void DumpError(const paracl_parser::Driver& drv,
+               paracl_parser::ParseErrorCode errcode) {
   for (auto& err : drv.GetErrorsByCode(errcode))
     std::cerr << err.message << std::endl;
 }
@@ -169,4 +170,4 @@ int REPL(const ReplFlags& repl_flags) {
   }
   return 0;
 }
-} // namespace interpreter
+}  // namespace interpreter

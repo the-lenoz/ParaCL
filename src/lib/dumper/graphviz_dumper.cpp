@@ -7,7 +7,6 @@ module;
 #include <string>
 #include <string_view>
 
-
 module dumper;
 
 import parser;
@@ -380,7 +379,8 @@ class GraphvizDumper : public paracl_parser::Visitor {
     subtree_root_ = vertex;
   }
 
-  void VisitAssignmentStmtNode(const paracl_parser::AssignmentStmtNode* node) override {
+  void VisitAssignmentStmtNode(
+      const paracl_parser::AssignmentStmtNode* node) override {
     assert(node);
     const auto* id = node->GetIdPtr();
     const auto* expr = node->GetExprPtr();

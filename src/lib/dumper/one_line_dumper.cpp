@@ -24,13 +24,15 @@ class OneLineDumper : public paracl_parser::Visitor {
   void VisitIdNode(const paracl_parser::IdNode* node) override {
     assert(node);
 
-    std::println(out_, "{:{}}paracl_parser::IdNode{{{}}}", "", indent_, node->GetVarName());
+    std::println(out_, "{:{}}paracl_parser::IdNode{{{}}}", "", indent_,
+                 node->GetVarName());
   }
 
   void VisitIntNode(const paracl_parser::IntNode* node) override {
     assert(node);
 
-    std::println(out_, "{:{}}paracl_parser::IntNode{{{}}}", "", indent_, node->GetValue());
+    std::println(out_, "{:{}}paracl_parser::IntNode{{{}}}", "", indent_,
+                 node->GetValue());
   }
 
   void VisitParenExprNode(const paracl_parser::ParenExprNode* node) override {
@@ -280,7 +282,8 @@ class OneLineDumper : public paracl_parser::Visitor {
     indent_ -= 2;
   }
 
-  void VisitAssignmentStmtNode(const paracl_parser::AssignmentStmtNode* node) override {
+  void VisitAssignmentStmtNode(
+      const paracl_parser::AssignmentStmtNode* node) override {
     assert(node);
 
     const auto* id = node->GetIdPtr();

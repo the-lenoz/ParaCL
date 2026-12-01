@@ -1,10 +1,9 @@
 module;
 
 #include <iostream>
-#include <sstream>
 #include <memory>
+#include <sstream>
 #include <string>
-
 
 export module repl;
 
@@ -19,28 +18,18 @@ export struct ReplFlags {
   bool no_colors = false;
 };
 
-enum class MachineState {
-  kIntermediate,
-  kUnfinished,
-  kDead
-};
+enum class MachineState { kIntermediate, kUnfinished, kDead };
 
-enum class PrioritySystem {
-  kHigher,
-  kLower
-};
+enum class PrioritySystem { kHigher, kLower };
 
-enum class InviteLineType {
-  kArrows,
-  kDots
-};
+enum class InviteLineType { kArrows, kDots };
 
 class ReplFsm {
  public:
   using State = void (ReplFsm::*)();
 
   ReplFsm(const ReplFlags& repl_flags)
-    : active_state_(&ReplFsm::Greet), repl_flags_(repl_flags) {}
+      : active_state_(&ReplFsm::Greet), repl_flags_(repl_flags) {}
 
   void ExecuteState() {
     if (active_state_) {
@@ -49,7 +38,6 @@ class ReplFsm {
   }
 
  private:
-
   State active_state_ = nullptr;
   std::string command_;
   ReplFlags repl_flags_;
@@ -72,4 +60,4 @@ class ReplFsm {
 };
 
 export int REPL(const ReplFlags& repl_flags);
-} // interpreter
+}  // namespace interpreter

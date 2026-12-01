@@ -1,10 +1,9 @@
 module;
 
-#include <memory>
-#include <string>
 #include <fstream>
 #include <iostream>
-
+#include <memory>
+#include <string>
 
 export module execute_file;
 
@@ -16,8 +15,8 @@ import dumper;
 namespace interpreter {
 
 export int ExecuteFile(const std::string& input_path) {
-
-  std::ifstream input_stream = file_manager::FileManager::OpenStream(input_path);
+  std::ifstream input_stream =
+      file_manager::FileManager::OpenStream(input_path);
 
   paracl_parser::Driver drv{input_stream};
 
@@ -38,4 +37,4 @@ export int ExecuteFile(const std::string& input_path) {
 
   return 0;
 }
-} // namespace interpreter
+}  // namespace interpreter
