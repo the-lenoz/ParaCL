@@ -38,8 +38,7 @@ target_sources(parser_lib PRIVATE
 )
 
 target_include_directories(parser_lib
-    PRIVATE ${GENERATED_DIR} ${CMAKE_CURRENT_SOURCE_DIR} ${FLEX_INCLUDE_DIR}
-    INTERFACE ${CMAKE_CURRENT_SOURCE_DIR})
+    PRIVATE ${GENERATED_DIR} ${CMAKE_CURRENT_SOURCE_DIR} ${FLEX_INCLUDE_DIR})
 
 target_sources(parser_lib
     PUBLIC

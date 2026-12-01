@@ -122,15 +122,20 @@ stmt:
   | while { $$ = std::move($1); }
   | print { $$ = std::move($1); }
   | assignment { $$ = std::move($1); }
-  | error SEMICOLON { drv.RecoverError(YY::ParseErrorCode::BadStatement, @1,
-                                        "expected valid statement before ';'"); };
+  | error SEMICOLON {
+    yyerrok;
+    drv.RecoverError(YY::ParseErrorCode::BadStatement, @1,
+                     "expected valid statement before ';'");
+  }
+  | error {
+    yyerrok;
+    drv.RecoverError(YY::ParseErrorCode::BadStatement, @1,
+                     "expected valid statement");
+  };
 
 if:
   IF paren_expr LBRACE block RBRACE {
     $$ = std::make_unique<IfStmtNode>(std::move($2), std::move($4));
-  }
-  | IF paren_expr LBRACE error RBRACE {
-    drv.RecoverError(YY::ParseErrorCode::BadBlock, @2, "expected valid block as 'if' body");
   };
 while:
   WHILE paren_expr LBRACE block RBRACE {

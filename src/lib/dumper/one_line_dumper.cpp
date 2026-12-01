@@ -4,42 +4,41 @@ module;
 #include <ostream>
 #include <print>
 
-#include "AST.hpp"
-#include "visitor.hpp"
-
 module dumper;
+
+import parser;
 
 namespace dumper {
 
-class OneLineDumper : public visitor::Visitor {
+class OneLineDumper : public paracl_parser::Visitor {
   std::ostream& out_;
   size_t indent_ = 0;
 
   void VisitQuestionMarkNode(
-      [[maybe_unused]] const QuestionMarkNode* node) override {
+      [[maybe_unused]] const paracl_parser::QuestionMarkNode* node) override {
     assert(node);
 
     std::println(out_, "{:{}}", "?", indent_);
   }
 
-  void VisitIdNode(const IdNode* node) override {
+  void VisitIdNode(const paracl_parser::IdNode* node) override {
     assert(node);
 
-    std::println(out_, "{:{}}IdNode{{{}}}", "", indent_, node->GetVarName());
+    std::println(out_, "{:{}}paracl_parser::IdNode{{{}}}", "", indent_, node->GetVarName());
   }
 
-  void VisitIntNode(const IntNode* node) override {
+  void VisitIntNode(const paracl_parser::IntNode* node) override {
     assert(node);
 
-    std::println(out_, "{:{}}IntNode{{{}}}", "", indent_, node->GetValue());
+    std::println(out_, "{:{}}paracl_parser::IntNode{{{}}}", "", indent_, node->GetValue());
   }
 
-  void VisitParenExprNode(const ParenExprNode* node) override {
+  void VisitParenExprNode(const paracl_parser::ParenExprNode* node) override {
     assert(node);
 
     const auto* expr = node->GetExprPtr();
 
-    std::println(out_, "{:{}}ParenExprNode:", "", indent_);
+    std::println(out_, "{:{}}paracl_parser::ParenExprNode:", "", indent_);
     indent_ += 2;
 
     if (expr) expr->Accept(*this);
@@ -47,12 +46,12 @@ class OneLineDumper : public visitor::Visitor {
     indent_ -= 2;
   }
 
-  void VisitUnaryMinusNode(const UnaryMinusNode* node) override {
+  void VisitUnaryMinusNode(const paracl_parser::UnaryMinusNode* node) override {
     assert(node);
 
     const auto* atom = node->GetAtomPtr();
 
-    std::println(out_, "{:{}}UnaryMinusNode:", "", indent_);
+    std::println(out_, "{:{}}paracl_parser::UnaryMinusNode:", "", indent_);
     indent_ += 2;
 
     if (atom) atom->Accept(*this);
@@ -60,12 +59,12 @@ class OneLineDumper : public visitor::Visitor {
     indent_ -= 2;
   }
 
-  void VisitUnaryPlusNode(const UnaryPlusNode* node) override {
+  void VisitUnaryPlusNode(const paracl_parser::UnaryPlusNode* node) override {
     assert(node);
 
     const auto* atom = node->GetAtomPtr();
 
-    std::println(out_, "{:{}}UnaryPlusNode:", "", indent_);
+    std::println(out_, "{:{}}paracl_parser::UnaryPlusNode:", "", indent_);
     indent_ += 2;
 
     if (atom) atom->Accept(*this);
@@ -73,13 +72,13 @@ class OneLineDumper : public visitor::Visitor {
     indent_ -= 2;
   }
 
-  void VisitMulNode(const MulNode* node) override {
+  void VisitMulNode(const paracl_parser::MulNode* node) override {
     assert(node);
 
     const auto* term = node->GetTermPtr();
     const auto* atom = node->GetAtomPtr();
 
-    std::println(out_, "{:{}}MulNode:", "", indent_);
+    std::println(out_, "{:{}}paracl_parser::MulNode:", "", indent_);
     indent_ += 2;
 
     if (term) term->Accept(*this);
@@ -88,13 +87,13 @@ class OneLineDumper : public visitor::Visitor {
     indent_ -= 2;
   }
 
-  void VisitDivNode(const DivNode* node) override {
+  void VisitDivNode(const paracl_parser::DivNode* node) override {
     assert(node);
 
     const auto* term = node->GetTermPtr();
     const auto* atom = node->GetAtomPtr();
 
-    std::println(out_, "{:{}}DivNode:", "", indent_);
+    std::println(out_, "{:{}}paracl_parser::DivNode:", "", indent_);
     indent_ += 2;
 
     if (term) term->Accept(*this);
@@ -103,13 +102,13 @@ class OneLineDumper : public visitor::Visitor {
     indent_ -= 2;
   }
 
-  void VisitAddNode(const AddNode* node) override {
+  void VisitAddNode(const paracl_parser::AddNode* node) override {
     assert(node);
 
     const auto* arith = node->GetArithPtr();
     const auto* term = node->GetTermPtr();
 
-    std::println(out_, "{:{}}AddNode:", "", indent_);
+    std::println(out_, "{:{}}paracl_parser::AddNode:", "", indent_);
     indent_ += 2;
 
     if (arith) arith->Accept(*this);
@@ -118,13 +117,13 @@ class OneLineDumper : public visitor::Visitor {
     indent_ -= 2;
   }
 
-  void VisitSubNode(const SubNode* node) override {
+  void VisitSubNode(const paracl_parser::SubNode* node) override {
     assert(node);
 
     const auto* arith = node->GetArithPtr();
     const auto* term = node->GetTermPtr();
 
-    std::println(out_, "{:{}}SubNode:", "", indent_);
+    std::println(out_, "{:{}}paracl_parser::SubNode:", "", indent_);
     indent_ += 2;
 
     if (arith) arith->Accept(*this);
@@ -133,13 +132,13 @@ class OneLineDumper : public visitor::Visitor {
     indent_ -= 2;
   }
 
-  void VisitEqNode(const EqNode* node) override {
+  void VisitEqNode(const paracl_parser::EqNode* node) override {
     assert(node);
 
     const auto* expr = node->GetExprPtr();
     const auto* arith = node->GetArithPtr();
 
-    std::println(out_, "{:{}}EqNode:", "", indent_);
+    std::println(out_, "{:{}}paracl_parser::EqNode:", "", indent_);
     indent_ += 2;
 
     if (expr) expr->Accept(*this);
@@ -148,13 +147,13 @@ class OneLineDumper : public visitor::Visitor {
     indent_ -= 2;
   }
 
-  void VisitNeqNode(const NeqNode* node) override {
+  void VisitNeqNode(const paracl_parser::NeqNode* node) override {
     assert(node);
 
     const auto* expr = node->GetExprPtr();
     const auto* arith = node->GetArithPtr();
 
-    std::println(out_, "{:{}}NeqNode:", "", indent_);
+    std::println(out_, "{:{}}paracl_parser::NeqNode:", "", indent_);
     indent_ += 2;
 
     if (expr) expr->Accept(*this);
@@ -163,13 +162,13 @@ class OneLineDumper : public visitor::Visitor {
     indent_ -= 2;
   }
 
-  void VisitLtNode(const LtNode* node) override {
+  void VisitLtNode(const paracl_parser::LtNode* node) override {
     assert(node);
 
     const auto* expr = node->GetExprPtr();
     const auto* arith = node->GetArithPtr();
 
-    std::println(out_, "{:{}}LtNode:", "", indent_);
+    std::println(out_, "{:{}}paracl_parser::LtNode:", "", indent_);
     indent_ += 2;
 
     if (expr) expr->Accept(*this);
@@ -178,13 +177,13 @@ class OneLineDumper : public visitor::Visitor {
     indent_ -= 2;
   }
 
-  void VisitGtNode(const GtNode* node) override {
+  void VisitGtNode(const paracl_parser::GtNode* node) override {
     assert(node);
 
     const auto* expr = node->GetExprPtr();
     const auto* arith = node->GetArithPtr();
 
-    std::println(out_, "{:{}}GtNode:", "", indent_);
+    std::println(out_, "{:{}}paracl_parser::GtNode:", "", indent_);
     indent_ += 2;
 
     if (expr) expr->Accept(*this);
@@ -193,13 +192,13 @@ class OneLineDumper : public visitor::Visitor {
     indent_ -= 2;
   }
 
-  void VisitLteNode(const LteNode* node) override {
+  void VisitLteNode(const paracl_parser::LteNode* node) override {
     assert(node);
 
     const auto* expr = node->GetExprPtr();
     const auto* arith = node->GetArithPtr();
 
-    std::println(out_, "{:{}}LteNode:", "", indent_);
+    std::println(out_, "{:{}}paracl_parser::LteNode:", "", indent_);
     indent_ += 2;
 
     if (expr) expr->Accept(*this);
@@ -208,13 +207,13 @@ class OneLineDumper : public visitor::Visitor {
     indent_ -= 2;
   }
 
-  void VisitGteNode(const GteNode* node) override {
+  void VisitGteNode(const paracl_parser::GteNode* node) override {
     assert(node);
 
     const auto* expr = node->GetExprPtr();
     const auto* arith = node->GetArithPtr();
 
-    std::println(out_, "{:{}}GteNode:", "", indent_);
+    std::println(out_, "{:{}}paracl_parser::GteNode:", "", indent_);
     indent_ += 2;
 
     if (expr) expr->Accept(*this);
@@ -223,13 +222,13 @@ class OneLineDumper : public visitor::Visitor {
     indent_ -= 2;
   }
 
-  void VisitBlockNode(const BlockNode* node) override {
+  void VisitBlockNode(const paracl_parser::BlockNode* node) override {
     assert(node);
 
     const auto* block = node->GetBlockPtr();
     const auto* stmt = node->GetStmtPtr();
 
-    std::println(out_, "{:{}}BlockNode:", "", indent_);
+    std::println(out_, "{:{}}paracl_parser::BlockNode:", "", indent_);
     indent_ += 2;
 
     if (block) block->Accept(*this);
@@ -238,13 +237,13 @@ class OneLineDumper : public visitor::Visitor {
     indent_ -= 2;
   }
 
-  void VisitIfStmtNode(const IfStmtNode* node) override {
+  void VisitIfStmtNode(const paracl_parser::IfStmtNode* node) override {
     assert(node);
 
     const auto* expr = node->GetExprPtr();
     const auto* block = node->GetBlockPtr();
 
-    std::println(out_, "{:{}}IfStmtNode:", "", indent_);
+    std::println(out_, "{:{}}paracl_parser::IfStmtNode:", "", indent_);
     indent_ += 2;
 
     if (expr) expr->Accept(*this);
@@ -253,13 +252,13 @@ class OneLineDumper : public visitor::Visitor {
     indent_ -= 2;
   }
 
-  void VisitWhileStmtNode(const WhileStmtNode* node) override {
+  void VisitWhileStmtNode(const paracl_parser::WhileStmtNode* node) override {
     assert(node);
 
     const auto* expr = node->GetExprPtr();
     const auto* block = node->GetBlockPtr();
 
-    std::println(out_, "{:{}}WhileStmtNode:", "", indent_);
+    std::println(out_, "{:{}}paracl_parser::WhileStmtNode:", "", indent_);
     indent_ += 2;
 
     if (expr) expr->Accept(*this);
@@ -268,12 +267,12 @@ class OneLineDumper : public visitor::Visitor {
     indent_ -= 2;
   }
 
-  void VisitPrintStmtNode(const PrintStmtNode* node) override {
+  void VisitPrintStmtNode(const paracl_parser::PrintStmtNode* node) override {
     assert(node);
 
     const auto* expr = node->GetExprPtr();
 
-    std::println(out_, "{:{}}PrintStmtNode:", "", indent_);
+    std::println(out_, "{:{}}paracl_parser::PrintStmtNode:", "", indent_);
     indent_ += 2;
 
     if (expr) expr->Accept(*this);
@@ -281,13 +280,13 @@ class OneLineDumper : public visitor::Visitor {
     indent_ -= 2;
   }
 
-  void VisitAssignmentStmtNode(const AssignmentStmtNode* node) override {
+  void VisitAssignmentStmtNode(const paracl_parser::AssignmentStmtNode* node) override {
     assert(node);
 
     const auto* id = node->GetIdPtr();
     const auto* expr = node->GetExprPtr();
 
-    std::println(out_, "{:{}}AssignmentStmtNode:", "", indent_);
+    std::println(out_, "{:{}}paracl_parser::AssignmentStmtNode:", "", indent_);
     indent_ += 2;
 
     if (id) id->Accept(*this);
@@ -300,7 +299,7 @@ class OneLineDumper : public visitor::Visitor {
   explicit OneLineDumper(std::ostream& out) : out_(out) {}
 };
 
-void OneLineDump(std::ostream& out, const ASTNode* ast) {
+void OneLineDump(std::ostream& out, const paracl_parser::ASTNode* ast) {
   assert(ast);
 
   OneLineDumper dumper(out);

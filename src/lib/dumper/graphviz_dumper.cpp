@@ -7,14 +7,14 @@ module;
 #include <string>
 #include <string_view>
 
-#include "AST.hpp"
-#include "visitor.hpp"
 
 module dumper;
 
+import parser;
+
 namespace dumper {
 
-class GraphvizDumper : public visitor::Visitor {
+class GraphvizDumper : public paracl_parser::Visitor {
   struct Token {
     std::string label;
   };
@@ -27,27 +27,27 @@ class GraphvizDumper : public visitor::Visitor {
   Vertex subtree_root_;
 
   void VisitQuestionMarkNode(
-      [[maybe_unused]] const QuestionMarkNode* node) override {
+      [[maybe_unused]] const paracl_parser::QuestionMarkNode* node) override {
     assert(node);
 
     constexpr std::string_view name = "?";
     subtree_root_ = boost::add_vertex(Token{std::string(name)}, graph_);
   }
 
-  void VisitIdNode(const IdNode* node) override {
+  void VisitIdNode(const paracl_parser::IdNode* node) override {
     assert(node);
 
     subtree_root_ = boost::add_vertex(Token{node->GetVarName()}, graph_);
   }
 
-  void VisitIntNode(const IntNode* node) override {
+  void VisitIntNode(const paracl_parser::IntNode* node) override {
     assert(node);
 
     subtree_root_ =
         boost::add_vertex(Token{std::to_string(node->GetValue())}, graph_);
   }
 
-  void VisitParenExprNode(const ParenExprNode* node) override {
+  void VisitParenExprNode(const paracl_parser::ParenExprNode* node) override {
     assert(node);
     const auto* expr = node->GetExprPtr();
 
@@ -62,7 +62,7 @@ class GraphvizDumper : public visitor::Visitor {
     subtree_root_ = vertex;
   }
 
-  void VisitUnaryMinusNode(const UnaryMinusNode* node) override {
+  void VisitUnaryMinusNode(const paracl_parser::UnaryMinusNode* node) override {
     assert(node);
     const auto* atom = node->GetAtomPtr();
 
@@ -77,7 +77,7 @@ class GraphvizDumper : public visitor::Visitor {
     subtree_root_ = vertex;
   }
 
-  void VisitUnaryPlusNode(const UnaryPlusNode* node) override {
+  void VisitUnaryPlusNode(const paracl_parser::UnaryPlusNode* node) override {
     assert(node);
     const auto* atom = node->GetAtomPtr();
 
@@ -92,7 +92,7 @@ class GraphvizDumper : public visitor::Visitor {
     subtree_root_ = vertex;
   }
 
-  void VisitMulNode(const MulNode* node) override {
+  void VisitMulNode(const paracl_parser::MulNode* node) override {
     assert(node);
     const auto* left = node->GetTermPtr();
     const auto* right = node->GetAtomPtr();
@@ -113,7 +113,7 @@ class GraphvizDumper : public visitor::Visitor {
     subtree_root_ = vertex;
   }
 
-  void VisitDivNode(const DivNode* node) override {
+  void VisitDivNode(const paracl_parser::DivNode* node) override {
     assert(node);
     const auto* left = node->GetTermPtr();
     const auto* right = node->GetAtomPtr();
@@ -134,7 +134,7 @@ class GraphvizDumper : public visitor::Visitor {
     subtree_root_ = vertex;
   }
 
-  void VisitAddNode(const AddNode* node) override {
+  void VisitAddNode(const paracl_parser::AddNode* node) override {
     assert(node);
     const auto* left = node->GetArithPtr();
     const auto* right = node->GetTermPtr();
@@ -155,7 +155,7 @@ class GraphvizDumper : public visitor::Visitor {
     subtree_root_ = vertex;
   }
 
-  void VisitSubNode(const SubNode* node) override {
+  void VisitSubNode(const paracl_parser::SubNode* node) override {
     assert(node);
     const auto* left = node->GetArithPtr();
     const auto* right = node->GetTermPtr();
@@ -176,7 +176,7 @@ class GraphvizDumper : public visitor::Visitor {
     subtree_root_ = vertex;
   }
 
-  void VisitEqNode(const EqNode* node) override {
+  void VisitEqNode(const paracl_parser::EqNode* node) override {
     assert(node);
     const auto* left = node->GetExprPtr();
     const auto* right = node->GetArithPtr();
@@ -197,7 +197,7 @@ class GraphvizDumper : public visitor::Visitor {
     subtree_root_ = vertex;
   }
 
-  void VisitNeqNode(const NeqNode* node) override {
+  void VisitNeqNode(const paracl_parser::NeqNode* node) override {
     assert(node);
     const auto* left = node->GetExprPtr();
     const auto* right = node->GetArithPtr();
@@ -218,7 +218,7 @@ class GraphvizDumper : public visitor::Visitor {
     subtree_root_ = vertex;
   }
 
-  void VisitLtNode(const LtNode* node) override {
+  void VisitLtNode(const paracl_parser::LtNode* node) override {
     assert(node);
     const auto* left = node->GetExprPtr();
     const auto* right = node->GetArithPtr();
@@ -239,7 +239,7 @@ class GraphvizDumper : public visitor::Visitor {
     subtree_root_ = vertex;
   }
 
-  void VisitGtNode(const GtNode* node) override {
+  void VisitGtNode(const paracl_parser::GtNode* node) override {
     assert(node);
     const auto* left = node->GetExprPtr();
     const auto* right = node->GetArithPtr();
@@ -260,7 +260,7 @@ class GraphvizDumper : public visitor::Visitor {
     subtree_root_ = vertex;
   }
 
-  void VisitLteNode(const LteNode* node) override {
+  void VisitLteNode(const paracl_parser::LteNode* node) override {
     assert(node);
     const auto* left = node->GetExprPtr();
     const auto* right = node->GetArithPtr();
@@ -281,7 +281,7 @@ class GraphvizDumper : public visitor::Visitor {
     subtree_root_ = vertex;
   }
 
-  void VisitGteNode(const GteNode* node) override {
+  void VisitGteNode(const paracl_parser::GteNode* node) override {
     assert(node);
     const auto* left = node->GetExprPtr();
     const auto* right = node->GetArithPtr();
@@ -302,7 +302,7 @@ class GraphvizDumper : public visitor::Visitor {
     subtree_root_ = vertex;
   }
 
-  void VisitBlockNode(const BlockNode* node) override {
+  void VisitBlockNode(const paracl_parser::BlockNode* node) override {
     assert(node);
     const auto* block = node->GetBlockPtr();
     const auto* stmt = node->GetStmtPtr();
@@ -323,7 +323,7 @@ class GraphvizDumper : public visitor::Visitor {
     subtree_root_ = vertex;
   }
 
-  void VisitIfStmtNode(const IfStmtNode* node) override {
+  void VisitIfStmtNode(const paracl_parser::IfStmtNode* node) override {
     assert(node);
     const auto* condition = node->GetExprPtr();
     const auto* body = node->GetBlockPtr();
@@ -344,7 +344,7 @@ class GraphvizDumper : public visitor::Visitor {
     subtree_root_ = vertex;
   }
 
-  void VisitWhileStmtNode(const WhileStmtNode* node) override {
+  void VisitWhileStmtNode(const paracl_parser::WhileStmtNode* node) override {
     assert(node);
     const auto* condition = node->GetExprPtr();
     const auto* body = node->GetBlockPtr();
@@ -365,7 +365,7 @@ class GraphvizDumper : public visitor::Visitor {
     subtree_root_ = vertex;
   }
 
-  void VisitPrintStmtNode(const PrintStmtNode* node) override {
+  void VisitPrintStmtNode(const paracl_parser::PrintStmtNode* node) override {
     assert(node);
     const auto* expr = node->GetExprPtr();
 
@@ -380,7 +380,7 @@ class GraphvizDumper : public visitor::Visitor {
     subtree_root_ = vertex;
   }
 
-  void VisitAssignmentStmtNode(const AssignmentStmtNode* node) override {
+  void VisitAssignmentStmtNode(const paracl_parser::AssignmentStmtNode* node) override {
     assert(node);
     const auto* id = node->GetIdPtr();
     const auto* expr = node->GetExprPtr();
@@ -408,7 +408,7 @@ class GraphvizDumper : public visitor::Visitor {
   }
 };
 
-void GraphvizDump(std::ostream& out, const ASTNode* ast) {
+void GraphvizDump(std::ostream& out, const paracl_parser::ASTNode* ast) {
   assert(ast);
 
   GraphvizDumper dumper;

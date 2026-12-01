@@ -2,7 +2,7 @@
 
 #include "AST_interface.hpp"
 
-namespace visitor {
+namespace paracl_parser {
 
 /**
  * Interface for visiting each node in AST
@@ -54,4 +54,4 @@ class Visitor {
 
   virtual void VisitAssignmentStmtNode(const AssignmentStmtNode* node) = 0;
 };
-}  // namespace visitor
+}  // namespace paracl_parser

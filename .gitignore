@@ -23,5 +23,11 @@ build-clangd/
 .clangd
 .cache
 
+# Emacs backups
 .#*
 .#.*
+
+
+# Python cache files of e2e test libs
+__pycache__/
+*.pyc

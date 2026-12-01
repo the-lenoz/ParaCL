@@ -6,22 +6,23 @@ module;
 #include <print>
 #include <variant>
 
-#include "AST.hpp"
 
 module interpreter;
+
+import parser;
 
 import exceptions;
 
 namespace interpreter {
 
-IRV InterpreterVisitor::Eval(const ASTNode* node) {
+IRV InterpreterVisitor::Eval(const paracl_parser::ASTNode* node) {
   assert(node);
 
   node->Accept(*this);
   return val_;
 }
 
-void InterpreterVisitor::VisitQuestionMarkNode(const QuestionMarkNode* node) {
+void InterpreterVisitor::VisitQuestionMarkNode(const paracl_parser::QuestionMarkNode* node) {
   assert(node);
   std::cin.exceptions(std::ios::badbit);
 
@@ -41,31 +42,31 @@ void InterpreterVisitor::VisitQuestionMarkNode(const QuestionMarkNode* node) {
   val_ = val;
 }
 
-void InterpreterVisitor::VisitIdNode(const IdNode* node) {
+void InterpreterVisitor::VisitIdNode(const paracl_parser::IdNode* node) {
   assert(node);
 
   val_ = GetVarValue(node->GetVarName());
 }
 
-void InterpreterVisitor::VisitIntNode(const IntNode* node) {
+void InterpreterVisitor::VisitIntNode(const paracl_parser::IntNode* node) {
   assert(node);
 
   val_ = node->GetValue();
 }
 
-void InterpreterVisitor::VisitParenExprNode(const ParenExprNode* node) {
+void InterpreterVisitor::VisitParenExprNode(const paracl_parser::ParenExprNode* node) {
   assert(node);
 
-  const ExprNode* expr_node = node->GetExprPtr();
+  const paracl_parser::ExprNode* expr_node = node->GetExprPtr();
   assert(expr_node);
 
   expr_node->Accept(*this);
 }
 
-void InterpreterVisitor::VisitUnaryMinusNode(const UnaryMinusNode* node) {
+void InterpreterVisitor::VisitUnaryMinusNode(const paracl_parser::UnaryMinusNode* node) {
   assert(node);
 
-  const ExprNode* expr_node = node->GetAtomPtr();
+  const paracl_parser::ExprNode* expr_node = node->GetAtomPtr();
   assert(expr_node);
 
   expr_node->Accept(*this);
@@ -73,10 +74,10 @@ void InterpreterVisitor::VisitUnaryMinusNode(const UnaryMinusNode* node) {
   val_ = -std::get<int>(val_);
 }
 
-void InterpreterVisitor::VisitUnaryPlusNode(const UnaryPlusNode* node) {
+void InterpreterVisitor::VisitUnaryPlusNode(const paracl_parser::UnaryPlusNode* node) {
   assert(node);
 
-  const ExprNode* expr_node = node->GetAtomPtr();
+  const paracl_parser::ExprNode* expr_node = node->GetAtomPtr();
   assert(expr_node);
 
   expr_node->Accept(*this);
@@ -84,11 +85,11 @@ void InterpreterVisitor::VisitUnaryPlusNode(const UnaryPlusNode* node) {
   // Do nothing!
 }
 
-void InterpreterVisitor::VisitMulNode(const MulNode* node) {
+void InterpreterVisitor::VisitMulNode(const paracl_parser::MulNode* node) {
   assert(node);
 
-  const TermNode* left = node->GetTermPtr();
-  const AtomNode* right = node->GetAtomPtr();
+  const paracl_parser::TermNode* left = node->GetTermPtr();
+  const paracl_parser::AtomNode* right = node->GetAtomPtr();
 
   assert(left && right);
 
@@ -98,11 +99,11 @@ void InterpreterVisitor::VisitMulNode(const MulNode* node) {
   val_ = left_res * right_res;
 }
 
-void InterpreterVisitor::VisitDivNode(const DivNode* node) {
+void InterpreterVisitor::VisitDivNode(const paracl_parser::DivNode* node) {
   assert(node);
 
-  const TermNode* left = node->GetTermPtr();
-  const AtomNode* right = node->GetAtomPtr();
+  const paracl_parser::TermNode* left = node->GetTermPtr();
+  const paracl_parser::AtomNode* right = node->GetAtomPtr();
 
   assert(left && right);
 
@@ -116,11 +117,11 @@ void InterpreterVisitor::VisitDivNode(const DivNode* node) {
   val_ = left_res / right_res;
 }
 
-void InterpreterVisitor::VisitAddNode(const AddNode* node) {
+void InterpreterVisitor::VisitAddNode(const paracl_parser::AddNode* node) {
   assert(node);
 
-  const ArithNode* left = node->GetArithPtr();
-  const TermNode* right = node->GetTermPtr();
+  const paracl_parser::ArithNode* left = node->GetArithPtr();
+  const paracl_parser::TermNode* right = node->GetTermPtr();
 
   assert(left && right);
 
@@ -130,11 +131,11 @@ void InterpreterVisitor::VisitAddNode(const AddNode* node) {
   val_ = left_res + right_res;
 }
 
-void InterpreterVisitor::VisitSubNode(const SubNode* node) {
+void InterpreterVisitor::VisitSubNode(const paracl_parser::SubNode* node) {
   assert(node);
 
-  const ArithNode* left = node->GetArithPtr();
-  const TermNode* right = node->GetTermPtr();
+  const paracl_parser::ArithNode* left = node->GetArithPtr();
+  const paracl_parser::TermNode* right = node->GetTermPtr();
 
   assert(left && right);
 
@@ -144,11 +145,11 @@ void InterpreterVisitor::VisitSubNode(const SubNode* node) {
   val_ = left_res - right_res;
 }
 
-void InterpreterVisitor::VisitEqNode(const EqNode* node) {
+void InterpreterVisitor::VisitEqNode(const paracl_parser::EqNode* node) {
   assert(node);
 
-  const ExprNode* left = node->GetExprPtr();
-  const ArithNode* right = node->GetArithPtr();
+  const paracl_parser::ExprNode* left = node->GetExprPtr();
+  const paracl_parser::ArithNode* right = node->GetArithPtr();
 
   assert(left && right);
 
@@ -158,11 +159,11 @@ void InterpreterVisitor::VisitEqNode(const EqNode* node) {
   val_ = static_cast<int>(left_res == right_res);
 }
 
-void InterpreterVisitor::VisitNeqNode(const NeqNode* node) {
+void InterpreterVisitor::VisitNeqNode(const paracl_parser::NeqNode* node) {
   assert(node);
 
-  const ExprNode* left = node->GetExprPtr();
-  const ArithNode* right = node->GetArithPtr();
+  const paracl_parser::ExprNode* left = node->GetExprPtr();
+  const paracl_parser::ArithNode* right = node->GetArithPtr();
 
   assert(left && right);
 
@@ -172,11 +173,11 @@ void InterpreterVisitor::VisitNeqNode(const NeqNode* node) {
   val_ = static_cast<int>(left_res != right_res);
 }
 
-void InterpreterVisitor::VisitLtNode(const LtNode* node) {
+void InterpreterVisitor::VisitLtNode(const paracl_parser::LtNode* node) {
   assert(node);
 
-  const ExprNode* left = node->GetExprPtr();
-  const ArithNode* right = node->GetArithPtr();
+  const paracl_parser::ExprNode* left = node->GetExprPtr();
+  const paracl_parser::ArithNode* right = node->GetArithPtr();
 
   assert(left && right);
 
@@ -186,11 +187,11 @@ void InterpreterVisitor::VisitLtNode(const LtNode* node) {
   val_ = static_cast<int>(left_res < right_res);
 }
 
-void InterpreterVisitor::VisitGtNode(const GtNode* node) {
+void InterpreterVisitor::VisitGtNode(const paracl_parser::GtNode* node) {
   assert(node);
 
-  const ExprNode* left = node->GetExprPtr();
-  const ArithNode* right = node->GetArithPtr();
+  const paracl_parser::ExprNode* left = node->GetExprPtr();
+  const paracl_parser::ArithNode* right = node->GetArithPtr();
 
   assert(left && right);
 
@@ -200,11 +201,11 @@ void InterpreterVisitor::VisitGtNode(const GtNode* node) {
   val_ = static_cast<int>(left_res > right_res);
 }
 
-void InterpreterVisitor::VisitLteNode(const LteNode* node) {
+void InterpreterVisitor::VisitLteNode(const paracl_parser::LteNode* node) {
   assert(node);
 
-  const ExprNode* left = node->GetExprPtr();
-  const ArithNode* right = node->GetArithPtr();
+  const paracl_parser::ExprNode* left = node->GetExprPtr();
+  const paracl_parser::ArithNode* right = node->GetArithPtr();
 
   assert(left && right);
 
@@ -214,11 +215,11 @@ void InterpreterVisitor::VisitLteNode(const LteNode* node) {
   val_ = static_cast<int>(left_res <= right_res);
 }
 
-void InterpreterVisitor::VisitGteNode(const GteNode* node) {
+void InterpreterVisitor::VisitGteNode(const paracl_parser::GteNode* node) {
   assert(node);
 
-  const ExprNode* left = node->GetExprPtr();
-  const ArithNode* right = node->GetArithPtr();
+  const paracl_parser::ExprNode* left = node->GetExprPtr();
+  const paracl_parser::ArithNode* right = node->GetArithPtr();
 
   assert(left && right);
 
@@ -228,11 +229,11 @@ void InterpreterVisitor::VisitGteNode(const GteNode* node) {
   val_ = static_cast<int>(left_res >= right_res);
 }
 
-void InterpreterVisitor::VisitBlockNode(const BlockNode* node) {
+void InterpreterVisitor::VisitBlockNode(const paracl_parser::BlockNode* node) {
   assert(node);
 
-  const BlockNode* left = node->GetBlockPtr();
-  const StmtNode* right = node->GetStmtPtr();
+  const paracl_parser::BlockNode* left = node->GetBlockPtr();
+  const paracl_parser::StmtNode* right = node->GetStmtPtr();
 
   assert(right);
 
@@ -242,11 +243,11 @@ void InterpreterVisitor::VisitBlockNode(const BlockNode* node) {
   right->Accept(*this);
 }
 
-void InterpreterVisitor::VisitIfStmtNode(const IfStmtNode* node) {
+void InterpreterVisitor::VisitIfStmtNode(const paracl_parser::IfStmtNode* node) {
   assert(node);
 
-  const ExprNode* left = node->GetExprPtr();
-  const BlockNode* right = node->GetBlockPtr();
+  const paracl_parser::ExprNode* left = node->GetExprPtr();
+  const paracl_parser::BlockNode* right = node->GetBlockPtr();
 
   int left_res = std::get<int>(Eval(left));
 
@@ -255,11 +256,11 @@ void InterpreterVisitor::VisitIfStmtNode(const IfStmtNode* node) {
   }
 }
 
-void InterpreterVisitor::VisitWhileStmtNode(const WhileStmtNode* node) {
+void InterpreterVisitor::VisitWhileStmtNode(const paracl_parser::WhileStmtNode* node) {
   assert(node);
 
-  const ExprNode* left = node->GetExprPtr();
-  const BlockNode* right = node->GetBlockPtr();
+  const paracl_parser::ExprNode* left = node->GetExprPtr();
+  const paracl_parser::BlockNode* right = node->GetBlockPtr();
 
   bool left_res;
   while (right && (left_res = std::get<int>(Eval(left))) != 0) {
@@ -267,10 +268,10 @@ void InterpreterVisitor::VisitWhileStmtNode(const WhileStmtNode* node) {
   }
 }
 
-void InterpreterVisitor::VisitPrintStmtNode(const PrintStmtNode* node) {
+void InterpreterVisitor::VisitPrintStmtNode(const paracl_parser::PrintStmtNode* node) {
   assert(node);
 
-  const ExprNode* expr = node->GetExprPtr();
+  const paracl_parser::ExprNode* expr = node->GetExprPtr();
   assert(expr);
 
   expr->Accept(*this);
@@ -281,11 +282,11 @@ void InterpreterVisitor::VisitPrintStmtNode(const PrintStmtNode* node) {
 }
 
 void InterpreterVisitor::VisitAssignmentStmtNode(
-    const AssignmentStmtNode* node) {
+    const paracl_parser::AssignmentStmtNode* node) {
   assert(node);
 
-  const IdNode* left = node->GetIdPtr();
-  const ExprNode* right = node->GetExprPtr();
+  const paracl_parser::IdNode* left = node->GetIdPtr();
+  const paracl_parser::ExprNode* right = node->GetExprPtr();
 
   assert(left && right);
 

@@ -9,6 +9,8 @@ module;
 
 module repl;
 
+import parser;
+
 namespace {
 
 std::istringstream CreateStream(std::string& command) {
@@ -24,7 +26,7 @@ std::istringstream CreateStream(std::string& command) {
   return input;
 }
 
-void DumpError(const YY::Driver& drv, YY::ParseErrorCode errcode) {
+void DumpError(const paracl_parser::Driver& drv, paracl_parser::ParseErrorCode errcode) {
   for (auto& err : drv.GetErrorsByCode(errcode))
     std::cerr << err.message << std::endl;
 }
@@ -84,7 +86,7 @@ void ReplFsm::ContinueOperation() {
 
 void ReplFsm::Parse() {
   std::istringstream in = CreateStream(command_);
-  YY::Driver drv{in};
+  paracl_parser::Driver drv{in};
   MachineState machine_state = ParseCommand(drv);
   root_ = drv.TakeAST();
 
@@ -137,14 +139,14 @@ void ReplFsm::PrintInvitation(InviteLineType invite_line_type) {
   }
 }
 
-MachineState ReplFsm::ParseCommand(YY::Driver& drv) {
+MachineState ReplFsm::ParseCommand(paracl_parser::Driver& drv) {
   MachineState machine_state = MachineState::kIntermediate;
 
   drv.Parse();
 
   if (drv.HasErrors()) {
     for (auto& errcode : drv.GetErrorCodes()) {
-      if (errcode == YY::ParseErrorCode::UnexpectedEOF &&
+      if (errcode == paracl_parser::ParseErrorCode::UnexpectedEOF &&
           ComparePriority(MachineState::kUnfinished, machine_state) ==
               PrioritySystem::kHigher) {
         machine_state = MachineState::kUnfinished;

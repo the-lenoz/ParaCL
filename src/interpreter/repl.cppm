@@ -2,9 +2,9 @@ module;
 
 #include <iostream>
 #include <sstream>
+#include <memory>
 #include <string>
 
-#include "AST.hpp"
 
 export module repl;
 
@@ -53,7 +53,7 @@ class ReplFsm {
   State active_state_ = nullptr;
   std::string command_;
   ReplFlags repl_flags_;
-  std::unique_ptr<ASTNode> root_ = nullptr;
+  std::unique_ptr<paracl_parser::ASTNode> root_ = nullptr;
   interpreter::InterpreterVisitor visitor;
 
   void Greet();
@@ -68,7 +68,7 @@ class ReplFsm {
 
   void PrintInvitation(InviteLineType invite_line_type);
 
-  MachineState ParseCommand(YY::Driver& drv);
+  MachineState ParseCommand(paracl_parser::Driver& drv);
 };
 
 export int REPL(const ReplFlags& repl_flags);

@@ -1,10 +1,10 @@
 module;
 
+#include <memory>
 #include <string>
 #include <fstream>
 #include <iostream>
 
-#include "AST.hpp"
 
 export module execute_file;
 
@@ -19,7 +19,7 @@ export int ExecuteFile(const std::string& input_path) {
 
   std::ifstream input_stream = file_manager::FileManager::OpenStream(input_path);
 
-  YY::Driver drv{input_stream};
+  paracl_parser::Driver drv{input_stream};
 
   drv.Parse();
 
@@ -30,7 +30,7 @@ export int ExecuteFile(const std::string& input_path) {
     return 1;
   }
 
-  std::unique_ptr<ASTNode> root = drv.TakeAST();
+  std::unique_ptr<paracl_parser::ASTNode> root = drv.TakeAST();
 
   interpreter::InterpreterVisitor interpreter{};
 
