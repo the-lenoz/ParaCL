@@ -9,25 +9,10 @@
   
   ✊ Written _MANUALLY_
 
-*(Only integer sum parser now supported)*
-
-
-
-## Building and testing
-
-The project requires CMake 3.28 or newer, Ninja, a C++23 compiler with C++
-modules support, Flex, Bison, Boost Graph, Python, pytest, and pexpect. The CI
-uses Clang 18, `clang-scan-deps-18`, and the GCC 14 standard library. CMake downloads CLI11 and fmt during
-configuration, so network access is required on the first build.
-
-```sh
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_COMPILER=clang++-18 -DCMAKE_CXX_FLAGS=--gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/14 -DBUILD_TESTING=ON
-cmake --build build --parallel
-ctest --test-dir build --output-on-failure --no-tests=error
-```
-
-Check the formatting of tracked C++ files using clang-format 18:
-
-```sh
-git ls-files -z -- '*.cpp' '*.cppm' '*.cc' '*.h' '*.hpp' | xargs -0 -r clang-format-18 --dry-run --Werror
-```
+## Current status:
+  - ParaCL syntax parser library built with GNU Flex&Bison and wrapped with module interface
+  - Tree-walking interpreter implementation built with visitor pattern (supports REPL and files)
+  - Unit and e2e tests covering many cornar cases
+  - CI pipeline on GitHub actions always watching for master branch uniform codestyle, correct buliding process and component behaviour
+  - Advanced dependency-management supporting custom libraries connection via adaptive CPM.cmake script
+  - Pedantic AI reviewer agent connection, helping team to reach superior code quality 
