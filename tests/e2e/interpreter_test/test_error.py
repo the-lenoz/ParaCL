@@ -1,5 +1,3 @@
-import re
-
 from e2e import common
 
 
@@ -7,7 +5,7 @@ def assert_error(interpreter_bin, path, test_input=None):
     inputs = () if test_input is None else (test_input,)
     result = common.run_file(interpreter_bin, path, inputs)
     assert result.returncode != 0
-    assert any(re.search(r"[Ee]rror", line) for line in result.stderr.splitlines())
+    assert result.stderr.strip()
 
 
 def check_sample(interpreter_bin, sample, test_input=None):

@@ -27,7 +27,7 @@ int main(int argc, char** argv) try {
 
   int error_code = 0;
   if (input_file_numbers > 1) {
-    std::cerr << "You can choose only one input file!\n";
+    std::cerr << "Error: You can choose only one input file!\n";
     return 1;
   } else if (input_file_numbers == 1) {
     error_code = interpreter::ExecuteFile(input_path);
@@ -37,11 +37,10 @@ int main(int argc, char** argv) try {
 
   return error_code;
 } catch (const exception::ParaCLError& e) {
-  std::cerr << e.what() << '\n';
-  exception::LogParaCLError(e.GetLocation());
+  std::cerr << "Error: " << e.what() << '\n';
   return 1;
 } catch (const std::ios_base::failure& e) {
-  std::cerr << e.what() << '\n';
+  std::cerr << "Error: " << e.what() << '\n';
   std::cin.clear();
   return 1;
 }

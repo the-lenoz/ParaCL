@@ -5,6 +5,7 @@ module;
 #include <iostream>
 #include <print>
 #include <variant>
+#include <limits>
 
 module interpreter;
 
@@ -29,14 +30,22 @@ void InterpreterVisitor::VisitQuestionMarkNode(
   int val = 0;
 
   try {
-    std::cin >> val;
+    if (!(std::cin >> val)) {
+      std::cin.clear();
+      std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');  // clearing the rest of the line
+      throw exception::InterpError{"Incorrect input format!"};
+    }
+
     int next_symbol =
-        std::cin.get();  // clean stream (after std::cin, delete '\n')
-    if (next_symbol != EOF && next_symbol != '\n') {
+        std::cin.get();  // checking next symbol
+
+    if (next_symbol != '\n') {
+      std::cin.clear();  // reset flags after failbit
+      std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');  // clearing the rest of the line
       throw exception::InterpError{"Incorrect input format!"};
     }
   } catch (const std::ios_base::failure& e) {
-    std::println(std::cerr, "{}, code: {}", e.what(), e.code().value());
+    std::println(std::cerr, "Error: {}, code: {}", e.what(), e.code().value());
     std::cin.clear();
   }
   val_ = val;

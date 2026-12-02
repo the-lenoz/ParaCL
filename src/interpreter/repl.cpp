@@ -29,7 +29,7 @@ std::istringstream CreateStream(std::string& command) {
 void DumpError(const paracl_parser::Driver& drv,
                paracl_parser::ParseErrorCode errcode) {
   for (auto& err : drv.GetErrorsByCode(errcode))
-    std::cerr << err.message << std::endl;
+    std::cerr << err.message << '\n';
 }
 }  // namespace
 
@@ -115,11 +115,11 @@ void ReplFsm::ExecuteCommand() try {
 
   active_state_ = &ReplFsm::Invite;
 } catch (const exception::ParaCLError& e) {
-  std::cout << e.what() << '\n';
-  exception::LogParaCLError(e.GetLocation());
+  std::cerr << "Error: " << e.what() << '\n';
   active_state_ = &ReplFsm::Invite;
 } catch (const std::ios_base::failure& e) {
-  std::cerr << e.what() << '\n';
+  std::cerr << "Error: " << e.what() << '\n';
+  active_state_ = &ReplFsm::Invite;
   std::cin.clear();
 }
 

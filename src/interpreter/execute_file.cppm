@@ -33,7 +33,9 @@ export int ExecuteFile(const std::string& input_path) {
 
   interpreter::InterpreterVisitor interpreter{};
 
-  root->Accept(interpreter);
+  if (root) {
+    root->Accept(interpreter);
+  }
 
   return 0;
 }
