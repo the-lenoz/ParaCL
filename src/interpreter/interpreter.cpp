@@ -3,9 +3,9 @@ module;
 #include <cassert>
 #include <cstdio>
 #include <iostream>
+#include <limits>
 #include <print>
 #include <variant>
-#include <limits>
 
 module interpreter;
 
@@ -32,16 +32,17 @@ void InterpreterVisitor::VisitQuestionMarkNode(
   try {
     if (!(std::cin >> val)) {
       std::cin.clear();
-      std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');  // clearing the rest of the line
+      std::cin.ignore(std::numeric_limits<std::streamsize>::max(),
+                      '\n');  // clearing the rest of the line
       throw exception::InterpError{"Incorrect input format!"};
     }
 
-    int next_symbol =
-        std::cin.get();  // checking next symbol
+    int next_symbol = std::cin.get();  // checking next symbol
 
     if (next_symbol != '\n') {
       std::cin.clear();  // reset flags after failbit
-      std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');  // clearing the rest of the line
+      std::cin.ignore(std::numeric_limits<std::streamsize>::max(),
+                      '\n');  // clearing the rest of the line
       throw exception::InterpError{"Incorrect input format!"};
     }
   } catch (const std::ios_base::failure& e) {
