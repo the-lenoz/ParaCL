@@ -14,9 +14,7 @@ target_sources(unit_tests
       test_visitor.cppm
 )
 
-target_link_libraries(unit_tests PUBLIC parser_lib PRIVATE GTest::gtest)
-
-target_link_libraries(unit_tests PRIVATE test_visitor GTest::gtest_main)
+target_link_libraries(unit_tests PRIVATE parser_lib GTest::gtest_main)
 
 include(GoogleTest)
 gtest_discover_tests(unit_tests)
