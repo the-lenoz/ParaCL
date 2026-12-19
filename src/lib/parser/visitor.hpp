@@ -9,49 +9,49 @@ namespace paracl_parser {
  */
 class Visitor {
  public:
-  Visitor() = default;
-  ~Visitor() = default;
 
-  virtual void VisitQuestionMarkNode(const QuestionMarkNode* node) = 0;
+  virtual ~Visitor() = default;
 
-  virtual void VisitIdNode(const IdNode* node) = 0;
+  virtual void Visit(const QuestionMarkNode& node) = 0;
 
-  virtual void VisitIntNode(const IntNode* node) = 0;
+  virtual void Visit(const IdNode& node) = 0;
 
-  virtual void VisitParenExprNode(const ParenExprNode* node) = 0;
+  virtual void Visit(const IntNode& node) = 0;
 
-  virtual void VisitUnaryMinusNode(const UnaryMinusNode* node) = 0;
+  virtual void Visit(const ParenExprNode& node) = 0;
 
-  virtual void VisitUnaryPlusNode(const UnaryPlusNode* node) = 0;
+  virtual void Visit(const UnaryMinusNode& node) = 0;
 
-  virtual void VisitMulNode(const MulNode* node) = 0;
+  virtual void Visit(const UnaryPlusNode& node) = 0;
 
-  virtual void VisitDivNode(const DivNode* node) = 0;
+  virtual void Visit(const MulNode& node) = 0;
 
-  virtual void VisitAddNode(const AddNode* node) = 0;
+  virtual void Visit(const DivNode& node) = 0;
 
-  virtual void VisitSubNode(const SubNode* node) = 0;
+  virtual void Visit(const AddNode& node) = 0;
 
-  virtual void VisitEqNode(const EqNode* node) = 0;
+  virtual void Visit(const SubNode& node) = 0;
 
-  virtual void VisitNeqNode(const NeqNode* node) = 0;
+  virtual void Visit(const EqNode& node) = 0;
 
-  virtual void VisitLtNode(const LtNode* node) = 0;
+  virtual void Visit(const NeqNode& node) = 0;
 
-  virtual void VisitGtNode(const GtNode* node) = 0;
+  virtual void Visit(const LtNode& node) = 0;
 
-  virtual void VisitLteNode(const LteNode* node) = 0;
+  virtual void Visit(const GtNode& node) = 0;
 
-  virtual void VisitGteNode(const GteNode* node) = 0;
+  virtual void Visit(const LteNode& node) = 0;
 
-  virtual void VisitBlockNode(const BlockNode* node) = 0;
+  virtual void Visit(const GteNode& node) = 0;
 
-  virtual void VisitIfStmtNode(const IfStmtNode* node) = 0;
+  virtual void Visit(const BlockNode& node) = 0;
 
-  virtual void VisitWhileStmtNode(const WhileStmtNode* node) = 0;
+  virtual void Visit(const IfStmtNode& node) = 0;
 
-  virtual void VisitPrintStmtNode(const PrintStmtNode* node) = 0;
+  virtual void Visit(const WhileStmtNode& node) = 0;
 
-  virtual void VisitAssignmentStmtNode(const AssignmentStmtNode* node) = 0;
+  virtual void Visit(const PrintStmtNode& node) = 0;
+
+  virtual void Visit(const AssignmentStmtNode& node) = 0;
 };
 }  // namespace paracl_parser

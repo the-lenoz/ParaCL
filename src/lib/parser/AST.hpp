@@ -47,7 +47,7 @@ class QuestionMarkNode : public AtomNode {
   QuestionMarkNode() {}
 
   void Accept(paracl_parser::Visitor& visitor) const override {
-    visitor.VisitQuestionMarkNode(this);
+    visitor.Visit(*this);
   }
 };
 
@@ -58,12 +58,15 @@ class IdNode : public AtomNode {
   std::string value_;
 
  public:
+  // move-variation?
+  // explicit?
   IdNode(const std::string& val) : value_(val) {}
 
-  const std::string& GetVarName() const { return value_; }
+  // string_view and &-qual
+  const std::string& GetVarName() const & { return value_; }
 
   void Accept(paracl_parser::Visitor& visitor) const override {
-    visitor.VisitIdNode(this);
+    visitor.Visit(*this);
   }
 };
 
@@ -79,7 +82,7 @@ class IntNode : public AtomNode {
   int GetValue() const { return value_; }
 
   void Accept(paracl_parser::Visitor& visitor) const override {
-    visitor.VisitIntNode(this);
+    visitor.Visit(*this);
   }
 };
 
@@ -94,7 +97,7 @@ class ParenExprNode : public AtomNode {
   const ExprNode* GetExprPtr() const { return expr_.get(); }
 
   void Accept(paracl_parser::Visitor& visitor) const override {
-    visitor.VisitParenExprNode(this);
+    visitor.Visit(*this);
   }
 };
 
@@ -108,7 +111,7 @@ class UnaryMinusNode : public AtomNode {
   UnaryMinusNode(std::unique_ptr<AtomNode> atom) : atom_(std::move(atom)) {}
   const ExprNode* GetAtomPtr() const { return atom_.get(); }
   void Accept(paracl_parser::Visitor& visitor) const override {
-    visitor.VisitUnaryMinusNode(this);
+    visitor.Visit(*this);
   }
 };
 
@@ -122,7 +125,7 @@ class UnaryPlusNode : public AtomNode {
   UnaryPlusNode(std::unique_ptr<AtomNode> atom) : atom_(std::move(atom)) {}
   const ExprNode* GetAtomPtr() const { return atom_.get(); }
   void Accept(paracl_parser::Visitor& visitor) const override {
-    visitor.VisitUnaryPlusNode(this);
+    visitor.Visit(*this);
   }
 };
 
@@ -140,7 +143,7 @@ class MulNode : public TermNode {
   const AtomNode* GetAtomPtr() const { return right_.get(); }
 
   void Accept(paracl_parser::Visitor& visitor) const override {
-    visitor.VisitMulNode(this);
+    visitor.Visit(*this);
   }
 };
 
@@ -159,7 +162,7 @@ class DivNode : public TermNode {
   const AtomNode* GetAtomPtr() const { return right_.get(); }
 
   void Accept(paracl_parser::Visitor& visitor) const override {
-    visitor.VisitDivNode(this);
+    visitor.Visit(*this);
   }
 };
 
@@ -177,7 +180,7 @@ class AddNode : public ArithNode {
   const TermNode* GetTermPtr() const { return right_.get(); }
 
   void Accept(paracl_parser::Visitor& visitor) const override {
-    visitor.VisitAddNode(this);
+    visitor.Visit(*this);
   }
 };
 
@@ -196,7 +199,7 @@ class SubNode : public ArithNode {
   const TermNode* GetTermPtr() const { return right_.get(); }
 
   void Accept(paracl_parser::Visitor& visitor) const override {
-    visitor.VisitSubNode(this);
+    visitor.Visit(*this);
   }
 };
 
@@ -214,7 +217,7 @@ class EqNode : public ExprNode {
   const ArithNode* GetArithPtr() const { return right_.get(); }
 
   void Accept(paracl_parser::Visitor& visitor) const override {
-    visitor.VisitEqNode(this);
+    visitor.Visit(*this);
   }
 };
 
@@ -232,7 +235,7 @@ class NeqNode : public ExprNode {
   const ArithNode* GetArithPtr() const { return right_.get(); }
 
   void Accept(paracl_parser::Visitor& visitor) const override {
-    visitor.VisitNeqNode(this);
+    visitor.Visit(*this);
   }
 };
 
@@ -251,7 +254,7 @@ class LtNode : public ExprNode {
   const ArithNode* GetArithPtr() const { return right_.get(); }
 
   void Accept(paracl_parser::Visitor& visitor) const override {
-    visitor.VisitLtNode(this);
+    visitor.Visit(*this);
   }
 };
 
@@ -270,7 +273,7 @@ class GtNode : public ExprNode {
   const ArithNode* GetArithPtr() const { return right_.get(); }
 
   void Accept(paracl_parser::Visitor& visitor) const override {
-    visitor.VisitGtNode(this);
+    visitor.Visit(*this);
   }
 };
 
@@ -289,7 +292,7 @@ class LteNode : public ExprNode {
   const ArithNode* GetArithPtr() const { return right_.get(); }
 
   void Accept(paracl_parser::Visitor& visitor) const override {
-    visitor.VisitLteNode(this);
+    visitor.Visit(*this);
   }
 };
 
@@ -308,7 +311,7 @@ class GteNode : public ExprNode {
   const ArithNode* GetArithPtr() const { return right_.get(); }
 
   void Accept(paracl_parser::Visitor& visitor) const override {
-    visitor.VisitGteNode(this);
+    visitor.Visit(*this);
   }
 };
 
@@ -334,7 +337,7 @@ class BlockNode : public ASTNode {
   const StmtNode* GetStmtPtr() const { return right_.get(); }
 
   void Accept(paracl_parser::Visitor& visitor) const override {
-    visitor.VisitBlockNode(this);
+    visitor.Visit(*this);
   }
 };
 
@@ -353,7 +356,7 @@ class IfStmtNode : public StmtNode {
   const BlockNode* GetBlockPtr() const { return body_.get(); }
 
   void Accept(paracl_parser::Visitor& visitor) const override {
-    visitor.VisitIfStmtNode(this);
+    visitor.Visit(*this);
   }
 };
 
@@ -373,7 +376,7 @@ class WhileStmtNode : public StmtNode {
   const BlockNode* GetBlockPtr() const { return body_.get(); }
 
   void Accept(paracl_parser::Visitor& visitor) const override {
-    visitor.VisitWhileStmtNode(this);
+    visitor.Visit(*this);
   }
 };
 
@@ -389,7 +392,7 @@ class PrintStmtNode : public StmtNode {
   const ExprNode* GetExprPtr() const { return expr_.get(); }
 
   void Accept(paracl_parser::Visitor& visitor) const override {
-    visitor.VisitPrintStmtNode(this);
+    visitor.Visit(*this);
   }
 };
 
@@ -409,6 +412,6 @@ class AssignmentStmtNode : public StmtNode {
   const ExprNode* GetExprPtr() const { return value_.get(); }
 
   void Accept(paracl_parser::Visitor& visitor) const override {
-    visitor.VisitAssignmentStmtNode(this);
+    visitor.Visit(*this);
   }
 };

@@ -1,0 +1,109 @@
+Test project /home/alexander/projects/review/the-lenoz-ParaCL/build/sanitizers
+      Start  1: paracl_e2e.test_sample_1[negative]
+ 1/52 Test  #1: paracl_e2e.test_sample_1[negative] ......................................................................................................................................................................................................   Passed    0.20 sec
+      Start  2: paracl_e2e.test_sample_1[zero]
+ 2/52 Test  #2: paracl_e2e.test_sample_1[zero] ..........................................................................................................................................................................................................   Passed    0.21 sec
+      Start  3: paracl_e2e.test_sample_1[two]
+ 3/52 Test  #3: paracl_e2e.test_sample_1[two] ...........................................................................................................................................................................................................   Passed    0.20 sec
+      Start  4: paracl_e2e.test_sample_1[ten]
+ 4/52 Test  #4: paracl_e2e.test_sample_1[ten] ...........................................................................................................................................................................................................   Passed    0.20 sec
+      Start  5: paracl_e2e.test_sample_1[twenty]
+ 5/52 Test  #5: paracl_e2e.test_sample_1[twenty] ........................................................................................................................................................................................................   Passed    0.20 sec
+      Start  6: paracl_e2e.test_sample_2[negative]
+ 6/52 Test  #6: paracl_e2e.test_sample_2[negative] ......................................................................................................................................................................................................   Passed    0.21 sec
+      Start  7: paracl_e2e.test_sample_2[zero]
+ 7/52 Test  #7: paracl_e2e.test_sample_2[zero] ..........................................................................................................................................................................................................   Passed    0.21 sec
+      Start  8: paracl_e2e.test_sample_2[positive]
+ 8/52 Test  #8: paracl_e2e.test_sample_2[positive] ......................................................................................................................................................................................................   Passed    0.20 sec
+      Start  9: paracl_e2e.test_sample_6[empty]
+ 9/52 Test  #9: paracl_e2e.test_sample_6[empty] .........................................................................................................................................................................................................   Passed    0.20 sec
+      Start 10: paracl_e2e.test_sample_6[single]
+10/52 Test #10: paracl_e2e.test_sample_6[single] ........................................................................................................................................................................................................   Passed    0.21 sec
+      Start 11: paracl_e2e.test_sample_6[three]
+11/52 Test #11: paracl_e2e.test_sample_6[three] .........................................................................................................................................................................................................   Passed    0.21 sec
+      Start 12: paracl_e2e.test_sample_6[six]
+12/52 Test #12: paracl_e2e.test_sample_6[six] ...........................................................................................................................................................................................................   Passed    0.20 sec
+      Start 13: paracl_e2e.test_sample_7[positive]
+13/52 Test #13: paracl_e2e.test_sample_7[positive] ......................................................................................................................................................................................................   Passed    0.20 sec
+      Start 14: paracl_e2e.test_sample_7[zero]
+14/52 Test #14: paracl_e2e.test_sample_7[zero] ..........................................................................................................................................................................................................   Passed    0.20 sec
+      Start 15: paracl_e2e.test_sample_7[negative]
+15/52 Test #15: paracl_e2e.test_sample_7[negative] ......................................................................................................................................................................................................   Passed    0.20 sec
+      Start 16: paracl_e2e.test_sample_8[less]
+16/52 Test #16: paracl_e2e.test_sample_8[less] ..........................................................................................................................................................................................................   Passed    0.20 sec
+      Start 17: paracl_e2e.test_sample_8[equal]
+17/52 Test #17: paracl_e2e.test_sample_8[equal] .........................................................................................................................................................................................................   Passed    0.20 sec
+      Start 18: paracl_e2e.test_sample_8[greater]
+18/52 Test #18: paracl_e2e.test_sample_8[greater] .......................................................................................................................................................................................................   Passed    0.21 sec
+      Start 19: paracl_e2e.test_sample_9[skip-outer]
+19/52 Test #19: paracl_e2e.test_sample_9[skip-outer] ....................................................................................................................................................................................................   Passed    0.19 sec
+      Start 20: paracl_e2e.test_sample_9[skip-inner]
+20/52 Test #20: paracl_e2e.test_sample_9[skip-inner] ....................................................................................................................................................................................................   Passed    0.21 sec
+      Start 21: paracl_e2e.test_sample_9[one-row]
+21/52 Test #21: paracl_e2e.test_sample_9[one-row] .......................................................................................................................................................................................................   Passed    0.20 sec
+      Start 22: paracl_e2e.test_sample_9[three-rows]
+22/52 Test #22: paracl_e2e.test_sample_9[three-rows] ....................................................................................................................................................................................................   Passed    0.20 sec
+      Start 23: paracl_e2e.test_sample_10[positive]
+23/52 Test #23: paracl_e2e.test_sample_10[positive] .....................................................................................................................................................................................................   Passed    0.20 sec
+      Start 24: paracl_e2e.test_sample_10[negative]
+24/52 Test #24: paracl_e2e.test_sample_10[negative] .....................................................................................................................................................................................................   Passed    0.20 sec
+      Start 25: paracl_e2e.test_sample_10[zero]
+25/52 Test #25: paracl_e2e.test_sample_10[zero] .........................................................................................................................................................................................................   Passed    0.20 sec
+      Start 26: paracl_e2e.test_sample_11_division_by_zero
+26/52 Test #26: paracl_e2e.test_sample_11_division_by_zero ..............................................................................................................................................................................................   Passed    0.20 sec
+      Start 27: paracl_e2e.test_sample_11_division_by_zero
+27/52 Test #27: paracl_e2e.test_sample_11_division_by_zero ..............................................................................................................................................................................................   Passed    0.20 sec
+      Start 28: paracl_e2e.test_sample_12_missing_expression
+28/52 Test #28: paracl_e2e.test_sample_12_missing_expression ............................................................................................................................................................................................   Passed    0.20 sec
+      Start 29: paracl_e2e.test_sample_13_missing_semicolon
+29/52 Test #29: paracl_e2e.test_sample_13_missing_semicolon .............................................................................................................................................................................................   Passed    0.20 sec
+      Start 30: paracl_e2e.test_sample_14_unexpected_character
+30/52 Test #30: paracl_e2e.test_sample_14_unexpected_character ..........................................................................................................................................................................................   Passed    0.20 sec
+      Start 31: paracl_e2e.test_sample_15_invalid_input
+31/52 Test #31: paracl_e2e.test_sample_15_invalid_input .................................................................................................................................................................................................   Passed    0.20 sec
+      Start 32: paracl_e2e.test_sample_16_missing_file
+32/52 Test #32: paracl_e2e.test_sample_16_missing_file ..................................................................................................................................................................................................   Passed    0.21 sec
+      Start 33: paracl_e2e.test_repl[arithmetic]
+33/52 Test #33: paracl_e2e.test_repl[arithmetic] ........................................................................................................................................................................................................   Passed    0.35 sec
+      Start 34: paracl_e2e.test_repl[reassignment]
+34/52 Test #34: paracl_e2e.test_repl[reassignment] ......................................................................................................................................................................................................   Passed    0.46 sec
+      Start 35: paracl_e2e.test_repl_multiline_loop
+35/52 Test #35: paracl_e2e.test_repl_multiline_loop .....................................................................................................................................................................................................   Passed    0.61 sec
+      Start 36: paracl_e2e.test_repl_input
+36/52 Test #36: paracl_e2e.test_repl_input ..............................................................................................................................................................................................................   Passed    0.46 sec
+      Start 37: paracl_e2e.test_repl_error[missing-expression]
+37/52 Test #37: paracl_e2e.test_repl_error[missing-expression] ..........................................................................................................................................................................................   Passed    0.40 sec
+      Start 38: paracl_e2e.test_repl_error[unexpected-character]
+38/52 Test #38: paracl_e2e.test_repl_error[unexpected-character] ........................................................................................................................................................................................   Passed    0.41 sec
+      Start 39: paracl_e2e.test_repl_error[division-by-zero]
+39/52 Test #39: paracl_e2e.test_repl_error[division-by-zero] ............................................................................................................................................................................................   Passed    0.41 sec
+      Start 40: paracl_e2e.test_repl_error[invalid-input]
+40/52 Test #40: paracl_e2e.test_repl_error[invalid-input] ...............................................................................................................................................................................................   Passed    0.46 sec
+      Start 41: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <D0-02 BE-E5 0B-76 00-00 00-00 00-00 00-00 00-00 00-BE BE-BE BE-BE BE-BE BE-BE BE-BE BE-BE BE-BE 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00>
+41/52 Test #41: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <D0-02 BE-E5 0B-76 00-00 00-00 00-00 00-00 00-00 00-BE BE-BE BE-BE BE-BE BE-BE BE-BE BE-BE BE-BE 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00> ...   Passed    0.02 sec
+      Start 42: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <50-14 BE-E5 DB-75 00-00 1B-00 00-00 00-00 00-00 1B-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00>
+42/52 Test #42: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <50-14 BE-E5 DB-75 00-00 1B-00 00-00 00-00 00-00 1B-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00> ...   Passed    0.02 sec
+      Start 43: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <D0-15 BE-E5 DB-75 00-00 17-00 00-00 00-00 00-00 17-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 40-86 BE-E5 EB-76 00-00 C8-87 BE-E5 EB-76 00-00 C8-87 BE-E5 EB-76 00-00>
+43/52 Test #43: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <D0-15 BE-E5 DB-75 00-00 17-00 00-00 00-00 00-00 17-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 40-86 BE-E5 EB-76 00-00 C8-87 BE-E5 EB-76 00-00 C8-87 BE-E5 EB-76 00-00> ...   Passed    0.02 sec
+      Start 44: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <80-17 BE-E5 DB-75 00-00 10-00 00-00 00-00 00-00 10-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 40-90 BE-E5 EB-76 00-00 C8-91 BE-E5 EB-76 00-00 C8-91 BE-E5 EB-76 00-00>
+44/52 Test #44: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <80-17 BE-E5 DB-75 00-00 10-00 00-00 00-00 00-00 10-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 40-90 BE-E5 EB-76 00-00 C8-91 BE-E5 EB-76 00-00 C8-91 BE-E5 EB-76 00-00> ...   Passed    0.02 sec
+      Start 45: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <00-19 BE-E5 DB-75 00-00 12-00 00-00 00-00 00-00 12-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 40-9A BE-E5 EB-76 00-00 00-9C BE-E5 EB-76 00-00 00-9C BE-E5 EB-76 00-00>
+45/52 Test #45: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <00-19 BE-E5 DB-75 00-00 12-00 00-00 00-00 00-00 12-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 40-9A BE-E5 EB-76 00-00 00-9C BE-E5 EB-76 00-00 00-9C BE-E5 EB-76 00-00> ...   Passed    0.02 sec
+      Start 46: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <B0-1A BE-E5 DB-75 00-00 11-00 00-00 00-00 00-00 11-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 40-A4 BE-E5 EB-76 00-00 C8-A5 BE-E5 EB-76 00-00 C8-A5 BE-E5 EB-76 00-00>
+46/52 Test #46: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <B0-1A BE-E5 DB-75 00-00 11-00 00-00 00-00 00-00 11-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 40-A4 BE-E5 EB-76 00-00 C8-A5 BE-E5 EB-76 00-00 C8-A5 BE-E5 EB-76 00-00> ...   Passed    0.02 sec
+      Start 47: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <30-1C BE-E5 DB-75 00-00 11-00 00-00 00-00 00-00 11-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 40-AE BE-E5 EB-76 00-00 C8-AF BE-E5 EB-76 00-00 C8-AF BE-E5 EB-76 00-00>
+47/52 Test #47: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <30-1C BE-E5 DB-75 00-00 11-00 00-00 00-00 00-00 11-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 40-AE BE-E5 EB-76 00-00 C8-AF BE-E5 EB-76 00-00 C8-AF BE-E5 EB-76 00-00> ...   Passed    0.03 sec
+      Start 48: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <30-0C BE-E5 0B-76 00-00 0A-00 00-00 00-00 00-00 70-72 69-6E 74-20 2D-2B 78-3B 00-BE BE-BE BE-BE 40-15 BE-E5 CB-76 00-00 58-16 BE-E5 CB-76 00-00 58-16 BE-E5 CB-76 00-00>
+48/52 Test #48: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <30-0C BE-E5 0B-76 00-00 0A-00 00-00 00-00 00-00 70-72 69-6E 74-20 2D-2B 78-3B 00-BE BE-BE BE-BE 40-15 BE-E5 CB-76 00-00 58-16 BE-E5 CB-76 00-00 58-16 BE-E5 CB-76 00-00> ...   Passed    0.02 sec
+      Start 49: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <40-1E BE-E5 DB-75 00-00 16-00 00-00 00-00 00-00 16-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 80-0A BE-E5 FB-76 00-00 78-0C BE-E5 FB-76 00-00 78-0C BE-E5 FB-76 00-00>
+49/52 Test #49: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <40-1E BE-E5 DB-75 00-00 16-00 00-00 00-00 00-00 16-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 80-0A BE-E5 FB-76 00-00 78-0C BE-E5 FB-76 00-00 78-0C BE-E5 FB-76 00-00> ...   Passed    0.02 sec
+      Start 50: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <C0-1F BE-E5 DB-75 00-00 1A-00 00-00 00-00 00-00 1A-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 80-84 BE-E5 0B-77 00-00 B0-86 BE-E5 0B-77 00-00 B0-86 BE-E5 0B-77 00-00>
+50/52 Test #50: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <C0-1F BE-E5 DB-75 00-00 1A-00 00-00 00-00 00-00 1A-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 80-84 BE-E5 0B-77 00-00 B0-86 BE-E5 0B-77 00-00 B0-86 BE-E5 0B-77 00-00> ...   Passed    0.02 sec
+      Start 51: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <50-07 BE-E5 EB-75 00-00 2A-00 00-00 00-00 00-00 2A-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 80-10 BE-E5 2B-77 00-00 C8-13 BE-E5 2B-77 00-00 C8-13 BE-E5 2B-77 00-00>
+51/52 Test #51: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <50-07 BE-E5 EB-75 00-00 2A-00 00-00 00-00 00-00 2A-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 80-10 BE-E5 2B-77 00-00 C8-13 BE-E5 2B-77 00-00 C8-13 BE-E5 2B-77 00-00> ...   Passed    0.02 sec
+      Start 52: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <10-11 BE-E5 0B-76 00-00 0C-00 00-00 00-00 00-00 77-68 69-6C 65-20 28-30 29-20 7B-7D 00-BE BE-BE 40-05 BE-E5 BB-76 00-00 20-06 BE-E5 BB-76 00-00 20-06 BE-E5 BB-76 00-00>
+52/52 Test #52: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <10-11 BE-E5 0B-76 00-00 0C-00 00-00 00-00 00-00 77-68 69-6C 65-20 28-30 29-20 7B-7D 00-BE BE-BE 40-05 BE-E5 BB-76 00-00 20-06 BE-E5 BB-76 00-00 20-06 BE-E5 BB-76 00-00> ...   Passed    0.02 sec
+
+100% tests passed out of 52
+
+Total Test time (real) =  10.34 sec

@@ -103,6 +103,7 @@ def test_sample_10(interpreter_bin, first, second, third, expected):
 
 
 
+# name collision
 def test_sample_11_division_by_zero(interpreter_bin):
     result = common.run_file(interpreter_bin, get_test_path("test11.lang"), [0])
     assert result.returncode == 1

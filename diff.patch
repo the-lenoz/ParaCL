@@ -1,0 +1,892 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 8fdfe61..37cde8f 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -11,6 +11,8 @@ set(CMAKE_CXX_SCAN_FOR_MODULES ON)
+ 
+ include(cmake/CPM.cmake)
+ 
++add_compile_options(-Wall -Wextra)
++
+ add_subdirectory(src)
+ 
+ include(CTest)
+diff --git a/cmake/PytestAddTests.cmake b/cmake/PytestAddTests.cmake
+index 9b2487f..6475f3d 100644
+--- a/cmake/PytestAddTests.cmake
++++ b/cmake/PytestAddTests.cmake
+@@ -124,6 +124,7 @@ if(CMAKE_SCRIPT_MODE_FILE)
+         )
+ 
+         # Check for errors during test collection.
++        # WTF is that??
+         string(REGEX MATCH "(=+ ERRORS =+|ERROR:).*" _error "${_output_lines}")
+ 
+         if (_error)
+diff --git a/sanitizer-probes/ctest.log b/sanitizer-probes/ctest.log
+new file mode 100644
+index 0000000..a11648b
+--- /dev/null
++++ b/sanitizer-probes/ctest.log
+@@ -0,0 +1,109 @@
++Test project /home/alexander/projects/review/the-lenoz-ParaCL/build/sanitizers
++      Start  1: paracl_e2e.test_sample_1[negative]
++ 1/52 Test  #1: paracl_e2e.test_sample_1[negative] ......................................................................................................................................................................................................   Passed    0.20 sec
++      Start  2: paracl_e2e.test_sample_1[zero]
++ 2/52 Test  #2: paracl_e2e.test_sample_1[zero] ..........................................................................................................................................................................................................   Passed    0.21 sec
++      Start  3: paracl_e2e.test_sample_1[two]
++ 3/52 Test  #3: paracl_e2e.test_sample_1[two] ...........................................................................................................................................................................................................   Passed    0.20 sec
++      Start  4: paracl_e2e.test_sample_1[ten]
++ 4/52 Test  #4: paracl_e2e.test_sample_1[ten] ...........................................................................................................................................................................................................   Passed    0.20 sec
++      Start  5: paracl_e2e.test_sample_1[twenty]
++ 5/52 Test  #5: paracl_e2e.test_sample_1[twenty] ........................................................................................................................................................................................................   Passed    0.20 sec
++      Start  6: paracl_e2e.test_sample_2[negative]
++ 6/52 Test  #6: paracl_e2e.test_sample_2[negative] ......................................................................................................................................................................................................   Passed    0.21 sec
++      Start  7: paracl_e2e.test_sample_2[zero]
++ 7/52 Test  #7: paracl_e2e.test_sample_2[zero] ..........................................................................................................................................................................................................   Passed    0.21 sec
++      Start  8: paracl_e2e.test_sample_2[positive]
++ 8/52 Test  #8: paracl_e2e.test_sample_2[positive] ......................................................................................................................................................................................................   Passed    0.20 sec
++      Start  9: paracl_e2e.test_sample_6[empty]
++ 9/52 Test  #9: paracl_e2e.test_sample_6[empty] .........................................................................................................................................................................................................   Passed    0.20 sec
++      Start 10: paracl_e2e.test_sample_6[single]
++10/52 Test #10: paracl_e2e.test_sample_6[single] ........................................................................................................................................................................................................   Passed    0.21 sec
++      Start 11: paracl_e2e.test_sample_6[three]
++11/52 Test #11: paracl_e2e.test_sample_6[three] .........................................................................................................................................................................................................   Passed    0.21 sec
++      Start 12: paracl_e2e.test_sample_6[six]
++12/52 Test #12: paracl_e2e.test_sample_6[six] ...........................................................................................................................................................................................................   Passed    0.20 sec
++      Start 13: paracl_e2e.test_sample_7[positive]
++13/52 Test #13: paracl_e2e.test_sample_7[positive] ......................................................................................................................................................................................................   Passed    0.20 sec
++      Start 14: paracl_e2e.test_sample_7[zero]
++14/52 Test #14: paracl_e2e.test_sample_7[zero] ..........................................................................................................................................................................................................   Passed    0.20 sec
++      Start 15: paracl_e2e.test_sample_7[negative]
++15/52 Test #15: paracl_e2e.test_sample_7[negative] ......................................................................................................................................................................................................   Passed    0.20 sec
++      Start 16: paracl_e2e.test_sample_8[less]
++16/52 Test #16: paracl_e2e.test_sample_8[less] ..........................................................................................................................................................................................................   Passed    0.20 sec
++      Start 17: paracl_e2e.test_sample_8[equal]
++17/52 Test #17: paracl_e2e.test_sample_8[equal] .........................................................................................................................................................................................................   Passed    0.20 sec
++      Start 18: paracl_e2e.test_sample_8[greater]
++18/52 Test #18: paracl_e2e.test_sample_8[greater] .......................................................................................................................................................................................................   Passed    0.21 sec
++      Start 19: paracl_e2e.test_sample_9[skip-outer]
++19/52 Test #19: paracl_e2e.test_sample_9[skip-outer] ....................................................................................................................................................................................................   Passed    0.19 sec
++      Start 20: paracl_e2e.test_sample_9[skip-inner]
++20/52 Test #20: paracl_e2e.test_sample_9[skip-inner] ....................................................................................................................................................................................................   Passed    0.21 sec
++      Start 21: paracl_e2e.test_sample_9[one-row]
++21/52 Test #21: paracl_e2e.test_sample_9[one-row] .......................................................................................................................................................................................................   Passed    0.20 sec
++      Start 22: paracl_e2e.test_sample_9[three-rows]
++22/52 Test #22: paracl_e2e.test_sample_9[three-rows] ....................................................................................................................................................................................................   Passed    0.20 sec
++      Start 23: paracl_e2e.test_sample_10[positive]
++23/52 Test #23: paracl_e2e.test_sample_10[positive] .....................................................................................................................................................................................................   Passed    0.20 sec
++      Start 24: paracl_e2e.test_sample_10[negative]
++24/52 Test #24: paracl_e2e.test_sample_10[negative] .....................................................................................................................................................................................................   Passed    0.20 sec
++      Start 25: paracl_e2e.test_sample_10[zero]
++25/52 Test #25: paracl_e2e.test_sample_10[zero] .........................................................................................................................................................................................................   Passed    0.20 sec
++      Start 26: paracl_e2e.test_sample_11_division_by_zero
++26/52 Test #26: paracl_e2e.test_sample_11_division_by_zero ..............................................................................................................................................................................................   Passed    0.20 sec
++      Start 27: paracl_e2e.test_sample_11_division_by_zero
++27/52 Test #27: paracl_e2e.test_sample_11_division_by_zero ..............................................................................................................................................................................................   Passed    0.20 sec
++      Start 28: paracl_e2e.test_sample_12_missing_expression
++28/52 Test #28: paracl_e2e.test_sample_12_missing_expression ............................................................................................................................................................................................   Passed    0.20 sec
++      Start 29: paracl_e2e.test_sample_13_missing_semicolon
++29/52 Test #29: paracl_e2e.test_sample_13_missing_semicolon .............................................................................................................................................................................................   Passed    0.20 sec
++      Start 30: paracl_e2e.test_sample_14_unexpected_character
++30/52 Test #30: paracl_e2e.test_sample_14_unexpected_character ..........................................................................................................................................................................................   Passed    0.20 sec
++      Start 31: paracl_e2e.test_sample_15_invalid_input
++31/52 Test #31: paracl_e2e.test_sample_15_invalid_input .................................................................................................................................................................................................   Passed    0.20 sec
++      Start 32: paracl_e2e.test_sample_16_missing_file
++32/52 Test #32: paracl_e2e.test_sample_16_missing_file ..................................................................................................................................................................................................   Passed    0.21 sec
++      Start 33: paracl_e2e.test_repl[arithmetic]
++33/52 Test #33: paracl_e2e.test_repl[arithmetic] ........................................................................................................................................................................................................   Passed    0.35 sec
++      Start 34: paracl_e2e.test_repl[reassignment]
++34/52 Test #34: paracl_e2e.test_repl[reassignment] ......................................................................................................................................................................................................   Passed    0.46 sec
++      Start 35: paracl_e2e.test_repl_multiline_loop
++35/52 Test #35: paracl_e2e.test_repl_multiline_loop .....................................................................................................................................................................................................   Passed    0.61 sec
++      Start 36: paracl_e2e.test_repl_input
++36/52 Test #36: paracl_e2e.test_repl_input ..............................................................................................................................................................................................................   Passed    0.46 sec
++      Start 37: paracl_e2e.test_repl_error[missing-expression]
++37/52 Test #37: paracl_e2e.test_repl_error[missing-expression] ..........................................................................................................................................................................................   Passed    0.40 sec
++      Start 38: paracl_e2e.test_repl_error[unexpected-character]
++38/52 Test #38: paracl_e2e.test_repl_error[unexpected-character] ........................................................................................................................................................................................   Passed    0.41 sec
++      Start 39: paracl_e2e.test_repl_error[division-by-zero]
++39/52 Test #39: paracl_e2e.test_repl_error[division-by-zero] ............................................................................................................................................................................................   Passed    0.41 sec
++      Start 40: paracl_e2e.test_repl_error[invalid-input]
++40/52 Test #40: paracl_e2e.test_repl_error[invalid-input] ...............................................................................................................................................................................................   Passed    0.46 sec
++      Start 41: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <D0-02 BE-E5 0B-76 00-00 00-00 00-00 00-00 00-00 00-BE BE-BE BE-BE BE-BE BE-BE BE-BE BE-BE BE-BE 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00>
++41/52 Test #41: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <D0-02 BE-E5 0B-76 00-00 00-00 00-00 00-00 00-00 00-BE BE-BE BE-BE BE-BE BE-BE BE-BE BE-BE BE-BE 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00> ...   Passed    0.02 sec
++      Start 42: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <50-14 BE-E5 DB-75 00-00 1B-00 00-00 00-00 00-00 1B-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00>
++42/52 Test #42: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <50-14 BE-E5 DB-75 00-00 1B-00 00-00 00-00 00-00 1B-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00> ...   Passed    0.02 sec
++      Start 43: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <D0-15 BE-E5 DB-75 00-00 17-00 00-00 00-00 00-00 17-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 40-86 BE-E5 EB-76 00-00 C8-87 BE-E5 EB-76 00-00 C8-87 BE-E5 EB-76 00-00>
++43/52 Test #43: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <D0-15 BE-E5 DB-75 00-00 17-00 00-00 00-00 00-00 17-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 40-86 BE-E5 EB-76 00-00 C8-87 BE-E5 EB-76 00-00 C8-87 BE-E5 EB-76 00-00> ...   Passed    0.02 sec
++      Start 44: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <80-17 BE-E5 DB-75 00-00 10-00 00-00 00-00 00-00 10-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 40-90 BE-E5 EB-76 00-00 C8-91 BE-E5 EB-76 00-00 C8-91 BE-E5 EB-76 00-00>
++44/52 Test #44: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <80-17 BE-E5 DB-75 00-00 10-00 00-00 00-00 00-00 10-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 40-90 BE-E5 EB-76 00-00 C8-91 BE-E5 EB-76 00-00 C8-91 BE-E5 EB-76 00-00> ...   Passed    0.02 sec
++      Start 45: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <00-19 BE-E5 DB-75 00-00 12-00 00-00 00-00 00-00 12-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 40-9A BE-E5 EB-76 00-00 00-9C BE-E5 EB-76 00-00 00-9C BE-E5 EB-76 00-00>
++45/52 Test #45: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <00-19 BE-E5 DB-75 00-00 12-00 00-00 00-00 00-00 12-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 40-9A BE-E5 EB-76 00-00 00-9C BE-E5 EB-76 00-00 00-9C BE-E5 EB-76 00-00> ...   Passed    0.02 sec
++      Start 46: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <B0-1A BE-E5 DB-75 00-00 11-00 00-00 00-00 00-00 11-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 40-A4 BE-E5 EB-76 00-00 C8-A5 BE-E5 EB-76 00-00 C8-A5 BE-E5 EB-76 00-00>
++46/52 Test #46: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <B0-1A BE-E5 DB-75 00-00 11-00 00-00 00-00 00-00 11-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 40-A4 BE-E5 EB-76 00-00 C8-A5 BE-E5 EB-76 00-00 C8-A5 BE-E5 EB-76 00-00> ...   Passed    0.02 sec
++      Start 47: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <30-1C BE-E5 DB-75 00-00 11-00 00-00 00-00 00-00 11-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 40-AE BE-E5 EB-76 00-00 C8-AF BE-E5 EB-76 00-00 C8-AF BE-E5 EB-76 00-00>
++47/52 Test #47: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <30-1C BE-E5 DB-75 00-00 11-00 00-00 00-00 00-00 11-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 40-AE BE-E5 EB-76 00-00 C8-AF BE-E5 EB-76 00-00 C8-AF BE-E5 EB-76 00-00> ...   Passed    0.03 sec
++      Start 48: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <30-0C BE-E5 0B-76 00-00 0A-00 00-00 00-00 00-00 70-72 69-6E 74-20 2D-2B 78-3B 00-BE BE-BE BE-BE 40-15 BE-E5 CB-76 00-00 58-16 BE-E5 CB-76 00-00 58-16 BE-E5 CB-76 00-00>
++48/52 Test #48: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <30-0C BE-E5 0B-76 00-00 0A-00 00-00 00-00 00-00 70-72 69-6E 74-20 2D-2B 78-3B 00-BE BE-BE BE-BE 40-15 BE-E5 CB-76 00-00 58-16 BE-E5 CB-76 00-00 58-16 BE-E5 CB-76 00-00> ...   Passed    0.02 sec
++      Start 49: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <40-1E BE-E5 DB-75 00-00 16-00 00-00 00-00 00-00 16-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 80-0A BE-E5 FB-76 00-00 78-0C BE-E5 FB-76 00-00 78-0C BE-E5 FB-76 00-00>
++49/52 Test #49: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <40-1E BE-E5 DB-75 00-00 16-00 00-00 00-00 00-00 16-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 80-0A BE-E5 FB-76 00-00 78-0C BE-E5 FB-76 00-00 78-0C BE-E5 FB-76 00-00> ...   Passed    0.02 sec
++      Start 50: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <C0-1F BE-E5 DB-75 00-00 1A-00 00-00 00-00 00-00 1A-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 80-84 BE-E5 0B-77 00-00 B0-86 BE-E5 0B-77 00-00 B0-86 BE-E5 0B-77 00-00>
++50/52 Test #50: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <C0-1F BE-E5 DB-75 00-00 1A-00 00-00 00-00 00-00 1A-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 80-84 BE-E5 0B-77 00-00 B0-86 BE-E5 0B-77 00-00 B0-86 BE-E5 0B-77 00-00> ...   Passed    0.02 sec
++      Start 51: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <50-07 BE-E5 EB-75 00-00 2A-00 00-00 00-00 00-00 2A-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 80-10 BE-E5 2B-77 00-00 C8-13 BE-E5 2B-77 00-00 C8-13 BE-E5 2B-77 00-00>
++51/52 Test #51: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <50-07 BE-E5 EB-75 00-00 2A-00 00-00 00-00 00-00 2A-00 00-00 00-00 00-00 BE-BE BE-BE BE-BE BE-BE 80-10 BE-E5 2B-77 00-00 C8-13 BE-E5 2B-77 00-00 C8-13 BE-E5 2B-77 00-00> ...   Passed    0.02 sec
++      Start 52: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <10-11 BE-E5 0B-76 00-00 0C-00 00-00 00-00 00-00 77-68 69-6C 65-20 28-30 29-20 7B-7D 00-BE BE-BE 40-05 BE-E5 BB-76 00-00 20-06 BE-E5 BB-76 00-00 20-06 BE-E5 BB-76 00-00>
++52/52 Test #52: Driver/ParserTestFixture.TestLexicalAnalysis/56-byte object <10-11 BE-E5 0B-76 00-00 0C-00 00-00 00-00 00-00 77-68 69-6C 65-20 28-30 29-20 7B-7D 00-BE BE-BE 40-05 BE-E5 BB-76 00-00 20-06 BE-E5 BB-76 00-00 20-06 BE-E5 BB-76 00-00> ...   Passed    0.02 sec
++
++100% tests passed out of 52
++
++Total Test time (real) =  10.34 sec
+diff --git a/sanitizer-probes/flat-block.log b/sanitizer-probes/flat-block.log
+new file mode 100644
+index 0000000..bae6315
+--- /dev/null
++++ b/sanitizer-probes/flat-block.log
+@@ -0,0 +1,253 @@
++AddressSanitizer:DEADLYSIGNAL
++=================================================================
++==39568==ERROR: AddressSanitizer: stack-overflow on address 0x7ffde17e1fe8 (pc 0x7f0475b2df5e bp 0x7ffde17e2830 sp 0x7ffde17e1ff0 T0)
++    #0 0x7f0475b2df5e in operator delete(void*, unsigned long) (/nix/store/7a2cjhcgzyym5zaz6m4fksw47qvm150w-gcc-16.2.0-lib/lib/libasan.so.8+0x12df5e)
++    #1 0x620d8617a8e8 in IntNode::~IntNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:77
++    #2 0x620d8615c68e in std::default_delete<ExprNode>::operator()(ExprNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #3 0x620d8614085e in std::unique_ptr<ExprNode, std::default_delete<ExprNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #4 0x620d8616fdaa in AssignmentStmtNode::~AssignmentStmtNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:403
++    #5 0x620d8616ffc9 in AssignmentStmtNode::~AssignmentStmtNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:403
++    #6 0x620d8615d5c4 in std::default_delete<StmtNode>::operator()(StmtNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #7 0x620d86142eb0 in std::unique_ptr<StmtNode, std::default_delete<StmtNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #8 0x620d8615cf60 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #9 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #10 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #11 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #12 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #13 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #14 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #15 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #16 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #17 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #18 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #19 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #20 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #21 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #22 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #23 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #24 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #25 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #26 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #27 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #28 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #29 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #30 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #31 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #32 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #33 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #34 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #35 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #36 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #37 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #38 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #39 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #40 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #41 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #42 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #43 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #44 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #45 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #46 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #47 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #48 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #49 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #50 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #51 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #52 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #53 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #54 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #55 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #56 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #57 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #58 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #59 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #60 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #61 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #62 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #63 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #64 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #65 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #66 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #67 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #68 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #69 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #70 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #71 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #72 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #73 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #74 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #75 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #76 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #77 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #78 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #79 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #80 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #81 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #82 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #83 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #84 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #85 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #86 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #87 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #88 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #89 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #90 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #91 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #92 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #93 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #94 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #95 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #96 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #97 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #98 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #99 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #100 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #101 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #102 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #103 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #104 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #105 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #106 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #107 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #108 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #109 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #110 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #111 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #112 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #113 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #114 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #115 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #116 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #117 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #118 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #119 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #120 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #121 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #122 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #123 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #124 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #125 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #126 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #127 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #128 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #129 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #130 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #131 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #132 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #133 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #134 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #135 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #136 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #137 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #138 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #139 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #140 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #141 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #142 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #143 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #144 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #145 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #146 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #147 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #148 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #149 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #150 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #151 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #152 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #153 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #154 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #155 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #156 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #157 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #158 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #159 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #160 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #161 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #162 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #163 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #164 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #165 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #166 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #167 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #168 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #169 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #170 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #171 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #172 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #173 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #174 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #175 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #176 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #177 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #178 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #179 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #180 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #181 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #182 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #183 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #184 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #185 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #186 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #187 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #188 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #189 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #190 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #191 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #192 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #193 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #194 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #195 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #196 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #197 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #198 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #199 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #200 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #201 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #202 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #203 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #204 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #205 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #206 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #207 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #208 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #209 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #210 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #211 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #212 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #213 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #214 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #215 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #216 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #217 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #218 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #219 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #220 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #221 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #222 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #223 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #224 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #225 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #226 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #227 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #228 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #229 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #230 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #231 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #232 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #233 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #234 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #235 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #236 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #237 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #238 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #239 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #240 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #241 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #242 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++    #243 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
++    #244 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #245 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
++    #246 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
++
++SUMMARY: AddressSanitizer: stack-overflow /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:77 in IntNode::~IntNode()
++==39568==ABORTING
+diff --git a/sanitizer-probes/overflow-add.lang b/sanitizer-probes/overflow-add.lang
+new file mode 100644
+index 0000000..50bc326
+--- /dev/null
++++ b/sanitizer-probes/overflow-add.lang
+@@ -0,0 +1 @@
++print 2147483647 + 1;
+\ No newline at end of file
+diff --git a/sanitizer-probes/overflow-add.log b/sanitizer-probes/overflow-add.log
+new file mode 100644
+index 0000000..f9cd7af
+--- /dev/null
++++ b/sanitizer-probes/overflow-add.log
+@@ -0,0 +1,13 @@
++/home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/interpreter.cpp:144:19: runtime error: signed integer overflow: 2147483647 + 1 cannot be represented in type 'int'
++    #0 0x6385199fed91 in interpreter::InterpreterVisitor@interpreter::VisitAddNode(AddNode const*) /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/interpreter.cpp:144
++    #1 0x6385196404ba in AddNode::Accept(paracl_parser::Visitor&) const /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:184
++    #2 0x638519a046f6 in interpreter::InterpreterVisitor@interpreter::VisitPrintStmtNode(PrintStmtNode const*) /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/interpreter.cpp:293
++    #3 0x638519643e5e in PrintStmtNode::Accept(paracl_parser::Visitor&) const /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:396
++    #4 0x638519a03258 in interpreter::InterpreterVisitor@interpreter::VisitBlockNode(BlockNode const*) /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/interpreter.cpp:256
++    #5 0x638519642dbd in BlockNode::Accept(paracl_parser::Visitor&) const /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:341
++    #6 0x638519a321d1 in interpreter::ExecuteFile@execute_file(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/execute_file.cppm:37
++    #7 0x638519852085 in main /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/main.cpp:33
++    #8 0x7e79c602b390 in __libc_start_call_main (/nix/store/pqyiidz5mi73wv5f91d48s9plcqyj5bz-glibc-2.44-57/lib/libc.so.6+0x2b390) (BuildId: 342d94d33e8a929e8d32ff5226646738d2236e4a)
++    #9 0x7e79c602b4a7 in __libc_start_main_impl (/nix/store/pqyiidz5mi73wv5f91d48s9plcqyj5bz-glibc-2.44-57/lib/libc.so.6+0x2b4a7) (BuildId: 342d94d33e8a929e8d32ff5226646738d2236e4a)
++    #10 0x63851961deb4 in _start (/home/alexander/projects/review/the-lenoz-ParaCL/build/sanitizers/bin/paracl+0x867eb4)
++
+diff --git a/sanitizer-probes/overflow-div.lang b/sanitizer-probes/overflow-div.lang
+new file mode 100644
+index 0000000..c8b16b0
+--- /dev/null
++++ b/sanitizer-probes/overflow-div.lang
+@@ -0,0 +1 @@
++print (-2147483647 - 1) / -1;
+\ No newline at end of file
+diff --git a/sanitizer-probes/overflow-div.log b/sanitizer-probes/overflow-div.log
+new file mode 100644
+index 0000000..4bb9f04
+--- /dev/null
++++ b/sanitizer-probes/overflow-div.log
+@@ -0,0 +1,13 @@
++/home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/interpreter.cpp:130:19: runtime error: division of -2147483648 by -1 cannot be represented in type 'int'
++    #0 0x6157539c84b3 in interpreter::InterpreterVisitor@interpreter::VisitDivNode(DivNode const*) /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/interpreter.cpp:130
++    #1 0x615753609e7a in DivNode::Accept(paracl_parser::Visitor&) const /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:166
++    #2 0x6157539ce6f6 in interpreter::InterpreterVisitor@interpreter::VisitPrintStmtNode(PrintStmtNode const*) /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/interpreter.cpp:293
++    #3 0x61575360de5e in PrintStmtNode::Accept(paracl_parser::Visitor&) const /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:396
++    #4 0x6157539cd258 in interpreter::InterpreterVisitor@interpreter::VisitBlockNode(BlockNode const*) /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/interpreter.cpp:256
++    #5 0x61575360cdbd in BlockNode::Accept(paracl_parser::Visitor&) const /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:341
++    #6 0x6157539fc1d1 in interpreter::ExecuteFile@execute_file(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/execute_file.cppm:37
++    #7 0x61575381c085 in main /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/main.cpp:33
++    #8 0x752ff6c2b390 in __libc_start_call_main (/nix/store/pqyiidz5mi73wv5f91d48s9plcqyj5bz-glibc-2.44-57/lib/libc.so.6+0x2b390) (BuildId: 342d94d33e8a929e8d32ff5226646738d2236e4a)
++    #9 0x752ff6c2b4a7 in __libc_start_main_impl (/nix/store/pqyiidz5mi73wv5f91d48s9plcqyj5bz-glibc-2.44-57/lib/libc.so.6+0x2b4a7) (BuildId: 342d94d33e8a929e8d32ff5226646738d2236e4a)
++    #10 0x6157535e7eb4 in _start (/home/alexander/projects/review/the-lenoz-ParaCL/build/sanitizers/bin/paracl+0x867eb4)
++
+diff --git a/sanitizer-probes/overflow-mul.lang b/sanitizer-probes/overflow-mul.lang
+new file mode 100644
+index 0000000..5099dce
+--- /dev/null
++++ b/sanitizer-probes/overflow-mul.lang
+@@ -0,0 +1 @@
++print 2147483647 * 2;
+\ No newline at end of file
+diff --git a/sanitizer-probes/overflow-mul.log b/sanitizer-probes/overflow-mul.log
+new file mode 100644
+index 0000000..d1e45f6
+--- /dev/null
++++ b/sanitizer-probes/overflow-mul.log
+@@ -0,0 +1,13 @@
++/home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/interpreter.cpp:112:19: runtime error: signed integer overflow: 2147483647 * 2 cannot be represented in type 'int'
++    #0 0x5f04b1ce1b90 in interpreter::InterpreterVisitor@interpreter::VisitMulNode(MulNode const*) /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/interpreter.cpp:112
++    #1 0x5f04b19239ba in MulNode::Accept(paracl_parser::Visitor&) const /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:147
++    #2 0x5f04b1ce86f6 in interpreter::InterpreterVisitor@interpreter::VisitPrintStmtNode(PrintStmtNode const*) /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/interpreter.cpp:293
++    #3 0x5f04b1927e5e in PrintStmtNode::Accept(paracl_parser::Visitor&) const /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:396
++    #4 0x5f04b1ce7258 in interpreter::InterpreterVisitor@interpreter::VisitBlockNode(BlockNode const*) /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/interpreter.cpp:256
++    #5 0x5f04b1926dbd in BlockNode::Accept(paracl_parser::Visitor&) const /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:341
++    #6 0x5f04b1d161d1 in interpreter::ExecuteFile@execute_file(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/execute_file.cppm:37
++    #7 0x5f04b1b36085 in main /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/main.cpp:33
++    #8 0x77967982b390 in __libc_start_call_main (/nix/store/pqyiidz5mi73wv5f91d48s9plcqyj5bz-glibc-2.44-57/lib/libc.so.6+0x2b390) (BuildId: 342d94d33e8a929e8d32ff5226646738d2236e4a)
++    #9 0x77967982b4a7 in __libc_start_main_impl (/nix/store/pqyiidz5mi73wv5f91d48s9plcqyj5bz-glibc-2.44-57/lib/libc.so.6+0x2b4a7) (BuildId: 342d94d33e8a929e8d32ff5226646738d2236e4a)
++    #10 0x5f04b1901eb4 in _start (/home/alexander/projects/review/the-lenoz-ParaCL/build/sanitizers/bin/paracl+0x867eb4)
++
+diff --git a/sanitizer-probes/overflow-neg.lang b/sanitizer-probes/overflow-neg.lang
+new file mode 100644
+index 0000000..5773c21
+--- /dev/null
++++ b/sanitizer-probes/overflow-neg.lang
+@@ -0,0 +1 @@
++print -(-2147483647 - 1);
+\ No newline at end of file
+diff --git a/sanitizer-probes/overflow-neg.log b/sanitizer-probes/overflow-neg.log
+new file mode 100644
+index 0000000..6db0d78
+--- /dev/null
++++ b/sanitizer-probes/overflow-neg.log
+@@ -0,0 +1,13 @@
++/home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/interpreter.cpp:86:10: runtime error: negation of -2147483648 cannot be represented in type 'int'; cast to an unsigned type to negate this value to itself
++    #0 0x594aa4991ec4 in interpreter::InterpreterVisitor@interpreter::VisitUnaryMinusNode(UnaryMinusNode const*) /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/interpreter.cpp:86
++    #1 0x594aa45d3f9c in UnaryMinusNode::Accept(paracl_parser::Visitor&) const /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:115
++    #2 0x594aa49996f6 in interpreter::InterpreterVisitor@interpreter::VisitPrintStmtNode(PrintStmtNode const*) /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/interpreter.cpp:293
++    #3 0x594aa45d8e5e in PrintStmtNode::Accept(paracl_parser::Visitor&) const /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:396
++    #4 0x594aa4998258 in interpreter::InterpreterVisitor@interpreter::VisitBlockNode(BlockNode const*) /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/interpreter.cpp:256
++    #5 0x594aa45d7dbd in BlockNode::Accept(paracl_parser::Visitor&) const /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:341
++    #6 0x594aa49c71d1 in interpreter::ExecuteFile@execute_file(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/execute_file.cppm:37
++    #7 0x594aa47e7085 in main /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/main.cpp:33
++    #8 0x7ad876a2b390 in __libc_start_call_main (/nix/store/pqyiidz5mi73wv5f91d48s9plcqyj5bz-glibc-2.44-57/lib/libc.so.6+0x2b390) (BuildId: 342d94d33e8a929e8d32ff5226646738d2236e4a)
++    #9 0x7ad876a2b4a7 in __libc_start_main_impl (/nix/store/pqyiidz5mi73wv5f91d48s9plcqyj5bz-glibc-2.44-57/lib/libc.so.6+0x2b4a7) (BuildId: 342d94d33e8a929e8d32ff5226646738d2236e4a)
++    #10 0x594aa45b2eb4 in _start (/home/alexander/projects/review/the-lenoz-ParaCL/build/sanitizers/bin/paracl+0x867eb4)
++
+diff --git a/sanitizer-probes/overflow-sub.lang b/sanitizer-probes/overflow-sub.lang
+new file mode 100644
+index 0000000..c1faf2e
+--- /dev/null
++++ b/sanitizer-probes/overflow-sub.lang
+@@ -0,0 +1 @@
++print (-2147483647 - 1) - 1;
+\ No newline at end of file
+diff --git a/sanitizer-probes/overflow-sub.log b/sanitizer-probes/overflow-sub.log
+new file mode 100644
+index 0000000..ec7f788
+--- /dev/null
++++ b/sanitizer-probes/overflow-sub.log
+@@ -0,0 +1,13 @@
++/home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/interpreter.cpp:158:19: runtime error: signed integer overflow: -2147483648 - 1 cannot be represented in type 'int'
++    #0 0x617fe832364d in interpreter::InterpreterVisitor@interpreter::VisitSubNode(SubNode const*) /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/interpreter.cpp:158
++    #1 0x617fe7f6497a in SubNode::Accept(paracl_parser::Visitor&) const /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:203
++    #2 0x617fe83286f6 in interpreter::InterpreterVisitor@interpreter::VisitPrintStmtNode(PrintStmtNode const*) /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/interpreter.cpp:293
++    #3 0x617fe7f67e5e in PrintStmtNode::Accept(paracl_parser::Visitor&) const /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:396
++    #4 0x617fe8327258 in interpreter::InterpreterVisitor@interpreter::VisitBlockNode(BlockNode const*) /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/interpreter.cpp:256
++    #5 0x617fe7f66dbd in BlockNode::Accept(paracl_parser::Visitor&) const /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:341
++    #6 0x617fe83561d1 in interpreter::ExecuteFile@execute_file(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/execute_file.cppm:37
++    #7 0x617fe8176085 in main /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/main.cpp:33
++    #8 0x7d9803e2b390 in __libc_start_call_main (/nix/store/pqyiidz5mi73wv5f91d48s9plcqyj5bz-glibc-2.44-57/lib/libc.so.6+0x2b390) (BuildId: 342d94d33e8a929e8d32ff5226646738d2236e4a)
++    #9 0x7d9803e2b4a7 in __libc_start_main_impl (/nix/store/pqyiidz5mi73wv5f91d48s9plcqyj5bz-glibc-2.44-57/lib/libc.so.6+0x2b4a7) (BuildId: 342d94d33e8a929e8d32ff5226646738d2236e4a)
++    #10 0x617fe7f41eb4 in _start (/home/alexander/projects/review/the-lenoz-ParaCL/build/sanitizers/bin/paracl+0x867eb4)
++
+diff --git a/sanitizer-probes/rebuild.log b/sanitizer-probes/rebuild.log
+new file mode 100644
+index 0000000..44d7581
+--- /dev/null
++++ b/sanitizer-probes/rebuild.log
+@@ -0,0 +1,74 @@
++[1/1] Cleaning all built files...
++Cleaning... 144 files.
++[1/72] [FLEX][ParaCLLexer] Building scanner with flex 2.6.4
++[2/72] [BISON][ParaCLParser] Building parser with bison 3.8.2
++[3/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/exceptions/exceptions.cppm for CXX dependencies
++[4/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/build/sanitizers/src/lib/parser/generated/parser.tab.cc for CXX dependencies
++[5/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/build/sanitizers/src/lib/parser/generated/lex.yy.cc for CXX dependencies
++[6/72] Generating CXX dyndep file src/lib/exceptions/CMakeFiles/exceptions.dir/CXX.dd
++[7/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/environment/environment.cppm for CXX dependencies
++[8/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/parser.cppm for CXX dependencies
++[9/72] Generating CXX dyndep file src/lib/parser/CMakeFiles/parser_lib.dir/CXX.dd
++[10/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/file_management/file_management.cppm for CXX dependencies
++[11/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/dumper/one_line_dumper.cpp for CXX dependencies
++[12/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/dumper/dumper.cppm for CXX dependencies
++[13/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/build/sanitizers/_deps/fmt-src/src/format.cc for CXX dependencies
++[14/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/build/sanitizers/_deps/fmt-src/src/os.cc for CXX dependencies
++[15/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/build/sanitizers/_deps/googletest-src/googletest/src/gtest-all.cc for CXX dependencies
++[16/72] Generating CXX dyndep file src/lib/environment/CMakeFiles/environment.dir/CXX.dd
++[17/72] Generating CXX dyndep file src/lib/file_management/CMakeFiles/file_management.dir/CXX.dd
++[18/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/dumper/graphviz_dumper.cpp for CXX dependencies
++[19/72] Generating CXX dyndep file src/lib/dumper/CMakeFiles/dumper.dir/CXX.dd
++[20/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/main.cpp for CXX dependencies
++[21/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/interpreter.cpp for CXX dependencies
++[22/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/interpreter.cppm for CXX dependencies
++[23/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/repl.cpp for CXX dependencies
++[24/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/execute_file.cppm for CXX dependencies
++[25/72] Generating CXX dyndep file _deps/fmt-build/CMakeFiles/fmt.dir/CXX.dd
++[26/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/repl.cppm for CXX dependencies
++[27/72] Generating CXX dyndep file _deps/googletest-build/googletest/CMakeFiles/gtest.dir/CXX.dd
++[28/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/build/sanitizers/_deps/googletest-src/googlemock/src/gmock-all.cc for CXX dependencies
++[29/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/build/sanitizers/_deps/googletest-src/googletest/src/gtest_main.cc for CXX dependencies
++[30/72] Generating CXX dyndep file src/interpreter/CMakeFiles/paracl.dir/CXX.dd
++[31/72] Building CXX object _deps/fmt-build/CMakeFiles/fmt.dir/src/os.cc.o
++[32/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/build/sanitizers/_deps/fmt-src/src/fmt-c.cc for CXX dependencies
++[33/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/tests/unit/driver_test.cpp for CXX dependencies
++[34/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/tests/unit/test_visitor.cppm for CXX dependencies
++[35/72] Generating CXX dyndep file _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/CXX.dd
++[36/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/build/sanitizers/_deps/googletest-src/googlemock/src/gmock_main.cc for CXX dependencies
++[37/72] Building CXX object _deps/fmt-build/CMakeFiles/fmt.dir/src/format.cc.o
++[38/72] Generating CXX dyndep file _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/CXX.dd
++[39/72] Building CXX object src/lib/exceptions/CMakeFiles/exceptions.dir/exceptions.cppm.o
++[40/72] Building CXX object src/lib/environment/CMakeFiles/environment.dir/environment.cppm.o
++[41/72] Building CXX object src/lib/parser/CMakeFiles/parser_lib.dir/generated/parser.tab.cc.o
++[42/72] Building CXX object _deps/googletest-build/googletest/CMakeFiles/gtest.dir/src/gtest-all.cc.o
++[43/72] Building CXX object src/lib/parser/CMakeFiles/parser_lib.dir/generated/lex.yy.cc.o
++[44/72] Building CXX object src/lib/parser/CMakeFiles/parser_lib.dir/parser.cppm.o
++[45/72] Building CXX object src/lib/file_management/CMakeFiles/file_management.dir/file_management.cppm.o
++[46/72] Building CXX object src/interpreter/CMakeFiles/paracl.dir/interpreter.cppm.o
++[47/72] Building CXX object src/lib/dumper/CMakeFiles/dumper.dir/dumper.cppm.o
++[48/72] Building CXX object src/lib/dumper/CMakeFiles/dumper.dir/one_line_dumper.cpp.o
++[49/72] Building CXX object src/interpreter/CMakeFiles/paracl.dir/interpreter.cpp.o
++[50/72] Building CXX object src/interpreter/CMakeFiles/paracl.dir/execute_file.cppm.o
++[51/72] Building CXX object src/interpreter/CMakeFiles/paracl.dir/repl.cppm.o
++[52/72] Building CXX object src/lib/dumper/CMakeFiles/dumper.dir/graphviz_dumper.cpp.o
++[53/72] Building CXX object src/interpreter/CMakeFiles/paracl.dir/repl.cpp.o
++[54/72] Linking CXX static library _deps/fmt-build/libfmtd.a
++[55/72] Generating CXX dyndep file _deps/fmt-build/CMakeFiles/fmt-c.dir/CXX.dd
++[56/72] Generating CXX dyndep file tests/unit/CMakeFiles/unit_tests.dir/CXX.dd
++[57/72] Building CXX object src/interpreter/CMakeFiles/paracl.dir/main.cpp.o
++[58/72] Generating CXX dyndep file _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/CXX.dd
++[59/72] Linking CXX static library lib/libgtest.a
++[60/72] Building CXX object _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/src/gmock-all.cc.o
++[61/72] Linking CXX executable bin/paracl
++[62/72] Building CXX object _deps/fmt-build/CMakeFiles/fmt-c.dir/src/fmt-c.cc.o
++[63/72] Building CXX object _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o
++[64/72] Linking CXX static library lib/libgmock.a
++[65/72] Building CXX object tests/unit/CMakeFiles/unit_tests.dir/test_visitor.cppm.o
++[66/72] Building CXX object _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/src/gmock_main.cc.o
++[67/72] Linking CXX static library lib/libgtest_main.a
++[68/72] Linking CXX static library _deps/fmt-build/libfmt-c.a
++[69/72] Generating paracl_e2e_tests.cmake
++[70/72] Linking CXX static library lib/libgmock_main.a
++[71/72] Building CXX object tests/unit/CMakeFiles/unit_tests.dir/driver_test.cpp.o
++[72/72] Linking CXX executable tests/unit/unit_tests
+diff --git a/src/interpreter/interpreter.cppm b/src/interpreter/interpreter.cppm
+index deabc9c..c7a37a7 100644
+--- a/src/interpreter/interpreter.cppm
++++ b/src/interpreter/interpreter.cppm
+@@ -15,6 +15,7 @@ namespace interpreter {
+  * Specific visitor (for interpreter)
+  * IRV - Interpreter Return Value
+  */
++// what?
+ using IRV = std::variant<int>;
+ export class InterpreterVisitor : public paracl_parser::Visitor {
+  public:
+diff --git a/src/interpreter/repl.cpp b/src/interpreter/repl.cpp
+index d6983e6..37bce78 100644
+--- a/src/interpreter/repl.cpp
++++ b/src/interpreter/repl.cpp
+@@ -84,7 +84,6 @@ void ReplFsm::ContinueOperation() {
+ 
+   active_state_ = &ReplFsm::Parse;
+ }
+-
+ void ReplFsm::Parse() {
+   std::istringstream in = CreateStream(command_);
+   paracl_parser::Driver drv{in};
+diff --git a/src/lib/environment/environment.cppm b/src/lib/environment/environment.cppm
+index dc70593..57b7cf4 100644
+--- a/src/lib/environment/environment.cppm
++++ b/src/lib/environment/environment.cppm
+@@ -11,7 +11,9 @@ export class Environment {
+  public:
+   Environment() = default;
+ 
+-  int& operator[](const std::string& key) { return var_table[key]; }
++  // std::string_view + transparent comparator
++  // add const overload
++  int& operator[](const std::string& key) & { return var_table[key]; }
+ 
+  private:
+   std::unordered_map<std::string, int> var_table;
+diff --git a/src/lib/exceptions/CMakeLists.txt b/src/lib/exceptions/CMakeLists.txt
+index 33057d7..28a6594 100644
+--- a/src/lib/exceptions/CMakeLists.txt
++++ b/src/lib/exceptions/CMakeLists.txt
+@@ -1,4 +1,5 @@
+ add_library(exceptions OBJECT)
++# Never specify -ON in cmake.
+ target_compile_options(exceptions PUBLIC -Wall -O2)
+ target_sources(exceptions
+   PUBLIC
+diff --git a/src/lib/exceptions/exceptions.cppm b/src/lib/exceptions/exceptions.cppm
+index 5ba2ff6..1c982fd 100644
+--- a/src/lib/exceptions/exceptions.cppm
++++ b/src/lib/exceptions/exceptions.cppm
+@@ -9,6 +9,7 @@ export module exceptions;
+ 
+ namespace exception {
+ 
++// unused?
+ export void LogParaCLError(const std::source_location& location) {
+   std::cerr << "file: " << location.file_name() << " (" << location.line()
+             << " : " << location.column() << ")\n"
+diff --git a/src/lib/file_management/file_management.cppm b/src/lib/file_management/file_management.cppm
+index 19249bc..de84aee 100644
+--- a/src/lib/file_management/file_management.cppm
++++ b/src/lib/file_management/file_management.cppm
+@@ -9,6 +9,7 @@ import exceptions;
+ 
+ namespace file_manager {
+ 
++// literally a free function
+ export class FileManager {
+  public:
+   FileManager() = default;
+diff --git a/src/lib/parser/AST.hpp b/src/lib/parser/AST.hpp
+index 6cfcfaa..f490930 100644
+--- a/src/lib/parser/AST.hpp
++++ b/src/lib/parser/AST.hpp
+@@ -58,9 +58,12 @@ class IdNode : public AtomNode {
+   std::string value_;
+ 
+  public:
++  // move-variation?
++  // explicit?
+   IdNode(const std::string& val) : value_(val) {}
+ 
+-  const std::string& GetVarName() const { return value_; }
++  // string_view and &-qual
++  const std::string& GetVarName() const & { return value_; }
+ 
+   void Accept(paracl_parser::Visitor& visitor) const override {
+     visitor.VisitIdNode(this);
+diff --git a/src/lib/parser/driver.hpp b/src/lib/parser/driver.hpp
+index ab170e4..7bd192d 100644
+--- a/src/lib/parser/driver.hpp
++++ b/src/lib/parser/driver.hpp
+@@ -5,6 +5,8 @@
+ #include <string>
+ #include <unordered_map>
+ #include <vector>
++// include <span>?
++// reorder
+ 
+ #include "AST.hpp"
+ #include "lexer.hpp"
+@@ -56,7 +58,8 @@ class Driver {
+ 
+   void GiveAST(std::unique_ptr<ASTNode>&& ast) { root_ = std::move(ast); }
+ 
+-  std::unique_ptr<ASTNode>&& TakeAST() { return std::move(root_); }
++  // Implement proper copy and return by-value here
++  std::unique_ptr<ASTNode> TakeAST() { return std::move(root_); }
+ 
+   void OnSyntaxError(const location& loc, std::string_view msg) {
+     pending_errors_.push_back({loc, std::string{msg}});
+@@ -84,6 +87,7 @@ class Driver {
+     }
+   }
+ 
++  // move?
+   void AddError(ParseErrorCode code, ParserErrorInfo info) {
+     errors_[code].push_back(info);
+   }
+diff --git a/src/lib/parser/lexer.l b/src/lib/parser/lexer.l
+index 1bf1429..c066566 100644
+--- a/src/lib/parser/lexer.l
++++ b/src/lib/parser/lexer.l
+@@ -56,6 +56,7 @@
+ 
+ "?" { return YY::Parser::make_QUESTION_MARK(loc); }
+ 
++//std::from_chars
+ [0-9]+ { return YY::Parser::make_INT_TOKEN(std::atoi(yytext), loc); }
+ 
+ [A-Za-z_][A-Za-z_0-9]* { return YY::Parser::make_ID_TOKEN(yytext, loc); }
+diff --git a/src/lib/parser/parser.y b/src/lib/parser/parser.y
+index 7027a4a..e721acc 100644
+--- a/src/lib/parser/parser.y
++++ b/src/lib/parser/parser.y
+@@ -223,6 +223,7 @@ question_mark:
+   };
+ id:
+   ID_TOKEN {
++    // move here?
+     $$ = std::make_unique<IdNode>($1);
+   };
+ number:
+diff --git a/src/lib/parser/visitor.hpp b/src/lib/parser/visitor.hpp
+index 67723af..0885992 100644
+--- a/src/lib/parser/visitor.hpp
++++ b/src/lib/parser/visitor.hpp
+@@ -9,9 +9,10 @@ namespace paracl_parser {
+  */
+ class Visitor {
+  public:
+-  Visitor() = default;
++  // virtual
+   ~Visitor() = default;
+ 
++  // nullptr check?
+   virtual void VisitQuestionMarkNode(const QuestionMarkNode* node) = 0;
+ 
+   virtual void VisitIdNode(const IdNode* node) = 0;
+diff --git a/tests/e2e/CMakeLists.txt b/tests/e2e/CMakeLists.txt
+index b287b22..f78ad9e 100644
+--- a/tests/e2e/CMakeLists.txt
++++ b/tests/e2e/CMakeLists.txt
+@@ -4,6 +4,7 @@ pytest_discover_tests(
+     paracl_e2e
+     WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+     DEPENDS paracl
++    # test file list??
+     DISCOVERY_EXTRA_ARGS "--interpreter-bin=$<TARGET_FILE:paracl>"
+     EXTRA_ARGS "--interpreter-bin=$<TARGET_FILE:paracl>"
+ )
+diff --git a/tests/e2e/interpreter_test/test_correct.py b/tests/e2e/interpreter_test/test_correct.py
+index df71a87..da1a20c 100644
+--- a/tests/e2e/interpreter_test/test_correct.py
++++ b/tests/e2e/interpreter_test/test_correct.py
+@@ -103,6 +103,7 @@ def test_sample_10(interpreter_bin, first, second, third, expected):
+ 
+ 
+ 
++# name collision
+ def test_sample_11_division_by_zero(interpreter_bin):
+     result = common.run_file(interpreter_bin, get_test_path("test11.lang"), [0])
+     assert result.returncode == 1
+diff --git a/tests/e2e/test_files/test-assign.lang b/tests/e2e/test_files/test-assign.lang
+new file mode 100644
+index 0000000..6a1762c
+--- /dev/null
++++ b/tests/e2e/test_files/test-assign.lang
+@@ -0,0 +1,3 @@
++x = y = ?;
++print x;
++print y;
+diff --git a/tests/e2e/test_files/test-if-else.lang b/tests/e2e/test_files/test-if-else.lang
+new file mode 100644
+index 0000000..295b628
+--- /dev/null
++++ b/tests/e2e/test_files/test-if-else.lang
+@@ -0,0 +1,9 @@
++x = ?;
++y = 0;
++if (x != 0)
++  if (x == 1)
++    y = 1;
++  else
++    y = 2;
++
++print y;
+diff --git a/tests/e2e/test_files/test-inf-loop.lang b/tests/e2e/test_files/test-inf-loop.lang
+new file mode 100644
+index 0000000..b2cf4ba
+--- /dev/null
++++ b/tests/e2e/test_files/test-inf-loop.lang
+@@ -0,0 +1,2 @@
++while(?) {}
++print 1;
+diff --git a/tests/e2e/test_files/test-lex-error.lang b/tests/e2e/test_files/test-lex-error.lang
+new file mode 100644
+index 0000000..929e4de
+--- /dev/null
++++ b/tests/e2e/test_files/test-lex-error.lang
+@@ -0,0 +1 @@
++print ? % 2;
+diff --git a/tests/e2e/test_files/test-overflow-div.lang b/tests/e2e/test_files/test-overflow-div.lang
+new file mode 100644
+index 0000000..99792da
+--- /dev/null
++++ b/tests/e2e/test_files/test-overflow-div.lang
+@@ -0,0 +1 @@
++print (-2147483647 - 1) / -1;
+diff --git a/tests/e2e/test_files/test-scopes.lang b/tests/e2e/test_files/test-scopes.lang
+new file mode 100644
+index 0000000..0c4ef8b
+--- /dev/null
++++ b/tests/e2e/test_files/test-scopes.lang
+@@ -0,0 +1,5 @@
++x = 1;
++{
++  x = 2;
++}
++print x;
+diff --git a/tests/e2e/test_files/test-too-big.lang b/tests/e2e/test_files/test-too-big.lang
+new file mode 100644
+index 0000000..34d9665
+--- /dev/null
++++ b/tests/e2e/test_files/test-too-big.lang
+@@ -0,0 +1 @@
++print 9999999999999999999999999;
+diff --git a/tests/e2e/test_files/test-undefined.lang b/tests/e2e/test_files/test-undefined.lang
+new file mode 100644
+index 0000000..e6a3111
+--- /dev/null
++++ b/tests/e2e/test_files/test-undefined.lang
+@@ -0,0 +1 @@
++print y;
+diff --git a/tests/unit/CMakeLists.txt b/tests/unit/CMakeLists.txt
+index d09333b..c0f508d 100644
+--- a/tests/unit/CMakeLists.txt
++++ b/tests/unit/CMakeLists.txt
+@@ -1,3 +1,4 @@
++# assume installed
+ CPMAddPackage(
+   NAME googletest
+   GITHUB_REPOSITORY google/googletest
+diff --git a/tests/unit/test_visitor.cppm b/tests/unit/test_visitor.cppm
+index 8487fd5..c8d7dc8 100644
+--- a/tests/unit/test_visitor.cppm
++++ b/tests/unit/test_visitor.cppm
+@@ -28,6 +28,7 @@ export class Comparator : public paracl_parser::Visitor {
+     bool operator==(const Token&) const = default;
+   };
+ 
++  // by value
+   static std::unique_ptr<std::vector<Token>> CollectTree(
+       const paracl_parser::ASTNode* ast) {
+     Comparator comparator;

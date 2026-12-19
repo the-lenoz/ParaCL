@@ -84,7 +84,6 @@ void ReplFsm::ContinueOperation() {
 
   active_state_ = &ReplFsm::Parse;
 }
-
 void ReplFsm::Parse() {
   std::istringstream in = CreateStream(command_);
   paracl_parser::Driver drv{in};

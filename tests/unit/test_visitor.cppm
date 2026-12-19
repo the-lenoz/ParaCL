@@ -28,6 +28,7 @@ export class Comparator : public paracl_parser::Visitor {
     bool operator==(const Token&) const = default;
   };
 
+  // by value
   static std::unique_ptr<std::vector<Token>> CollectTree(
       const paracl_parser::ASTNode* ast) {
     Comparator comparator;

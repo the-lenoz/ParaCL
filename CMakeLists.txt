@@ -11,6 +11,8 @@ set(CMAKE_CXX_SCAN_FOR_MODULES ON)
 
 include(cmake/CPM.cmake)
 
+add_compile_options(-Wall -Wextra)
+
 add_subdirectory(src)
 
 include(CTest)

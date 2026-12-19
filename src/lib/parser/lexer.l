@@ -1,6 +1,6 @@
 %option c++
 %option yyclass="YY::ParaLexer"
-     
+
 %{
   #include "parser.tab.hh"
   #include "lexer.hpp"

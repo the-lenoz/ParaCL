@@ -124,6 +124,7 @@ if(CMAKE_SCRIPT_MODE_FILE)
         )
 
         # Check for errors during test collection.
+        # WTF is that??
         string(REGEX MATCH "(=+ ERRORS =+|ERROR:).*" _error "${_output_lines}")
 
         if (_error)

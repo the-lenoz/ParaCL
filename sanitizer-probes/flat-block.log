@@ -1,0 +1,253 @@
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==39568==ERROR: AddressSanitizer: stack-overflow on address 0x7ffde17e1fe8 (pc 0x7f0475b2df5e bp 0x7ffde17e2830 sp 0x7ffde17e1ff0 T0)
+    #0 0x7f0475b2df5e in operator delete(void*, unsigned long) (/nix/store/7a2cjhcgzyym5zaz6m4fksw47qvm150w-gcc-16.2.0-lib/lib/libasan.so.8+0x12df5e)
+    #1 0x620d8617a8e8 in IntNode::~IntNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:77
+    #2 0x620d8615c68e in std::default_delete<ExprNode>::operator()(ExprNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #3 0x620d8614085e in std::unique_ptr<ExprNode, std::default_delete<ExprNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #4 0x620d8616fdaa in AssignmentStmtNode::~AssignmentStmtNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:403
+    #5 0x620d8616ffc9 in AssignmentStmtNode::~AssignmentStmtNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:403
+    #6 0x620d8615d5c4 in std::default_delete<StmtNode>::operator()(StmtNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #7 0x620d86142eb0 in std::unique_ptr<StmtNode, std::default_delete<StmtNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #8 0x620d8615cf60 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #9 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #10 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #11 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #12 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #13 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #14 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #15 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #16 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #17 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #18 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #19 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #20 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #21 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #22 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #23 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #24 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #25 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #26 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #27 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #28 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #29 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #30 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #31 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #32 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #33 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #34 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #35 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #36 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #37 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #38 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #39 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #40 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #41 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #42 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #43 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #44 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #45 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #46 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #47 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #48 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #49 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #50 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #51 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #52 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #53 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #54 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #55 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #56 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #57 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #58 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #59 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #60 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #61 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #62 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #63 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #64 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #65 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #66 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #67 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #68 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #69 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #70 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #71 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #72 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #73 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #74 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #75 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #76 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #77 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #78 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #79 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #80 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #81 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #82 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #83 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #84 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #85 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #86 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #87 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #88 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #89 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #90 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #91 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #92 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #93 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #94 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #95 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #96 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #97 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #98 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #99 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #100 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #101 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #102 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #103 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #104 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #105 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #106 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #107 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #108 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #109 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #110 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #111 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #112 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #113 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #114 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #115 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #116 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #117 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #118 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #119 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #120 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #121 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #122 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #123 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #124 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #125 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #126 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #127 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #128 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #129 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #130 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #131 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #132 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #133 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #134 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #135 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #136 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #137 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #138 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #139 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #140 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #141 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #142 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #143 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #144 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #145 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #146 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #147 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #148 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #149 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #150 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #151 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #152 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #153 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #154 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #155 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #156 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #157 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #158 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #159 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #160 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #161 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #162 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #163 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #164 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #165 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #166 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #167 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #168 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #169 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #170 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #171 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #172 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #173 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #174 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #175 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #176 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #177 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #178 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #179 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #180 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #181 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #182 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #183 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #184 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #185 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #186 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #187 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #188 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #189 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #190 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #191 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #192 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #193 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #194 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #195 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #196 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #197 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #198 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #199 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #200 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #201 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #202 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #203 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #204 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #205 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #206 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #207 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #208 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #209 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #210 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #211 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #212 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #213 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #214 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #215 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #216 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #217 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #218 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #219 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #220 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #221 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #222 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #223 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #224 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #225 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #226 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #227 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #228 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #229 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #230 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #231 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #232 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #233 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #234 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #235 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #236 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #237 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #238 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #239 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #240 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #241 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #242 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+    #243 0x620d86142706 in std::unique_ptr<BlockNode, std::default_delete<BlockNode> >::~unique_ptr() /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:408
+    #244 0x620d8615cfe1 in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #245 0x620d8615d17f in BlockNode::~BlockNode() /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:330
+    #246 0x620d8615d360 in std::default_delete<BlockNode>::operator()(BlockNode*) const /nix/store/xpaz3fi6ibqxb9sla4gjlp0c82v566y8-gcc-16.2.0/include/c++/16.2.0/bits/unique_ptr.h:92
+
+SUMMARY: AddressSanitizer: stack-overflow /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:77 in IntNode::~IntNode()
+==39568==ABORTING

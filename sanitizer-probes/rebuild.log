@@ -1,0 +1,74 @@
+[1/1] Cleaning all built files...
+Cleaning... 144 files.
+[1/72] [FLEX][ParaCLLexer] Building scanner with flex 2.6.4
+[2/72] [BISON][ParaCLParser] Building parser with bison 3.8.2
+[3/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/exceptions/exceptions.cppm for CXX dependencies
+[4/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/build/sanitizers/src/lib/parser/generated/parser.tab.cc for CXX dependencies
+[5/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/build/sanitizers/src/lib/parser/generated/lex.yy.cc for CXX dependencies
+[6/72] Generating CXX dyndep file src/lib/exceptions/CMakeFiles/exceptions.dir/CXX.dd
+[7/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/environment/environment.cppm for CXX dependencies
+[8/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/parser.cppm for CXX dependencies
+[9/72] Generating CXX dyndep file src/lib/parser/CMakeFiles/parser_lib.dir/CXX.dd
+[10/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/file_management/file_management.cppm for CXX dependencies
+[11/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/dumper/one_line_dumper.cpp for CXX dependencies
+[12/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/dumper/dumper.cppm for CXX dependencies
+[13/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/build/sanitizers/_deps/fmt-src/src/format.cc for CXX dependencies
+[14/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/build/sanitizers/_deps/fmt-src/src/os.cc for CXX dependencies
+[15/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/build/sanitizers/_deps/googletest-src/googletest/src/gtest-all.cc for CXX dependencies
+[16/72] Generating CXX dyndep file src/lib/environment/CMakeFiles/environment.dir/CXX.dd
+[17/72] Generating CXX dyndep file src/lib/file_management/CMakeFiles/file_management.dir/CXX.dd
+[18/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/dumper/graphviz_dumper.cpp for CXX dependencies
+[19/72] Generating CXX dyndep file src/lib/dumper/CMakeFiles/dumper.dir/CXX.dd
+[20/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/main.cpp for CXX dependencies
+[21/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/interpreter.cpp for CXX dependencies
+[22/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/interpreter.cppm for CXX dependencies
+[23/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/repl.cpp for CXX dependencies
+[24/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/execute_file.cppm for CXX dependencies
+[25/72] Generating CXX dyndep file _deps/fmt-build/CMakeFiles/fmt.dir/CXX.dd
+[26/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/repl.cppm for CXX dependencies
+[27/72] Generating CXX dyndep file _deps/googletest-build/googletest/CMakeFiles/gtest.dir/CXX.dd
+[28/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/build/sanitizers/_deps/googletest-src/googlemock/src/gmock-all.cc for CXX dependencies
+[29/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/build/sanitizers/_deps/googletest-src/googletest/src/gtest_main.cc for CXX dependencies
+[30/72] Generating CXX dyndep file src/interpreter/CMakeFiles/paracl.dir/CXX.dd
+[31/72] Building CXX object _deps/fmt-build/CMakeFiles/fmt.dir/src/os.cc.o
+[32/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/build/sanitizers/_deps/fmt-src/src/fmt-c.cc for CXX dependencies
+[33/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/tests/unit/driver_test.cpp for CXX dependencies
+[34/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/tests/unit/test_visitor.cppm for CXX dependencies
+[35/72] Generating CXX dyndep file _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/CXX.dd
+[36/72] Scanning /home/alexander/projects/review/the-lenoz-ParaCL/build/sanitizers/_deps/googletest-src/googlemock/src/gmock_main.cc for CXX dependencies
+[37/72] Building CXX object _deps/fmt-build/CMakeFiles/fmt.dir/src/format.cc.o
+[38/72] Generating CXX dyndep file _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/CXX.dd
+[39/72] Building CXX object src/lib/exceptions/CMakeFiles/exceptions.dir/exceptions.cppm.o
+[40/72] Building CXX object src/lib/environment/CMakeFiles/environment.dir/environment.cppm.o
+[41/72] Building CXX object src/lib/parser/CMakeFiles/parser_lib.dir/generated/parser.tab.cc.o
+[42/72] Building CXX object _deps/googletest-build/googletest/CMakeFiles/gtest.dir/src/gtest-all.cc.o
+[43/72] Building CXX object src/lib/parser/CMakeFiles/parser_lib.dir/generated/lex.yy.cc.o
+[44/72] Building CXX object src/lib/parser/CMakeFiles/parser_lib.dir/parser.cppm.o
+[45/72] Building CXX object src/lib/file_management/CMakeFiles/file_management.dir/file_management.cppm.o
+[46/72] Building CXX object src/interpreter/CMakeFiles/paracl.dir/interpreter.cppm.o
+[47/72] Building CXX object src/lib/dumper/CMakeFiles/dumper.dir/dumper.cppm.o
+[48/72] Building CXX object src/lib/dumper/CMakeFiles/dumper.dir/one_line_dumper.cpp.o
+[49/72] Building CXX object src/interpreter/CMakeFiles/paracl.dir/interpreter.cpp.o
+[50/72] Building CXX object src/interpreter/CMakeFiles/paracl.dir/execute_file.cppm.o
+[51/72] Building CXX object src/interpreter/CMakeFiles/paracl.dir/repl.cppm.o
+[52/72] Building CXX object src/lib/dumper/CMakeFiles/dumper.dir/graphviz_dumper.cpp.o
+[53/72] Building CXX object src/interpreter/CMakeFiles/paracl.dir/repl.cpp.o
+[54/72] Linking CXX static library _deps/fmt-build/libfmtd.a
+[55/72] Generating CXX dyndep file _deps/fmt-build/CMakeFiles/fmt-c.dir/CXX.dd
+[56/72] Generating CXX dyndep file tests/unit/CMakeFiles/unit_tests.dir/CXX.dd
+[57/72] Building CXX object src/interpreter/CMakeFiles/paracl.dir/main.cpp.o
+[58/72] Generating CXX dyndep file _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/CXX.dd
+[59/72] Linking CXX static library lib/libgtest.a
+[60/72] Building CXX object _deps/googletest-build/googlemock/CMakeFiles/gmock.dir/src/gmock-all.cc.o
+[61/72] Linking CXX executable bin/paracl
+[62/72] Building CXX object _deps/fmt-build/CMakeFiles/fmt-c.dir/src/fmt-c.cc.o
+[63/72] Building CXX object _deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o
+[64/72] Linking CXX static library lib/libgmock.a
+[65/72] Building CXX object tests/unit/CMakeFiles/unit_tests.dir/test_visitor.cppm.o
+[66/72] Building CXX object _deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/src/gmock_main.cc.o
+[67/72] Linking CXX static library lib/libgtest_main.a
+[68/72] Linking CXX static library _deps/fmt-build/libfmt-c.a
+[69/72] Generating paracl_e2e_tests.cmake
+[70/72] Linking CXX static library lib/libgmock_main.a
+[71/72] Building CXX object tests/unit/CMakeFiles/unit_tests.dir/driver_test.cpp.o
+[72/72] Linking CXX executable tests/unit/unit_tests

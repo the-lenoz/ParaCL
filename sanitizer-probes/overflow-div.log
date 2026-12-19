@@ -1,0 +1,13 @@
+/home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/interpreter.cpp:130:19: runtime error: division of -2147483648 by -1 cannot be represented in type 'int'
+    #0 0x6157539c84b3 in interpreter::InterpreterVisitor@interpreter::VisitDivNode(DivNode const*) /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/interpreter.cpp:130
+    #1 0x615753609e7a in DivNode::Accept(paracl_parser::Visitor&) const /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:166
+    #2 0x6157539ce6f6 in interpreter::InterpreterVisitor@interpreter::VisitPrintStmtNode(PrintStmtNode const*) /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/interpreter.cpp:293
+    #3 0x61575360de5e in PrintStmtNode::Accept(paracl_parser::Visitor&) const /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:396
+    #4 0x6157539cd258 in interpreter::InterpreterVisitor@interpreter::VisitBlockNode(BlockNode const*) /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/interpreter.cpp:256
+    #5 0x61575360cdbd in BlockNode::Accept(paracl_parser::Visitor&) const /home/alexander/projects/review/the-lenoz-ParaCL/src/lib/parser/AST.hpp:341
+    #6 0x6157539fc1d1 in interpreter::ExecuteFile@execute_file(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/execute_file.cppm:37
+    #7 0x61575381c085 in main /home/alexander/projects/review/the-lenoz-ParaCL/src/interpreter/main.cpp:33
+    #8 0x752ff6c2b390 in __libc_start_call_main (/nix/store/pqyiidz5mi73wv5f91d48s9plcqyj5bz-glibc-2.44-57/lib/libc.so.6+0x2b390) (BuildId: 342d94d33e8a929e8d32ff5226646738d2236e4a)
+    #9 0x752ff6c2b4a7 in __libc_start_main_impl (/nix/store/pqyiidz5mi73wv5f91d48s9plcqyj5bz-glibc-2.44-57/lib/libc.so.6+0x2b4a7) (BuildId: 342d94d33e8a929e8d32ff5226646738d2236e4a)
+    #10 0x6157535e7eb4 in _start (/home/alexander/projects/review/the-lenoz-ParaCL/build/sanitizers/bin/paracl+0x867eb4)
+

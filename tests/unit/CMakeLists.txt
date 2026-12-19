@@ -1,3 +1,4 @@
+# assume installed
 CPMAddPackage(
   NAME googletest
   GITHUB_REPOSITORY google/googletest

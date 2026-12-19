@@ -5,6 +5,8 @@
 #include <string>
 #include <unordered_map>
 #include <vector>
+// include <span>?
+// reorder
 
 #include "AST.hpp"
 #include "lexer.hpp"
@@ -56,7 +58,8 @@ class Driver {
 
   void GiveAST(std::unique_ptr<ASTNode>&& ast) { root_ = std::move(ast); }
 
-  std::unique_ptr<ASTNode>&& TakeAST() { return std::move(root_); }
+  // Implement proper copy and return by-value here
+  std::unique_ptr<ASTNode> TakeAST() { return std::move(root_); }
 
   void OnSyntaxError(const location& loc, std::string_view msg) {
     pending_errors_.push_back({loc, std::string{msg}});
@@ -84,6 +87,7 @@ class Driver {
     }
   }
 
+  // move?
   void AddError(ParseErrorCode code, ParserErrorInfo info) {
     errors_[code].push_back(info);
   }

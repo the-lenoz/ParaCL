@@ -9,12 +9,6 @@ export module exceptions;
 
 namespace exception {
 
-export void LogParaCLError(const std::source_location& location) {
-  std::cerr << "file: " << location.file_name() << " (" << location.line()
-            << " : " << location.column() << ")\n"
-            << "function: " << location.function_name() << '\n';
-}
-
 export class ParaCLError : public std::runtime_error {
  public:
   const std::source_location& GetLocation() const { return location_; };

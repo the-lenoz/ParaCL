@@ -16,7 +16,7 @@ namespace interpreter {
 
 export int ExecuteFile(const std::string& input_path) {
   std::ifstream input_stream =
-      file_manager::FileManager::OpenStream(input_path);
+      file_manager::OpenStream(input_path);
 
   paracl_parser::Driver drv{input_stream};
 
