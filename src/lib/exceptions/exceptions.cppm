@@ -34,4 +34,11 @@ export class FileError : public ParaCLError {
                                               std::source_location::current())
       : ParaCLError(message, std::move(location)) {}
 };
+
+export class EnvError : public ParaCLError {
+ public:
+  explicit FileError(const char* message, std::source_location location =
+                                              std::source_location::current())
+      : ParaCLError(message, std::move(location)) {}
+};
 }  // namespace exception
