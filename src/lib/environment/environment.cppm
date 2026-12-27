@@ -27,7 +27,6 @@ export class Environment {
  public:
   Environment() = default;
 
-  // std::string_view + transparent comparator
   int& operator[](std::string_view key) & {
     auto value_it = var_table.find(key);
 
