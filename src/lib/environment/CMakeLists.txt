@@ -6,3 +6,4 @@ target_sources(environment
     FILES
       environment.cppm
 )
+target_link_libraries(environment PUBLIC exceptions)
