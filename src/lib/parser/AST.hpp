@@ -94,7 +94,7 @@ class IntNode : public AtomNode {
 };
 
 /**
- * Expression in parentheses AST node // DEPRECATED
+ * Expression in parentheses AST node
  */
 class ParenExprNode : public AtomNode {
   std::unique_ptr<ExprNode> expr_;

@@ -29,7 +29,7 @@ std::istringstream CreateStream(std::string& command) {
 void DumpError(const paracl_parser::Driver& drv,
                paracl_parser::ParseErrorCode errcode) {
   for (auto& err : drv.GetErrorsByCode(errcode))
-    std::cerr << err.message << '\n';
+    std::cerr << err.message << '\n'; // TODO
 }
 }  // namespace
 
