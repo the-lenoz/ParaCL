@@ -104,6 +104,21 @@ class OneLineDumper : public paracl_parser::Visitor {
     indent_ -= 2;
   }
 
+  void VisitModNode(const paracl_parser::ModNode* node) override {
+    assert(node);
+
+    const auto* term = node->GetTermPtr();
+    const auto* atom = node->GetAtomPtr();
+
+    std::println(out_, "{:{}}paracl_parser::ModNode:", "", indent_);
+    indent_ += 2;
+
+    if (term) term->Accept(*this);
+    if (atom) atom->Accept(*this);
+
+    indent_ -= 2;
+  }
+
   void VisitAddNode(const paracl_parser::AddNode* node) override {
     assert(node);
 
@@ -282,8 +297,8 @@ class OneLineDumper : public paracl_parser::Visitor {
     indent_ -= 2;
   }
 
-  void VisitAssignmentStmtNode(
-      const paracl_parser::AssignmentStmtNode* node) override {
+  void VisitAssignmentNode(
+      const paracl_parser::AssignmentNode* node) override {
     assert(node);
 
     const auto* id = node->GetIdPtr();

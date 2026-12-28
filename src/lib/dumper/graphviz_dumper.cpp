@@ -133,6 +133,27 @@ class GraphvizDumper : public paracl_parser::Visitor {
     subtree_root_ = vertex;
   }
 
+  void VisitModNode(const paracl_parser::ModNode* node) override {
+    assert(node);
+    const auto* left = node->GetTermPtr();
+    const auto* right = node->GetAtomPtr();
+
+    constexpr std::string_view name = "%";
+    const Vertex vertex = boost::add_vertex(Token{std::string(name)}, graph_);
+
+    if (left) {
+      left->Accept(*this);
+      boost::add_edge(vertex, subtree_root_, graph_);
+    }
+
+    if (right) {
+      right->Accept(*this);
+      boost::add_edge(vertex, subtree_root_, graph_);
+    }
+
+    subtree_root_ = vertex;
+  }
+
   void VisitAddNode(const paracl_parser::AddNode* node) override {
     assert(node);
     const auto* left = node->GetArithPtr();
@@ -379,8 +400,8 @@ class GraphvizDumper : public paracl_parser::Visitor {
     subtree_root_ = vertex;
   }
 
-  void VisitAssignmentStmtNode(
-      const paracl_parser::AssignmentStmtNode* node) override {
+  void VisitAssignmentNode(
+      const paracl_parser::AssignmentNode* node) override {
     assert(node);
     const auto* id = node->GetIdPtr();
     const auto* expr = node->GetExprPtr();

@@ -15,11 +15,18 @@ class ASTNode {
   virtual void Accept(paracl_parser::Visitor& visitor) const = 0;
 };
 
+
+/**
+ * Base class for statement AST node.
+ * could be if, while, print or assignment
+ */
+class StmtNode : public ASTNode {};
+
 /**
  * Basic class for expression AST node; expressions are all the constructions
  * with values
  */
-class ExprNode : public ASTNode {};
+class ExprNode : public StmtNode {};
 
 /**
  * Basic class for arithmetic expression AST node, could be addition,
@@ -58,7 +65,7 @@ class IdNode : public AtomNode {
   std::string value_;
 
  public:
-  IdNode(const std::string& val) : value_(val) {}
+  IdNode(std::string val) : value_(std::move(val)) {}
 
   const std::string& GetVarName() const { return value_; }
 
@@ -162,6 +169,27 @@ class DivNode : public TermNode {
     visitor.VisitDivNode(this);
   }
 };
+
+
+/**
+ * Modulo AST node
+ */
+class ModNode : public TermNode {
+  std::unique_ptr<TermNode> left_;
+  std::unique_ptr<AtomNode> right_;
+
+ public:
+  ModNode(std::unique_ptr<ModNode> l, std::unique_ptr<AtomNode> r)
+      : left_(std::move(l)), right_(std::move(r)) {}
+
+  const TermNode* GetTermPtr() const { return left_.get(); }
+  const AtomNode* GetAtomPtr() const { return right_.get(); }
+
+  void Accept(paracl_parser::Visitor& visitor) const override {
+    visitor.VisitModNode(this);
+  }
+};
+
 
 /**
  * Addition AST node
@@ -313,10 +341,24 @@ class GteNode : public ExprNode {
 };
 
 /**
- * Base class for statement AST node.
- * could be if, while, print or assignment
+ * AST node for assignment
  */
-class StmtNode : public ASTNode {};
+class AssignmentNode : public ExprNode {
+  std::unique_ptr<IdNode> id_;
+  std::unique_ptr<ExprNode> value_;
+
+ public:
+  AssignmentNode(std::unique_ptr<IdNode> id,
+                     std::unique_ptr<ExprNode> value)
+      : id_(std::move(id)), value_(std::move(value)) {}
+
+  const IdNode* GetIdPtr() const { return id_.get(); }
+  const ExprNode* GetExprPtr() const { return value_.get(); }
+
+  void Accept(paracl_parser::Visitor& visitor) const override {
+    visitor.VisitAssignmentNode(this);
+  }
+};
 
 /**
  * AST node for statement block.
@@ -390,25 +432,5 @@ class PrintStmtNode : public StmtNode {
 
   void Accept(paracl_parser::Visitor& visitor) const override {
     visitor.VisitPrintStmtNode(this);
-  }
-};
-
-/**
- * AST node for assignment
- */
-class AssignmentStmtNode : public StmtNode {
-  std::unique_ptr<IdNode> id_;
-  std::unique_ptr<ExprNode> value_;
-
- public:
-  AssignmentStmtNode(std::unique_ptr<IdNode> id,
-                     std::unique_ptr<ExprNode> value)
-      : id_(std::move(id)), value_(std::move(value)) {}
-
-  const IdNode* GetIdPtr() const { return id_.get(); }
-  const ExprNode* GetExprPtr() const { return value_.get(); }
-
-  void Accept(paracl_parser::Visitor& visitor) const override {
-    visitor.VisitAssignmentStmtNode(this);
   }
 };

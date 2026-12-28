@@ -43,6 +43,8 @@ export class InterpreterVisitor : public paracl_parser::Visitor {
 
   void VisitDivNode(const paracl_parser::DivNode* node) override;
 
+  void VisitModNode(const paracl_parser::ModNode* node) override;
+
   void VisitAddNode(const paracl_parser::AddNode* node) override;
 
   void VisitSubNode(const paracl_parser::SubNode* node) override;
@@ -67,8 +69,8 @@ export class InterpreterVisitor : public paracl_parser::Visitor {
 
   void VisitPrintStmtNode(const paracl_parser::PrintStmtNode* node) override;
 
-  void VisitAssignmentStmtNode(
-      const paracl_parser::AssignmentStmtNode* node) override;
+  void VisitAssignmentNode(
+      const paracl_parser::AssignmentNode* node) override;
 
  private:
   IRV val_;

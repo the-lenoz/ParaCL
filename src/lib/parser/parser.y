@@ -56,6 +56,7 @@
 %token MINUS
 %token STAR
 %token SLASH
+%token PERCENT
 
 %token LPAREN
 %token RPAREN
@@ -68,12 +69,12 @@
 %token END 0 "end of file"
 
 %type <std::unique_ptr<BlockNode>> block
-			
+		
 %type <std::unique_ptr<StmtNode>> stmt
 %type <std::unique_ptr<IfStmtNode>> if
 %type <std::unique_ptr<WhileStmtNode>> while
 %type <std::unique_ptr<PrintStmtNode>> print
-%type <std::unique_ptr<AssignmentStmtNode>> assignment
+%type <std::unique_ptr<AssignmentNode>> assignment
 
 %type <std::unique_ptr<ExprNode>> expr
 %type <std::unique_ptr<EqNode>> eq
@@ -121,7 +122,7 @@ stmt:
   if { $$ = std::move($1); }
   | while { $$ = std::move($1); }
   | print { $$ = std::move($1); }
-  | assignment { $$ = std::move($1); }
+  | expr SEMICOLON { $$ = std::move($1); }
   | error SEMICOLON {
     yyerrok;
     drv.RecoverError(YY::ParseErrorCode::BadStatement, @1,
@@ -140,10 +141,6 @@ print:
   PRINT expr SEMICOLON {
     $$ = std::make_unique<PrintStmtNode>(std::move($2));
   };
-assignment:	
-  id ASSIGN expr SEMICOLON {
-    $$ = std::make_unique<AssignmentStmtNode>(std::move($1), std::move($3));
-  };
 
 expr:
   arith { $$ = std::move($1); }
@@ -152,7 +149,13 @@ expr:
   | lt { $$ = std::move($1); }
   | gt { $$ = std::move($1); }
   | lte { $$ = std::move($1); }
-  | gte { $$ = std::move($1); };
+  | gte { $$ = std::move($1); }
+  | assignment { $$ = std::move($1); };
+
+assignment:	
+  id ASSIGN expr {
+    $$ = std::make_unique<AssignmentNode>(std::move($1), std::move($3));
+  };
 
 eq:		
   expr EQ arith {
@@ -223,11 +226,11 @@ question_mark:
   };
 id:
   ID_TOKEN {
-    $$ = std::make_unique<IdNode>($1);
+      $$ = std::make_unique<IdNode>(std::move($1));
   };
 number:
   INT_TOKEN {
-    $$ = std::make_unique<IntNode>($1);
+      $$ = std::make_unique<IntNode>(std::move($1));
   };
 %%
 

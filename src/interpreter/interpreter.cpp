@@ -130,6 +130,24 @@ void InterpreterVisitor::VisitDivNode(const paracl_parser::DivNode* node) {
   val_ = left_res / right_res;
 }
 
+void InterpreterVisitor::VisitModNode(const paracl_parser::ModNode* node) {
+  assert(node);
+
+  const paracl_parser::TermNode* left = node->GetTermPtr();
+  const paracl_parser::AtomNode* right = node->GetAtomPtr();
+
+  assert(left && right);
+
+  int left_res = std::get<int>(Eval(left));
+  int right_res = std::get<int>(Eval(right));
+
+  if (right_res == 0) {
+    throw exception::InterpError{"Modulo by zero!"};
+  }
+
+  val_ = left_res % right_res;
+}
+
 void InterpreterVisitor::VisitAddNode(const paracl_parser::AddNode* node) {
   assert(node);
 
@@ -297,8 +315,8 @@ void InterpreterVisitor::VisitPrintStmtNode(
   std::visit(lambda, val_);
 }
 
-void InterpreterVisitor::VisitAssignmentStmtNode(
-    const paracl_parser::AssignmentStmtNode* node) {
+void InterpreterVisitor::VisitAssignmentNode(
+    const paracl_parser::AssignmentNode* node) {
   assert(node);
 
   const paracl_parser::IdNode* left = node->GetIdPtr();
@@ -309,5 +327,6 @@ void InterpreterVisitor::VisitAssignmentStmtNode(
   int value = std::get<int>(Eval(right));
 
   SetVarValue(left->GetVarName(), value);
+  val_ = value;
 }
 }  // namespace interpreter
