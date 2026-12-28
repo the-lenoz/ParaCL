@@ -55,7 +55,7 @@ void InterpreterVisitor::VisitQuestionMarkNode(
 void InterpreterVisitor::VisitIdNode(const paracl_parser::IdNode* node) {
   assert(node);
 
-  val_ = GetVarValue(node->GetVarName());
+  val_ = GetVarValue(std::string(node->GetVarName()));
 }
 
 void InterpreterVisitor::VisitIntNode(const paracl_parser::IntNode* node) {
@@ -263,23 +263,17 @@ void InterpreterVisitor::VisitGteNode(const paracl_parser::GteNode* node) {
 void InterpreterVisitor::VisitBlockNode(const paracl_parser::BlockNode* node) {
   assert(node);
 
-  const paracl_parser::BlockNode* left = node->GetBlockPtr();
-  const paracl_parser::StmtNode* right = node->GetStmtPtr();
-
-  assert(right);
-
-  if (left) {
-    left->Accept(*this);
+  for (const auto& stmt : node->GetStatements()) {
+    stmt.Accept(*this);
   }
-  right->Accept(*this);
 }
 
 void InterpreterVisitor::VisitIfStmtNode(
     const paracl_parser::IfStmtNode* node) {
   assert(node);
 
-  const paracl_parser::ExprNode* left = node->GetExprPtr();
-  const paracl_parser::BlockNode* right = node->GetBlockPtr();
+  const paracl_parser::ExprNode* left = node->GetCondPtr();
+  const paracl_parser::StmtNode* right = node->GetBodyPtr();
 
   int left_res = std::get<int>(Eval(left));
 
@@ -292,8 +286,8 @@ void InterpreterVisitor::VisitWhileStmtNode(
     const paracl_parser::WhileStmtNode* node) {
   assert(node);
 
-  const paracl_parser::ExprNode* left = node->GetExprPtr();
-  const paracl_parser::BlockNode* right = node->GetBlockPtr();
+  const paracl_parser::ExprNode* left = node->GetCondPtr();
+  const paracl_parser::StmtNode* right = node->GetBodyPtr();
 
   bool left_res;
   while (right && (left_res = std::get<int>(Eval(left))) != 0) {
@@ -326,7 +320,7 @@ void InterpreterVisitor::VisitAssignmentNode(
 
   int value = std::get<int>(Eval(right));
 
-  SetVarValue(left->GetVarName(), value);
+  SetVarValue(std::string(left->GetVarName()), value);
   val_ = value;
 }
 }  // namespace interpreter

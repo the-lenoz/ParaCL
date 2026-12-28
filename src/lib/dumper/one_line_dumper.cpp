@@ -242,14 +242,12 @@ class OneLineDumper : public paracl_parser::Visitor {
   void VisitBlockNode(const paracl_parser::BlockNode* node) override {
     assert(node);
 
-    const auto* block = node->GetBlockPtr();
-    const auto* stmt = node->GetStmtPtr();
-
     std::println(out_, "{:{}}paracl_parser::BlockNode:", "", indent_);
     indent_ += 2;
 
-    if (block) block->Accept(*this);
-    if (stmt) stmt->Accept(*this);
+    for (const auto& stmt : node->GetStatements()) {
+      stmt.Accept(*this);
+    }
 
     indent_ -= 2;
   }
@@ -257,8 +255,8 @@ class OneLineDumper : public paracl_parser::Visitor {
   void VisitIfStmtNode(const paracl_parser::IfStmtNode* node) override {
     assert(node);
 
-    const auto* expr = node->GetExprPtr();
-    const auto* block = node->GetBlockPtr();
+    const auto* expr = node->GetCondPtr();
+    const auto* block = node->GetBodyPtr();
 
     std::println(out_, "{:{}}paracl_parser::IfStmtNode:", "", indent_);
     indent_ += 2;
@@ -272,8 +270,8 @@ class OneLineDumper : public paracl_parser::Visitor {
   void VisitWhileStmtNode(const paracl_parser::WhileStmtNode* node) override {
     assert(node);
 
-    const auto* expr = node->GetExprPtr();
-    const auto* block = node->GetBlockPtr();
+    const auto* expr = node->GetCondPtr();
+    const auto* block = node->GetBodyPtr();
 
     std::println(out_, "{:{}}paracl_parser::WhileStmtNode:", "", indent_);
     indent_ += 2;

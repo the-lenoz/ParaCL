@@ -68,6 +68,9 @@
 
 %token END 0 "end of file"
 
+%type <std::vector<std::unique_ptr<StmtNode>>> stmt_list
+%type <std::unique_ptr<ExprNode>> logical
+			
 %type <std::unique_ptr<BlockNode>> block
 		
 %type <std::unique_ptr<StmtNode>> stmt
@@ -106,20 +109,27 @@
 %%
 
 program:
-  block {
-    drv.GiveAST(std::move($1));
+  stmt_list {   
+    drv.GiveAST(std::make_unique<ProgramNode>(std::move($1)));
   };
 
 block:
+  LBRACE stmt_list RBRACE {
+    $$ = std::make_unique<BlockNode>(std::move($2));
+  };
+
+stmt_list:
   /* empty */ {
-    $$ = nullptr;
+    $$ = std::vector<std::unique_ptr<StmtNode>>();
   }
-  | block stmt {
-      $$ = std::make_unique<BlockNode>(std::move($1), std::move($2));
+  | stmt_list stmt {
+    ($1).push_back(std::move($2));
+    $$ = std::move($1);
   };
 
 stmt:
-  if { $$ = std::move($1); }
+  block { $$ = std::move($1); } 
+  | if { $$ = std::move($1); }
   | while { $$ = std::move($1); }
   | print { $$ = std::move($1); }
   | expr SEMICOLON { $$ = std::move($1); }
@@ -130,12 +140,12 @@ stmt:
   };
 
 if:
-  IF paren_expr LBRACE block RBRACE {
-    $$ = std::make_unique<IfStmtNode>(std::move($2), std::move($4));
+  IF paren_expr stmt {
+    $$ = std::make_unique<IfStmtNode>(std::move($2), std::move($3));
   };
 while:
-  WHILE paren_expr LBRACE block RBRACE {
-    $$ = std::make_unique<WhileStmtNode>(std::move($2), std::move($4));
+  WHILE paren_expr stmt {
+    $$ = std::make_unique<WhileStmtNode>(std::move($2), std::move($3));
   };
 print:
   PRINT expr SEMICOLON {
@@ -143,42 +153,45 @@ print:
   };
 
 expr:
+  logical { $$ = std::move($1); }
+  | assignment { $$ = std::move($1); };
+
+assignment:	
+  id ASSIGN logical {
+    $$ = std::make_unique<AssignmentNode>(std::move($1), std::move($3));
+  };
+
+logical:	
   arith { $$ = std::move($1); }
   | eq { $$ = std::move($1); }
   | neq { $$ = std::move($1); }
   | lt { $$ = std::move($1); }
   | gt { $$ = std::move($1); }
   | lte { $$ = std::move($1); }
-  | gte { $$ = std::move($1); }
-  | assignment { $$ = std::move($1); };
-
-assignment:	
-  id ASSIGN expr {
-    $$ = std::make_unique<AssignmentNode>(std::move($1), std::move($3));
-  };
+  | gte { $$ = std::move($1); };
 
 eq:		
-  expr EQ arith {
+  logical EQ arith {
     $$ = std::make_unique<EqNode>(std::move($1), std::move($3));
   }
 neq:		
-  expr NEQ arith {
+  logical NEQ arith {
     $$ = std::make_unique<NeqNode>(std::move($1), std::move($3));
   };
 lt:		
-  expr LT arith {
+  logical LT arith {
     $$ = std::make_unique<LtNode>(std::move($1), std::move($3));
   };
 gt:		
-  expr GT arith {
+  logical GT arith {
     $$ = std::make_unique<GtNode>(std::move($1), std::move($3));
   };
 lte:		
-  expr LTE arith {
+  logical LTE arith {
     $$ = std::make_unique<LteNode>(std::move($1), std::move($3));
   };
 gte:		
-  expr GTE arith {
+  logical GTE arith {
     $$ = std::make_unique<GteNode>(std::move($1), std::move($3));
   };
 arith:
