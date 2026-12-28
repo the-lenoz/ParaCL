@@ -1,5 +1,6 @@
 module;
 
+#include "AST.hpp"
 #include "driver.hpp"
 #include "parser.tab.hh"
 
@@ -9,13 +10,14 @@ export namespace paracl_parser {
 
 using ::AddNode;
 using ::ArithNode;
-using ::AssignmentStmtNode;
 using ::ASTNode;
 using ::AtomNode;
 using ::BlockNode;
 using ::DivNode;
+using ::ModNode;
 using ::EqNode;
 using ::ExprNode;
+using ::AssignmentNode;
 using ::GteNode;
 using ::GtNode;
 using ::IdNode;

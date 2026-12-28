@@ -41,7 +41,7 @@ INSTANTIATE_TEST_SUITE_P(
            DriverValue{"value = ?; print value;",
                        {{typeid(BlockNode)},
                         {typeid(BlockNode)},
-                        {typeid(AssignmentStmtNode)},
+                        {typeid(AssignmentNode)},
                         {typeid(IdNode), "value"},
                         {typeid(QuestionMarkNode)},
                         {typeid(PrintStmtNode)},

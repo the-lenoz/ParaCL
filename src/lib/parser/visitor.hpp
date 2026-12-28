@@ -10,7 +10,7 @@ namespace paracl_parser {
 class Visitor {
  public:
   Visitor() = default;
-  ~Visitor() = default;
+  virtual ~Visitor() = default;
 
   virtual void VisitQuestionMarkNode(const QuestionMarkNode* node) = 0;
 
@@ -27,6 +27,8 @@ class Visitor {
   virtual void VisitMulNode(const MulNode* node) = 0;
 
   virtual void VisitDivNode(const DivNode* node) = 0;
+
+  virtual void VisitModNode(const ModNode* node) = 0;
 
   virtual void VisitAddNode(const AddNode* node) = 0;
 
@@ -52,6 +54,6 @@ class Visitor {
 
   virtual void VisitPrintStmtNode(const PrintStmtNode* node) = 0;
 
-  virtual void VisitAssignmentStmtNode(const AssignmentStmtNode* node) = 0;
+  virtual void VisitAssignmentNode(const AssignmentNode* node) = 0;
 };
 }  // namespace paracl_parser

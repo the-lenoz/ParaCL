@@ -36,7 +36,7 @@ class GraphvizDumper : public paracl_parser::Visitor {
   void VisitIdNode(const paracl_parser::IdNode* node) override {
     assert(node);
 
-    subtree_root_ = boost::add_vertex(Token{node->GetVarName()}, graph_);
+    subtree_root_ = boost::add_vertex(Token{std::string(node->GetVarName())}, graph_);
   }
 
   void VisitIntNode(const paracl_parser::IntNode* node) override {
@@ -118,6 +118,27 @@ class GraphvizDumper : public paracl_parser::Visitor {
     const auto* right = node->GetAtomPtr();
 
     constexpr std::string_view name = "/";
+    const Vertex vertex = boost::add_vertex(Token{std::string(name)}, graph_);
+
+    if (left) {
+      left->Accept(*this);
+      boost::add_edge(vertex, subtree_root_, graph_);
+    }
+
+    if (right) {
+      right->Accept(*this);
+      boost::add_edge(vertex, subtree_root_, graph_);
+    }
+
+    subtree_root_ = vertex;
+  }
+
+  void VisitModNode(const paracl_parser::ModNode* node) override {
+    assert(node);
+    const auto* left = node->GetTermPtr();
+    const auto* right = node->GetAtomPtr();
+
+    constexpr std::string_view name = "%";
     const Vertex vertex = boost::add_vertex(Token{std::string(name)}, graph_);
 
     if (left) {
@@ -303,19 +324,11 @@ class GraphvizDumper : public paracl_parser::Visitor {
 
   void VisitBlockNode(const paracl_parser::BlockNode* node) override {
     assert(node);
-    const auto* block = node->GetBlockPtr();
-    const auto* stmt = node->GetStmtPtr();
-
     constexpr std::string_view name = "block";
     const Vertex vertex = boost::add_vertex(Token{std::string(name)}, graph_);
 
-    if (block) {
-      block->Accept(*this);
-      boost::add_edge(vertex, subtree_root_, graph_);
-    }
-
-    if (stmt) {
-      stmt->Accept(*this);
+    for (const auto& stmt : node->GetStatements()) {
+      stmt.Accept(*this);
       boost::add_edge(vertex, subtree_root_, graph_);
     }
 
@@ -324,8 +337,8 @@ class GraphvizDumper : public paracl_parser::Visitor {
 
   void VisitIfStmtNode(const paracl_parser::IfStmtNode* node) override {
     assert(node);
-    const auto* condition = node->GetExprPtr();
-    const auto* body = node->GetBlockPtr();
+    const auto* condition = node->GetCondPtr();
+    const auto* body = node->GetBodyPtr();
 
     constexpr std::string_view name = "if";
     const Vertex vertex = boost::add_vertex(Token{std::string(name)}, graph_);
@@ -345,8 +358,8 @@ class GraphvizDumper : public paracl_parser::Visitor {
 
   void VisitWhileStmtNode(const paracl_parser::WhileStmtNode* node) override {
     assert(node);
-    const auto* condition = node->GetExprPtr();
-    const auto* body = node->GetBlockPtr();
+    const auto* condition = node->GetCondPtr();
+    const auto* body = node->GetBodyPtr();
 
     constexpr std::string_view name = "while";
     const Vertex vertex = boost::add_vertex(Token{std::string(name)}, graph_);
@@ -379,8 +392,8 @@ class GraphvizDumper : public paracl_parser::Visitor {
     subtree_root_ = vertex;
   }
 
-  void VisitAssignmentStmtNode(
-      const paracl_parser::AssignmentStmtNode* node) override {
+  void VisitAssignmentNode(
+      const paracl_parser::AssignmentNode* node) override {
     assert(node);
     const auto* id = node->GetIdPtr();
     const auto* expr = node->GetExprPtr();

@@ -45,7 +45,7 @@ export class Comparator : public paracl_parser::Visitor {
 
   void VisitIdNode(const paracl_parser::IdNode* node) override {
     assert(node);
-    tokens_->emplace_back(typeid(*node), node->GetVarName());
+    tokens_->emplace_back(typeid(*node), std::string(node->GetVarName()));
   }
 
   void VisitIntNode(const paracl_parser::IntNode* node) override {
@@ -88,6 +88,16 @@ export class Comparator : public paracl_parser::Visitor {
   }
 
   void VisitDivNode(const paracl_parser::DivNode* node) override {
+    assert(node);
+    tokens_->emplace_back(typeid(*node));
+
+    const auto* term = node->GetTermPtr();
+    const auto* atom = node->GetAtomPtr();
+    if (term) term->Accept(*this);
+    if (atom) atom->Accept(*this);
+  }
+
+  void VisitModNode(const paracl_parser::ModNode* node) override {
     assert(node);
     tokens_->emplace_back(typeid(*node));
 
@@ -181,18 +191,17 @@ export class Comparator : public paracl_parser::Visitor {
     assert(node);
     tokens_->emplace_back(typeid(*node));
 
-    const auto* block = node->GetBlockPtr();
-    const auto* stmt = node->GetStmtPtr();
-    if (block) block->Accept(*this);
-    if (stmt) stmt->Accept(*this);
+    for (const auto& stmt : node->GetStatements()) {
+      stmt.Accept(*this);
+    }
   }
 
   void VisitIfStmtNode(const paracl_parser::IfStmtNode* node) override {
     assert(node);
     tokens_->emplace_back(typeid(*node));
 
-    const auto* expr = node->GetExprPtr();
-    const auto* block = node->GetBlockPtr();
+    const auto* expr = node->GetCondPtr();
+    const auto* block = node->GetBodyPtr();
     if (expr) expr->Accept(*this);
     if (block) block->Accept(*this);
   }
@@ -201,8 +210,8 @@ export class Comparator : public paracl_parser::Visitor {
     assert(node);
     tokens_->emplace_back(typeid(*node));
 
-    const auto* expr = node->GetExprPtr();
-    const auto* block = node->GetBlockPtr();
+    const auto* expr = node->GetCondPtr();
+    const auto* block = node->GetBodyPtr();
     if (expr) expr->Accept(*this);
     if (block) block->Accept(*this);
   }
@@ -215,8 +224,8 @@ export class Comparator : public paracl_parser::Visitor {
     if (expr) expr->Accept(*this);
   }
 
-  void VisitAssignmentStmtNode(
-      const paracl_parser::AssignmentStmtNode* node) override {
+  void VisitAssignmentNode(
+      const paracl_parser::AssignmentNode* node) override {
     assert(node);
     tokens_->emplace_back(typeid(*node));
 

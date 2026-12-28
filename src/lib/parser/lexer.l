@@ -50,6 +50,7 @@
 "-" { return YY::Parser::make_MINUS(loc); }
 "*" { return YY::Parser::make_STAR(loc); }
 "/" { return YY::Parser::make_SLASH(loc); }
+"%" { return YY::Parser::make_PERCENT(loc); }
 
 "(" { return YY::Parser::make_LPAREN(loc); }
 ")" { return YY::Parser::make_RPAREN(loc); }
