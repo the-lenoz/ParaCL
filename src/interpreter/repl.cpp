@@ -6,6 +6,7 @@ module;
 #include <sstream>
 #include <string>
 #include <utility>
+#include <string_view>
 
 module repl;
 
@@ -29,7 +30,8 @@ std::istringstream CreateStream(std::string& command) {
 void DumpError(const paracl_parser::Driver& drv,
                paracl_parser::ParseErrorCode errcode) {
   for (auto& err : drv.GetErrorsByCode(errcode))
-    std::cerr << err.message << '\n'; // TODO
+    std::cerr << "[" << paracl_parser::ErrCodeToStr(errcode) << "] "
+              << err.loc << ": " << err.message << '\n';
 }
 }  // namespace
 

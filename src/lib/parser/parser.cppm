@@ -18,6 +18,7 @@ using ::ModNode;
 using ::EqNode;
 using ::ExprNode;
 using ::AssignmentNode;
+using ::AssignmentStmtNode;
 using ::GteNode;
 using ::GtNode;
 using ::IdNode;
@@ -29,6 +30,7 @@ using ::MulNode;
 using ::NeqNode;
 using ::ParenExprNode;
 using ::PrintStmtNode;
+using ::ProgramNode;
 using ::QuestionMarkNode;
 using ::StmtNode;
 using ::SubNode;
@@ -40,4 +42,17 @@ using ::paracl_parser::Visitor;
 using YY::Driver;
 using YY::ParseErrorCode;
 
+inline std::string_view ErrCodeToStr(paracl_parser::ParseErrorCode errcode) {
+  switch (errcode) {
+    case paracl_parser::ParseErrorCode::SyntaxError    : return "SyntaxError";
+    case paracl_parser::ParseErrorCode::UnexpectedChar : return "UnexpectedChar";
+    case paracl_parser::ParseErrorCode::UnexpectedEOF  : return "UnexpectedEOF";
+    case paracl_parser::ParseErrorCode::BadBlock       : return "BadBlock";
+    case paracl_parser::ParseErrorCode::BadStatement   : return "BadStatement";
+    case paracl_parser::ParseErrorCode::BadExpr        : return "BadExpr";
+    default: break;
+  }
+
+  std::unreachable();
+}
 }  // namespace paracl_parser
