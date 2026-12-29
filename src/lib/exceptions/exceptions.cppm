@@ -37,7 +37,7 @@ export class FileError : public ParaCLError {
 
 export class EnvError : public ParaCLError {
  public:
-  explicit FileError(const char* message, std::source_location location =
+  explicit EnvError(const char* message, std::source_location location =
                                               std::source_location::current())
       : ParaCLError(message, std::move(location)) {}
 };
