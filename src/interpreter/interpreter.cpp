@@ -16,13 +16,11 @@ import exceptions;
 namespace interpreter {
 
 int InterpreterVisitor::Eval(const paracl_parser::ASTNode& node) {
-
   node.Accept(*this);
   return val_;
 }
 
-void InterpreterVisitor::Visit(
-    const paracl_parser::QuestionMarkNode& node) {
+void InterpreterVisitor::Visit(const paracl_parser::QuestionMarkNode& node) {
   std::cin.exceptions(std::ios::badbit);
 
   int val = 0;
@@ -58,17 +56,13 @@ void InterpreterVisitor::Visit(const paracl_parser::IntNode& node) {
   val_ = node.GetValue();
 }
 
-void InterpreterVisitor::Visit(
-    const paracl_parser::ParenExprNode& node) {
-
+void InterpreterVisitor::Visit(const paracl_parser::ParenExprNode& node) {
   const paracl_parser::ExprNode& expr_node = node.GetExprRef();
 
   expr_node.Accept(*this);
 }
 
-void InterpreterVisitor::Visit(
-    const paracl_parser::UnaryMinusNode& node) {
-
+void InterpreterVisitor::Visit(const paracl_parser::UnaryMinusNode& node) {
   const paracl_parser::ExprNode& expr_node = node.GetAtomRef();
 
   expr_node.Accept(*this);
@@ -76,9 +70,7 @@ void InterpreterVisitor::Visit(
   val_ = -val_;
 }
 
-void InterpreterVisitor::Visit(
-    const paracl_parser::UnaryPlusNode& node) {
-
+void InterpreterVisitor::Visit(const paracl_parser::UnaryPlusNode& node) {
   const paracl_parser::ExprNode& expr_node = node.GetAtomRef();
 
   expr_node.Accept(*this);
@@ -87,7 +79,6 @@ void InterpreterVisitor::Visit(
 }
 
 void InterpreterVisitor::Visit(const paracl_parser::MulNode& node) {
-
   const paracl_parser::TermNode& left = node.GetTermRef();
   const paracl_parser::AtomNode& right = node.GetAtomRef();
 
@@ -98,7 +89,6 @@ void InterpreterVisitor::Visit(const paracl_parser::MulNode& node) {
 }
 
 void InterpreterVisitor::Visit(const paracl_parser::DivNode& node) {
-
   const paracl_parser::TermNode& left = node.GetTermRef();
   const paracl_parser::AtomNode& right = node.GetAtomRef();
 
@@ -113,7 +103,6 @@ void InterpreterVisitor::Visit(const paracl_parser::DivNode& node) {
 }
 
 void InterpreterVisitor::Visit(const paracl_parser::ModNode& node) {
-
   const paracl_parser::TermNode& left = node.GetTermRef();
   const paracl_parser::AtomNode& right = node.GetAtomRef();
 
@@ -128,7 +117,6 @@ void InterpreterVisitor::Visit(const paracl_parser::ModNode& node) {
 }
 
 void InterpreterVisitor::Visit(const paracl_parser::AddNode& node) {
-
   const paracl_parser::ArithNode& left = node.GetArithRef();
   const paracl_parser::TermNode& right = node.GetTermRef();
 
@@ -139,7 +127,6 @@ void InterpreterVisitor::Visit(const paracl_parser::AddNode& node) {
 }
 
 void InterpreterVisitor::Visit(const paracl_parser::SubNode& node) {
-
   const paracl_parser::ArithNode& left = node.GetArithRef();
   const paracl_parser::TermNode& right = node.GetTermRef();
 
@@ -150,7 +137,6 @@ void InterpreterVisitor::Visit(const paracl_parser::SubNode& node) {
 }
 
 void InterpreterVisitor::Visit(const paracl_parser::EqNode& node) {
-
   const paracl_parser::ExprNode& left = node.GetExprRef();
   const paracl_parser::ArithNode& right = node.GetArithRef();
 
@@ -161,7 +147,6 @@ void InterpreterVisitor::Visit(const paracl_parser::EqNode& node) {
 }
 
 void InterpreterVisitor::Visit(const paracl_parser::NeqNode& node) {
-
   const paracl_parser::ExprNode& left = node.GetExprRef();
   const paracl_parser::ArithNode& right = node.GetArithRef();
 
@@ -172,7 +157,6 @@ void InterpreterVisitor::Visit(const paracl_parser::NeqNode& node) {
 }
 
 void InterpreterVisitor::Visit(const paracl_parser::LtNode& node) {
-
   const paracl_parser::ExprNode& left = node.GetExprRef();
   const paracl_parser::ArithNode& right = node.GetArithRef();
 
@@ -183,7 +167,6 @@ void InterpreterVisitor::Visit(const paracl_parser::LtNode& node) {
 }
 
 void InterpreterVisitor::Visit(const paracl_parser::GtNode& node) {
-
   const paracl_parser::ExprNode& left = node.GetExprRef();
   const paracl_parser::ArithNode& right = node.GetArithRef();
 
@@ -194,7 +177,6 @@ void InterpreterVisitor::Visit(const paracl_parser::GtNode& node) {
 }
 
 void InterpreterVisitor::Visit(const paracl_parser::LteNode& node) {
-
   const paracl_parser::ExprNode& left = node.GetExprRef();
   const paracl_parser::ArithNode& right = node.GetArithRef();
 
@@ -205,7 +187,6 @@ void InterpreterVisitor::Visit(const paracl_parser::LteNode& node) {
 }
 
 void InterpreterVisitor::Visit(const paracl_parser::GteNode& node) {
-
   const paracl_parser::ExprNode& left = node.GetExprRef();
   const paracl_parser::ArithNode& right = node.GetArithRef();
 
@@ -216,22 +197,18 @@ void InterpreterVisitor::Visit(const paracl_parser::GteNode& node) {
 }
 
 void InterpreterVisitor::Visit(const paracl_parser::BlockNode& node) {
-
-  for (const auto& stmt: node.GetStatements()) {
+  for (const auto& stmt : node.GetStatements()) {
     stmt.Accept(*this);
   }
 }
 
 void InterpreterVisitor::Visit(const paracl_parser::ProgramNode& node) {
-
-  for (const auto& stmt: node.GetStatements()) {
+  for (const auto& stmt : node.GetStatements()) {
     stmt.Accept(*this);
   }
 }
 
-void InterpreterVisitor::Visit(
-    const paracl_parser::IfStmtNode& node) {
-
+void InterpreterVisitor::Visit(const paracl_parser::IfStmtNode& node) {
   const paracl_parser::ExprNode& left = node.GetCondRef();
   const paracl_parser::StmtNode& right = node.GetBodyRef();
 
@@ -242,9 +219,7 @@ void InterpreterVisitor::Visit(
   }
 }
 
-void InterpreterVisitor::Visit(
-    const paracl_parser::WhileStmtNode& node) {
-
+void InterpreterVisitor::Visit(const paracl_parser::WhileStmtNode& node) {
   const paracl_parser::ExprNode& left = node.GetCondRef();
   const paracl_parser::StmtNode& right = node.GetBodyRef();
 
@@ -254,9 +229,7 @@ void InterpreterVisitor::Visit(
   }
 }
 
-void InterpreterVisitor::Visit(
-    const paracl_parser::PrintStmtNode& node) {
-
+void InterpreterVisitor::Visit(const paracl_parser::PrintStmtNode& node) {
   const paracl_parser::ExprNode& expr = node.GetExprRef();
 
   expr.Accept(*this);
@@ -264,15 +237,18 @@ void InterpreterVisitor::Visit(
   std::cout << val_;
 }
 
-void InterpreterVisitor::Visit(
-    const paracl_parser::AssignmentStmtNode& node) {
-
+void InterpreterVisitor::Visit(const paracl_parser::AssignmentStmtNode& node) {
   const paracl_parser::IdNode& left = node.GetIdRef();
   const paracl_parser::ExprNode& right = node.GetExprRef();
 
   int value = Eval(right);
 
-  SetVarValue(std::string(left.GetVarName()), value);
+  if (auto* var_loc = environment.FindVar(left.GetVarName()); var_loc == nullptr) {
+    environment.AddVar(left.GetVarName(), value);
+  } else {
+    *var_loc = value;
+  }
+
   val_ = value;
 }
 }  // namespace interpreter

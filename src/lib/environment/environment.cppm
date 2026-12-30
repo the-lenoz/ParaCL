@@ -1,54 +1,88 @@
 module;
 
+#include <cassert>
+#include <functional>
 #include <string>
 #include <string_view>
-#include <functional>
 #include <unordered_map>
+#include <utility>
+#include <vector>
 
 export module environment;
-
 import exceptions;
 
 namespace env {
 
-class Hash {
- public:
-
+struct Hash {
   using is_transparent = void;
 
-  size_t operator()(std::string_view str) const {
+  size_t operator()(std::string_view str) const noexcept {
     std::hash<std::string_view> hash;
 
     return hash(str);
   }
 };
 
-export class Environment {
+template <typename T>
+class ScopeMngr {
  public:
-  Environment() = default;
+  ScopeMngr() : scopes_(1) {}
+  ScopeMngr(const ScopeMngr&) = delete;
+  ScopeMngr& operator=(const ScopeMngr&) = delete;
+  ScopeMngr(ScopeMngr&&) = delete;
+  ScopeMngr& operator=(ScopeMngr&&) = delete;
+  ~ScopeMngr() = default;
 
-  int& operator[](std::string_view key) & {
-    auto value_it = var_table.find(key);
-
-    if (value_it != var_table.end()) {
-      return value_it->second;
-    }
-
-    throw exception::ParaCLError{"Variable is not declared!"};
+  void CreateScope() { scopes_.emplace_back(); }
+  void LeaveScope() {
+    /* check if it is gloоal scope */
+    assert(scopes_.size() >= 1 && "Trying to leave global scope");
+    scopes_.pop_back();
   }
 
-  const int& operator[](std::string_view key) const & {
-    auto value_it = var_table.find(key);
-
-    if (value_it != var_table.end()) {
-      return value_it->second;
+  T* FindId(std::string_view id) {
+    for (auto it = scopes_.rbegin(); it != scopes_.rend(); ++it) {
+      if (auto base_it = it->find(id); base_it != it->end())
+        return &base_it->second;
     }
+    return nullptr;
+  }
 
-    throw exception::ParaCLError{"Variable is not declared!"};
+  template <typename... Args>
+  T* AddId(std::string_view id, Args&&... args) {
+    auto [it, inserted] = scopes_.back().try_emplace(
+        std::string{id}, std::forward<Args>(args)...);
+    if (!inserted) return nullptr;
+    return &(it->second);
   }
 
  private:
-  std::unordered_map<std::string, int, Hash, std::equal_to<>> var_table;
+  using id_map = std::unordered_map<std::string, T, Hash, std::equal_to<>>;
+
+  std::vector<id_map> scopes_;
+};
+
+export class Environment {
+ public:
+  Environment() = default;
+  Environment(const Environment&) = delete;
+  Environment& operator=(const Environment&) = delete;
+  Environment(Environment&&) = delete;
+  Environment& operator=(Environment&&) = delete;
+  ~Environment() = default;
+
+  using var_type = int;
+
+  void CreateScope() { variables_.CreateScope(); }
+  void LeaveScope() { variables_.LeaveScope(); }
+
+  var_type* FindVar(std::string_view id) { return variables_.FindId(id); }
+  var_type* AddVar(std::string_view id, int value) {
+    return variables_.AddId(id, value);
+  }
+
+ private:
+  ScopeMngr<var_type> variables_;
 };
 
 }  // namespace env

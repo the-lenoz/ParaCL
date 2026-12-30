@@ -26,7 +26,10 @@ export int ExecuteFile(const std::string& input_path) {
     for (auto& errcode : drv.GetErrorCodes())
       for (auto& err : drv.GetErrorsByCode(errcode))
         std::cerr << "[" << paracl_parser::ErrCodeToStr(errcode) << "] "
-              << err.loc << ": " << err.message << '\n';
+#ifdef HERE_IS_ERROR
+                  << err.loc
+#endif  // HERE_IS_ERROR
+                  << ": " << err.message << '\n';
     return 1;
   }
 
