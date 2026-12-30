@@ -1,6 +1,5 @@
 module;
 
-#include <cassert>
 #include <memory>
 #include <optional>
 #include <string>
@@ -29,210 +28,194 @@ export class Comparator : public paracl_parser::Visitor {
   };
 
   static std::unique_ptr<std::vector<Token>> CollectTree(
-      const paracl_parser::ASTNode* ast) {
+      const paracl_parser::ASTNode& ast) {
     Comparator comparator;
-    if (ast) ast->Accept(comparator);
+    ast.Accept(comparator);
 
     return std::move(comparator.tokens_);
   }
 
  private:
-  void VisitQuestionMarkNode(
-      const paracl_parser::QuestionMarkNode* node) override {
-    assert(node);
-    tokens_->emplace_back(typeid(*node));
+  void Visit(const paracl_parser::QuestionMarkNode& node) override {
+    tokens_->emplace_back(typeid(node));
   }
 
-  void VisitIdNode(const paracl_parser::IdNode* node) override {
-    assert(node);
-    tokens_->emplace_back(typeid(*node), std::string(node->GetVarName()));
+  void Visit(const paracl_parser::IdNode& node) override {
+    tokens_->emplace_back(typeid(node), std::string(node.GetVarName()));
   }
 
-  void VisitIntNode(const paracl_parser::IntNode* node) override {
-    assert(node);
-    tokens_->emplace_back(typeid(*node), node->GetValue());
+  void Visit(const paracl_parser::IntNode& node) override {
+    tokens_->emplace_back(typeid(node), node.GetValue());
   }
 
-  void VisitParenExprNode(const paracl_parser::ParenExprNode* node) override {
-    assert(node);
-    tokens_->emplace_back(typeid(*node));
+  void Visit(const paracl_parser::ParenExprNode& node) override {
+    tokens_->emplace_back(typeid(node));
 
-    const auto* expr = node->GetExprPtr();
-    if (expr) expr->Accept(*this);
+    const auto& expr = node.GetExprRef();
+    expr.Accept(*this);
   }
 
-  void VisitUnaryMinusNode(const paracl_parser::UnaryMinusNode* node) override {
-    assert(node);
-    tokens_->emplace_back(typeid(*node));
+  void Visit(const paracl_parser::UnaryMinusNode& node) override {
+    tokens_->emplace_back(typeid(node));
 
-    const auto* atom = node->GetAtomPtr();
-    if (atom) atom->Accept(*this);
+    const auto& atom = node.GetAtomRef();
+    atom.Accept(*this);
   }
 
-  void VisitUnaryPlusNode(const paracl_parser::UnaryPlusNode* node) override {
-    assert(node);
-    tokens_->emplace_back(typeid(*node));
+  void Visit(const paracl_parser::UnaryPlusNode& node) override {
+    tokens_->emplace_back(typeid(node));
 
-    const auto* atom = node->GetAtomPtr();
-    if (atom) atom->Accept(*this);
+    const auto& atom = node.GetAtomRef();
+    atom.Accept(*this);
   }
 
-  void VisitMulNode(const paracl_parser::MulNode* node) override {
-    assert(node);
-    tokens_->emplace_back(typeid(*node));
+  void Visit(const paracl_parser::MulNode& node) override {
+    tokens_->emplace_back(typeid(node));
 
-    const auto* term = node->GetTermPtr();
-    const auto* atom = node->GetAtomPtr();
-    if (term) term->Accept(*this);
-    if (atom) atom->Accept(*this);
+    const auto& term = node.GetTermRef();
+    const auto& atom = node.GetAtomRef();
+    term.Accept(*this);
+    atom.Accept(*this);
   }
 
-  void VisitDivNode(const paracl_parser::DivNode* node) override {
-    assert(node);
-    tokens_->emplace_back(typeid(*node));
+  void Visit(const paracl_parser::DivNode& node) override {
+    tokens_->emplace_back(typeid(node));
 
-    const auto* term = node->GetTermPtr();
-    const auto* atom = node->GetAtomPtr();
-    if (term) term->Accept(*this);
-    if (atom) atom->Accept(*this);
+    const auto& term = node.GetTermRef();
+    const auto& atom = node.GetAtomRef();
+    term.Accept(*this);
+    atom.Accept(*this);
   }
 
-  void VisitModNode(const paracl_parser::ModNode* node) override {
-    assert(node);
-    tokens_->emplace_back(typeid(*node));
+  void Visit(const paracl_parser::ModNode& node) override {
+    tokens_->emplace_back(typeid(node));
 
-    const auto* term = node->GetTermPtr();
-    const auto* atom = node->GetAtomPtr();
-    if (term) term->Accept(*this);
-    if (atom) atom->Accept(*this);
+    const auto& term = node.GetTermRef();
+    const auto& atom = node.GetAtomRef();
+    term.Accept(*this);
+    atom.Accept(*this);
   }
 
-  void VisitAddNode(const paracl_parser::AddNode* node) override {
-    assert(node);
-    tokens_->emplace_back(typeid(*node));
+  void Visit(const paracl_parser::AddNode& node) override {
+    tokens_->emplace_back(typeid(node));
 
-    const auto* arith = node->GetArithPtr();
-    const auto* term = node->GetTermPtr();
-    if (arith) arith->Accept(*this);
-    if (term) term->Accept(*this);
+    const auto& arith = node.GetArithRef();
+    const auto& term = node.GetTermRef();
+    arith.Accept(*this);
+    term.Accept(*this);
   }
 
-  void VisitSubNode(const paracl_parser::SubNode* node) override {
-    assert(node);
-    tokens_->emplace_back(typeid(*node));
+  void Visit(const paracl_parser::SubNode& node) override {
+    tokens_->emplace_back(typeid(node));
 
-    const auto* arith = node->GetArithPtr();
-    const auto* term = node->GetTermPtr();
-    if (arith) arith->Accept(*this);
-    if (term) term->Accept(*this);
+    const auto& arith = node.GetArithRef();
+    const auto& term = node.GetTermRef();
+    arith.Accept(*this);
+    term.Accept(*this);
   }
 
-  void VisitEqNode(const paracl_parser::EqNode* node) override {
-    assert(node);
-    tokens_->emplace_back(typeid(*node));
+  void Visit(const paracl_parser::EqNode& node) override {
+    tokens_->emplace_back(typeid(node));
 
-    const auto* expr = node->GetExprPtr();
-    const auto* arith = node->GetArithPtr();
-    if (expr) expr->Accept(*this);
-    if (arith) arith->Accept(*this);
+    const auto& expr = node.GetExprRef();
+    const auto& arith = node.GetArithRef();
+    expr.Accept(*this);
+    arith.Accept(*this);
   }
 
-  void VisitNeqNode(const paracl_parser::NeqNode* node) override {
-    assert(node);
-    tokens_->emplace_back(typeid(*node));
+  void Visit(const paracl_parser::NeqNode& node) override {
+    tokens_->emplace_back(typeid(node));
 
-    const auto* expr = node->GetExprPtr();
-    const auto* arith = node->GetArithPtr();
-    if (expr) expr->Accept(*this);
-    if (arith) arith->Accept(*this);
+    const auto& expr = node.GetExprRef();
+    const auto& arith = node.GetArithRef();
+    expr.Accept(*this);
+    arith.Accept(*this);
   }
 
-  void VisitLtNode(const paracl_parser::LtNode* node) override {
-    assert(node);
-    tokens_->emplace_back(typeid(*node));
+  void Visit(const paracl_parser::LtNode& node) override {
+    tokens_->emplace_back(typeid(node));
 
-    const auto* expr = node->GetExprPtr();
-    const auto* arith = node->GetArithPtr();
-    if (expr) expr->Accept(*this);
-    if (arith) arith->Accept(*this);
+    const auto& expr = node.GetExprRef();
+    const auto& arith = node.GetArithRef();
+    expr.Accept(*this);
+    arith.Accept(*this);
   }
 
-  void VisitGtNode(const paracl_parser::GtNode* node) override {
-    assert(node);
-    tokens_->emplace_back(typeid(*node));
+  void Visit(const paracl_parser::GtNode& node) override {
+    tokens_->emplace_back(typeid(node));
 
-    const auto* expr = node->GetExprPtr();
-    const auto* arith = node->GetArithPtr();
-    if (expr) expr->Accept(*this);
-    if (arith) arith->Accept(*this);
+    const auto& expr = node.GetExprRef();
+    const auto& arith = node.GetArithRef();
+    expr.Accept(*this);
+    arith.Accept(*this);
   }
 
-  void VisitLteNode(const paracl_parser::LteNode* node) override {
-    assert(node);
-    tokens_->emplace_back(typeid(*node));
+  void Visit(const paracl_parser::LteNode& node) override {
+    tokens_->emplace_back(typeid(node));
 
-    const auto* expr = node->GetExprPtr();
-    const auto* arith = node->GetArithPtr();
-    if (expr) expr->Accept(*this);
-    if (arith) arith->Accept(*this);
+    const auto& expr = node.GetExprRef();
+    const auto& arith = node.GetArithRef();
+    expr.Accept(*this);
+    arith.Accept(*this);
   }
 
-  void VisitGteNode(const paracl_parser::GteNode* node) override {
-    assert(node);
-    tokens_->emplace_back(typeid(*node));
+  void Visit(const paracl_parser::GteNode& node) override {
+    tokens_->emplace_back(typeid(node));
 
-    const auto* expr = node->GetExprPtr();
-    const auto* arith = node->GetArithPtr();
-    if (expr) expr->Accept(*this);
-    if (arith) arith->Accept(*this);
+    const auto& expr = node.GetExprRef();
+    const auto& arith = node.GetArithRef();
+    expr.Accept(*this);
+    arith.Accept(*this);
   }
 
-  void VisitBlockNode(const paracl_parser::BlockNode* node) override {
-    assert(node);
-    tokens_->emplace_back(typeid(*node));
+  void Visit(const paracl_parser::ProgramNode& node) override {
+    tokens_->emplace_back(typeid(node));
 
-    for (const auto& stmt : node->GetStatements()) {
+    for (const auto& stmt : node.GetStatements()) {
       stmt.Accept(*this);
     }
   }
 
-  void VisitIfStmtNode(const paracl_parser::IfStmtNode* node) override {
-    assert(node);
-    tokens_->emplace_back(typeid(*node));
+  void Visit(const paracl_parser::BlockNode& node) override {
+    tokens_->emplace_back(typeid(node));
 
-    const auto* expr = node->GetCondPtr();
-    const auto* block = node->GetBodyPtr();
-    if (expr) expr->Accept(*this);
-    if (block) block->Accept(*this);
+    for (const auto& stmt : node.GetStatements()) {
+      stmt.Accept(*this);
+    }
   }
 
-  void VisitWhileStmtNode(const paracl_parser::WhileStmtNode* node) override {
-    assert(node);
-    tokens_->emplace_back(typeid(*node));
+  void Visit(const paracl_parser::IfStmtNode& node) override {
+    tokens_->emplace_back(typeid(node));
 
-    const auto* expr = node->GetCondPtr();
-    const auto* block = node->GetBodyPtr();
-    if (expr) expr->Accept(*this);
-    if (block) block->Accept(*this);
+    const auto& expr = node.GetCondRef();
+    const auto& block = node.GetBodyRef();
+    expr.Accept(*this);
+    block.Accept(*this);
   }
 
-  void VisitPrintStmtNode(const paracl_parser::PrintStmtNode* node) override {
-    assert(node);
-    tokens_->emplace_back(typeid(*node));
+  void Visit(const paracl_parser::WhileStmtNode& node) override {
+    tokens_->emplace_back(typeid(node));
 
-    const auto* expr = node->GetExprPtr();
-    if (expr) expr->Accept(*this);
+    const auto& expr = node.GetCondRef();
+    const auto& block = node.GetBodyRef();
+    expr.Accept(*this);
+    block.Accept(*this);
   }
 
-  void VisitAssignmentNode(
-      const paracl_parser::AssignmentNode* node) override {
-    assert(node);
-    tokens_->emplace_back(typeid(*node));
+  void Visit(const paracl_parser::PrintStmtNode& node) override {
+    tokens_->emplace_back(typeid(node));
 
-    const auto* id = node->GetIdPtr();
-    const auto* expr = node->GetExprPtr();
-    if (id) id->Accept(*this);
-    if (expr) expr->Accept(*this);
+    const auto& expr = node.GetExprRef();
+    expr.Accept(*this);
+  }
+
+  void Visit(const paracl_parser::AssignmentNode& node) override {
+    tokens_->emplace_back(typeid(node));
+
+    const auto& id = node.GetIdRef();
+    const auto& expr = node.GetExprRef();
+    id.Accept(*this);
+    expr.Accept(*this);
   }
 
   std::unique_ptr<std::vector<Token>> tokens_ =

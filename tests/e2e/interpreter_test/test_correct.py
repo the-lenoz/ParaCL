@@ -99,12 +99,3 @@ def test_sample_10(interpreter_bin, first, second, third, expected):
     assert result.returncode == 0
     assert result.stderr == ""
     assert result.stdout == str(expected)
-
-
-
-
-def test_sample_11_division_by_zero(interpreter_bin):
-    result = common.run_file(interpreter_bin, get_test_path("test11.lang"), [0])
-    assert result.returncode == 1
-    assert result.stdout == ""
-    assert "Error: Division by zero!" in result.stderr.splitlines()

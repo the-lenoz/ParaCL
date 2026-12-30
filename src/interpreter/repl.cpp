@@ -5,8 +5,8 @@ module;
 #include <iostream>
 #include <sstream>
 #include <string>
-#include <utility>
 #include <string_view>
+#include <utility>
 
 module repl;
 
@@ -31,7 +31,10 @@ void DumpError(const paracl_parser::Driver& drv,
                paracl_parser::ParseErrorCode errcode) {
   for (auto& err : drv.GetErrorsByCode(errcode))
     std::cerr << "[" << paracl_parser::ErrCodeToStr(errcode) << "] "
-              << err.loc << ": " << err.message << '\n';
+#ifdef HERE_IS_ERROR
+              << err.loc
+#endif  // HERE_IS_ERROR
+              << ": " << err.message << '\n';
 }
 }  // namespace
 

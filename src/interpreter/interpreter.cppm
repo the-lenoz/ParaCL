@@ -6,8 +6,8 @@ module;
 export module interpreter;
 
 import parser;
-
 import environment;
+import exceptions;
 
 namespace interpreter {
 
@@ -20,9 +20,11 @@ export class InterpreterVisitor : public paracl_parser::Visitor {
 
   int Eval(const paracl_parser::ASTNode& node);
 
-  int GetVarValue(const std::string& var) { return environment[var]; }
-
-  void SetVarValue(const std::string& var, int val) { environment[var] = val; }
+  int GetVarValue(const std::string& var) {
+    auto* var_ptr = environment.FindVar(var);
+    if (!var_ptr) throw exception::InterpError{"Variable is not declared!"};
+    return *var_ptr;
+  }
 
   void Visit(const paracl_parser::QuestionMarkNode& node) override;
 
