@@ -49,7 +49,7 @@ void InterpreterVisitor::Visit(const paracl_parser::QuestionMarkNode& node) {
 }
 
 void InterpreterVisitor::Visit(const paracl_parser::IdNode& node) {
-  val_ = GetVarValue(std::string(node.GetVarName()));
+  val_ = GetVarValue(node.GetVarName());
 }
 
 void InterpreterVisitor::Visit(const paracl_parser::IntNode& node) {
@@ -197,9 +197,13 @@ void InterpreterVisitor::Visit(const paracl_parser::GteNode& node) {
 }
 
 void InterpreterVisitor::Visit(const paracl_parser::BlockNode& node) {
+  environment.CreateScope();
+  
   for (const auto& stmt : node.GetStatements()) {
     stmt.Accept(*this);
   }
+
+  environment.LeaveScope();
 }
 
 void InterpreterVisitor::Visit(const paracl_parser::ProgramNode& node) {
@@ -243,7 +247,8 @@ void InterpreterVisitor::Visit(const paracl_parser::AssignmentStmtNode& node) {
 
   int value = Eval(right);
 
-  if (auto* var_loc = environment.FindVar(left.GetVarName()); var_loc == nullptr) {
+  auto* var_loc = environment.FindVar(left.GetVarName());
+  if (var_loc == nullptr) {
     environment.AddVar(left.GetVarName(), value);
   } else {
     *var_loc = value;

@@ -35,8 +35,8 @@ class ScopeMngr {
 
   void CreateScope() { scopes_.emplace_back(); }
   void LeaveScope() {
-    /* check if it is gloоal scope */
-    assert(scopes_.size() >= 1 && "Trying to leave global scope");
+    /* check if it is global scope */
+    assert(scopes_.size() > 1 && "Trying to leave global scope");
     scopes_.pop_back();
   }
 

@@ -3,6 +3,7 @@ module;
 #include "AST.hpp"
 #include "driver.hpp"
 #include "parser.tab.hh"
+#include <iostream>
 
 export module parser;
 

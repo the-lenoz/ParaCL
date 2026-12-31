@@ -31,10 +31,8 @@ std::istringstream CreateStream(std::string& command) {
 void DumpError(const paracl_parser::Driver& drv,
                paracl_parser::ParseErrorCode errcode) {
   for (auto& err : drv.GetErrorsByCode(errcode))
-    std::cerr << "[" << paracl_parser::ErrCodeToStr(errcode) << "] "
-#ifdef HERE_IS_ERROR
-              << err.loc
-#endif  // HERE_IS_ERROR
+    std::cerr << "stdin:"
+              << err.loc.begin.line << ':' << err.loc.begin.column 
               << ": " << err.message << '\n';
 }
 }  // namespace
