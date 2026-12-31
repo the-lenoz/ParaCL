@@ -70,7 +70,8 @@ class IdNode : public AtomNode {
  public:
   IdNode(std::string val) : value_(std::move(val)) {}
 
-  std::string_view GetVarName() const& { return value_; }
+  std::string_view GetVarName() const & { return value_; }
+  std::string_view GetVarName() const && = delete;
 
   void Accept(paracl_parser::Visitor& visitor) const override {
     visitor.Visit(*this);
@@ -102,6 +103,7 @@ class ParenExprNode : public AtomNode {
  public:
   ParenExprNode(std::unique_ptr<ExprNode> expr) : expr_(std::move(expr)) {}
   const ExprNode& GetExprRef() const & { return *expr_; }
+  const ExprNode& GetExprRef() const && = delete;
 
   void Accept(paracl_parser::Visitor& visitor) const override {
     visitor.Visit(*this);
@@ -117,6 +119,7 @@ class UnaryMinusNode : public AtomNode {
  public:
   UnaryMinusNode(std::unique_ptr<AtomNode> atom) : atom_(std::move(atom)) {}
   const AtomNode& GetAtomRef() const & { return *atom_; }
+  const AtomNode& GetAtomRef() const && = delete;
   void Accept(paracl_parser::Visitor& visitor) const override {
     visitor.Visit(*this);
   }
@@ -131,6 +134,7 @@ class UnaryPlusNode : public AtomNode {
  public:
   UnaryPlusNode(std::unique_ptr<AtomNode> atom) : atom_(std::move(atom)) {}
   const AtomNode& GetAtomRef() const & { return *atom_; }
+  const AtomNode& GetAtomRef() const && = delete;
   void Accept(paracl_parser::Visitor& visitor) const override {
     visitor.Visit(*this);
   }
@@ -147,7 +151,9 @@ class MulNode : public TermNode {
   MulNode(std::unique_ptr<TermNode> l, std::unique_ptr<AtomNode> r)
       : left_(std::move(l)), right_(std::move(r)) {}
   const TermNode& GetTermRef() const & { return *left_; }
+  const TermNode& GetTermRef() const && = delete;
   const AtomNode& GetAtomRef() const & { return *right_; }
+  const AtomNode& GetAtomRef() const && = delete;
 
   void Accept(paracl_parser::Visitor& visitor) const override {
     visitor.Visit(*this);
@@ -166,7 +172,9 @@ class DivNode : public TermNode {
       : left_(std::move(l)), right_(std::move(r)) {}
 
   const TermNode& GetTermRef() const & { return *left_; }
+  const TermNode& GetTermRef() const && = delete;
   const AtomNode& GetAtomRef() const & { return *right_; }
+  const AtomNode& GetAtomRef() const && = delete;
 
   void Accept(paracl_parser::Visitor& visitor) const override {
     visitor.Visit(*this);
@@ -185,7 +193,9 @@ class ModNode : public TermNode {
       : left_(std::move(l)), right_(std::move(r)) {}
 
   const TermNode& GetTermRef() const & { return *left_; }
+  const TermNode& GetTermRef() const && = delete;
   const AtomNode& GetAtomRef() const & { return *right_; }
+  const AtomNode& GetAtomRef() const && = delete;
 
   void Accept(paracl_parser::Visitor& visitor) const override {
     visitor.Visit(*this);
@@ -203,7 +213,9 @@ class AddNode : public ArithNode {
   AddNode(std::unique_ptr<ArithNode> l, std::unique_ptr<TermNode> r)
       : left_(std::move(l)), right_(std::move(r)) {}
   const ArithNode& GetArithRef() const & { return *left_; }
+  const ArithNode& GetArithRef() const && = delete;
   const TermNode& GetTermRef() const & { return *right_; }
+  const TermNode& GetTermRef() const && = delete;
 
   void Accept(paracl_parser::Visitor& visitor) const override {
     visitor.Visit(*this);
@@ -222,7 +234,9 @@ class SubNode : public ArithNode {
       : left_(std::move(l)), right_(std::move(r)) {}
 
   const ArithNode& GetArithRef() const & { return *left_; }
+  const ArithNode& GetArithRef() const && = delete;
   const TermNode& GetTermRef() const & { return *right_; }
+  const TermNode& GetTermRef() const && = delete;
 
   void Accept(paracl_parser::Visitor& visitor) const override {
     visitor.Visit(*this);
@@ -240,7 +254,9 @@ class EqNode : public ExprNode {
   EqNode(std::unique_ptr<ExprNode> l, std::unique_ptr<ArithNode> r)
       : left_(std::move(l)), right_(std::move(r)) {}
   const ExprNode& GetExprRef() const & { return *left_; }
+  const ExprNode& GetExprRef() const && = delete;
   const ArithNode& GetArithRef() const & { return *right_; }
+  const ArithNode& GetArithRef() const && = delete;
 
   void Accept(paracl_parser::Visitor& visitor) const override {
     visitor.Visit(*this);
@@ -258,7 +274,9 @@ class NeqNode : public ExprNode {
   NeqNode(std::unique_ptr<ExprNode> l, std::unique_ptr<ArithNode> r)
       : left_(std::move(l)), right_(std::move(r)) {}
   const ExprNode& GetExprRef() const & { return *left_; }
+  const ExprNode& GetExprRef() const && = delete;
   const ArithNode& GetArithRef() const & { return *right_; }
+  const ArithNode& GetArithRef() const && = delete;
 
   void Accept(paracl_parser::Visitor& visitor) const override {
     visitor.Visit(*this);
@@ -277,7 +295,9 @@ class LtNode : public ExprNode {
       : left_(std::move(l)), right_(std::move(r)) {}
 
   const ExprNode& GetExprRef() const & { return *left_; }
+  const ExprNode& GetExprRef() const && = delete;
   const ArithNode& GetArithRef() const & { return *right_; }
+  const ArithNode& GetArithRef() const && = delete;
 
   void Accept(paracl_parser::Visitor& visitor) const override {
     visitor.Visit(*this);
@@ -296,7 +316,9 @@ class GtNode : public ExprNode {
       : left_(std::move(l)), right_(std::move(r)) {}
 
   const ExprNode& GetExprRef() const & { return *left_; }
+  const ExprNode& GetExprRef() const && = delete;
   const ArithNode& GetArithRef() const & { return *right_; }
+  const ArithNode& GetArithRef() const && = delete;
 
   void Accept(paracl_parser::Visitor& visitor) const override {
     visitor.Visit(*this);
@@ -315,7 +337,9 @@ class LteNode : public ExprNode {
       : left_(std::move(l)), right_(std::move(r)) {}
 
   const ExprNode& GetExprRef() const & { return *left_; }
+  const ExprNode& GetExprRef() const && = delete;
   const ArithNode& GetArithRef() const & { return *right_; }
+  const ArithNode& GetArithRef() const && = delete;
 
   void Accept(paracl_parser::Visitor& visitor) const override {
     visitor.Visit(*this);
@@ -334,7 +358,9 @@ class GteNode : public ExprNode {
       : left_(std::move(l)), right_(std::move(r)) {}
 
   const ExprNode& GetExprRef() const & { return *left_; }
+  const ExprNode& GetExprRef() const && = delete;
   const ArithNode& GetArithRef() const & { return *right_; }
+  const ArithNode& GetArithRef() const && = delete;
 
   void Accept(paracl_parser::Visitor& visitor) const override {
     visitor.Visit(*this);
@@ -354,7 +380,9 @@ class AssignmentStmtNode : public ExprNode {
       : id_(std::move(id)), value_(std::move(value)) {}
 
   const IdNode& GetIdRef() const & { return *id_; }
+  const IdNode& GetIdRef() const && = delete;
   const ExprNode& GetExprRef() const & { return *value_; }
+  const ExprNode& GetExprRef() const && = delete;
 
   void Accept(paracl_parser::Visitor& visitor) const override {
     visitor.Visit(*this);
@@ -371,13 +399,14 @@ class StmtList {
   void AppendStmt(std::unique_ptr<StmtNode> stmt) {
     statements_.push_back(std::move(stmt));
   }
-  auto GetStatements() const& {
+  auto GetStatements() const & {
     return statements_ |
            std::ranges::views::transform(
                [](const std::unique_ptr<StmtNode>& p) -> const StmtNode& {
                  return *p;
                });
   }
+  auto GetStatements() const && = delete;
 };
 }  // namespace
 
@@ -414,7 +443,9 @@ class IfStmtNode : public StmtNode {
       : condition_(std::move(l)), body_(std::move(r)) {}
 
   const ExprNode& GetCondRef() const & { return *condition_; }
+  const ExprNode& GetCondRef() const && = delete;
   const StmtNode& GetBodyRef() const & { return *body_; }
+  const StmtNode& GetBodyRef() const && = delete;
 
   void Accept(paracl_parser::Visitor& visitor) const override {
     visitor.Visit(*this);
@@ -434,7 +465,9 @@ class WhileStmtNode : public StmtNode {
       : condition_(std::move(condition)), body_(std::move(body)) {}
 
   const ExprNode& GetCondRef() const & { return *condition_; }
+  const ExprNode& GetCondRef() const && = delete;
   const StmtNode& GetBodyRef() const & { return *body_; }
+  const StmtNode& GetBodyRef() const && = delete;
 
   void Accept(paracl_parser::Visitor& visitor) const override {
     visitor.Visit(*this);
@@ -451,6 +484,7 @@ class PrintStmtNode : public StmtNode {
   PrintStmtNode(std::unique_ptr<ExprNode> expr) : expr_(std::move(expr)) {}
 
   const ExprNode& GetExprRef() const & { return *expr_; }
+  const ExprNode& GetExprRef() const && = delete;
 
   void Accept(paracl_parser::Visitor& visitor) const override {
     visitor.Visit(*this);
