@@ -1,9 +1,10 @@
 module;
 
+#include <iostream>
+
 #include "AST.hpp"
 #include "driver.hpp"
 #include "parser.tab.hh"
-#include <iostream>
 
 export module parser;
 
@@ -56,6 +57,8 @@ struct EnumNames<paracl_parser::ParseErrorCode> {
       std::pair{E::BadBlock, std::string_view{"BadBlock"}},
       std::pair{E::BadStatement, std::string_view{"BadStatement"}},
       std::pair{E::BadExpr, std::string_view{"BadExpr"}},
+      std::pair{E::IntegerOverflowError,
+                std::string_view{"IntegerOverflowError"}},
   };
 };
 

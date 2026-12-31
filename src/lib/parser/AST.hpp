@@ -181,7 +181,7 @@ class ModNode : public TermNode {
   std::unique_ptr<AtomNode> right_;
 
  public:
-  ModNode(std::unique_ptr<ModNode> l, std::unique_ptr<AtomNode> r)
+  ModNode(std::unique_ptr<TermNode> l, std::unique_ptr<AtomNode> r)
       : left_(std::move(l)), right_(std::move(r)) {}
 
   const TermNode& GetTermRef() const & { return *left_; }
@@ -361,7 +361,7 @@ class AssignmentStmtNode : public ExprNode {
   }
 };
 
-namespace {
+namespace detail {
 class StmtList {
   std::vector<std::unique_ptr<StmtNode>> statements_;
 
@@ -381,10 +381,10 @@ class StmtList {
 };
 }  // namespace
 
-class ProgramNode : public ASTNode, StmtList {
+class ProgramNode : public ASTNode, detail::StmtList {
  public:
-  using StmtList::StmtList;
-  using StmtList::GetStatements;
+  using detail::StmtList::StmtList;
+  using detail::StmtList::GetStatements;
   void Accept(paracl_parser::Visitor& visitor) const override {
     visitor.Visit(*this);
   }
@@ -393,10 +393,10 @@ class ProgramNode : public ASTNode, StmtList {
 /**
  * AST node for braced statement block
  */
-class BlockNode : public StmtNode, StmtList {
+class BlockNode : public StmtNode, detail::StmtList {
  public:
-  using StmtList::StmtList;
-  using StmtList::GetStatements;
+  using detail::StmtList::StmtList;
+  using detail::StmtList::GetStatements;
   void Accept(paracl_parser::Visitor& visitor) const override {
     visitor.Visit(*this);
   }

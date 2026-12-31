@@ -21,6 +21,7 @@ enum class ParseErrorCode {
   BadStatement,
   BadExpr,
 
+  IntegerOverflowError,
 };
 
 struct ParserErrorInfo {
@@ -50,13 +51,14 @@ class Driver {
   Parser& GetParser() { return parser_; }
 
   void Parse() {
-    parser_.parse();
+    int status = parser_.parse();
     FlushPendingErrors();
-  }
+    if (status != 0 || HasErrors()) root_.reset();
+   }
 
   void GiveAST(std::unique_ptr<ASTNode>&& ast) { root_ = std::move(ast); }
 
-  std::unique_ptr<ASTNode>&& TakeAST() { return std::move(root_); }
+  std::unique_ptr<ASTNode> TakeAST() { return std::move(root_); }
 
   void OnSyntaxError(const location& loc, std::string_view msg) {
     pending_errors_.push_back({loc, std::string{msg}});
@@ -71,7 +73,7 @@ class Driver {
       if (it->loc.begin.line >= recovery_range.begin.line &&
           it->loc.end.line <= recovery_range.end.line) {
         std::string msg = it->message + (hint.empty() ? "" : " (" + hint + ")");
-        AddError(code, {it->loc, hint});
+        AddError(code, {it->loc, msg});
         it = pending_errors_.erase(it);
         matched = true;
       } else {

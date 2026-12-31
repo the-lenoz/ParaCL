@@ -94,7 +94,8 @@
 %type <std::unique_ptr<TermNode>> term
 %type <std::unique_ptr<MulNode>> mul
 %type <std::unique_ptr<DivNode>> div
-
+%type <std::unique_ptr<ModNode>> mod
+			
 %type <std::unique_ptr<AtomNode>> atom
 %type <std::unique_ptr<UnaryMinusNode>> unary_minus
 %type <std::unique_ptr<UnaryPlusNode>> unary_plus
@@ -209,6 +210,7 @@ sub:
 term:
   mul { $$ = std::move($1);}
   | div { $$ = std::move($1); }
+  | mod { $$ = std::move($1); }
   | atom { $$ = std::move($1); };
 mul:		
   term STAR atom {
@@ -216,8 +218,13 @@ mul:
   };
 div:
   term SLASH atom {
-      $$ = std::make_unique<DivNode>(std::move($1), std::move($3));
+    $$ = std::make_unique<DivNode>(std::move($1), std::move($3));
   };
+mod:
+  term PERCENT atom {
+    $$ = std::make_unique<ModNode>(std::move($1), std::move($3));
+  };
+
 atom:
   unary_minus { $$ = std::move($1); }
   | unary_plus { $$ = std::move($1); }
