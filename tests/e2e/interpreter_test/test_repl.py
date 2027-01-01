@@ -26,7 +26,7 @@ def test_repl_input(repl):
 
 
 @pytest.mark.parametrize("command,inputs,error,next_command,expected", [
-    pytest.param("x = ;", [], "stdin:1:5: expected valid statement before ';'", "print 4 + 5;", "9", id="missing-expression"),
+    pytest.param("x = ;", [], "stdin:1:5: syntax error, unexpected SEMICOLON (expected valid statement before ';')", "print 4 + 5;", "9", id="missing-expression"),
     pytest.param("print 2 @;", [], "stdin:1:9: Unexpected char: '@'.", "print 9 - 3;", "6", id="unexpected-character"),
     pytest.param("print 10 / 0;", [], "Error: Division by zero", "print 3 * 4;", "12", id="division-by-zero"),
     pytest.param("value = ?;", ["12x"], "Error: Invalid characters", "print 5 + 6;", "11", id="invalid-input"),

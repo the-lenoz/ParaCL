@@ -7,6 +7,7 @@
   #include "driver.hpp"
   #include <cstdlib>
   #include <iostream>
+  #include <charconv>
 
   YY::ParaLexer::ParaLexer(Driver &drv)
     : drv_{drv}, yyFlexLexer(drv.GetIstream(), drv.GetOstream()) {}
