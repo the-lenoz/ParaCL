@@ -14,6 +14,7 @@ BISON_TARGET(ParaCLParser
     "${CMAKE_CURRENT_SOURCE_DIR}/parser.y"
     "${GENERATED_DIR}/parser.tab.cc"
     DEFINES_FILE "${GENERATED_DIR}/parser.tab.hh"
+    COMPILE_FLAGS "-Wcounterexamples"
 )
 
 

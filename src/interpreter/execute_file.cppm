@@ -25,7 +25,9 @@ export int ExecuteFile(const std::string& input_path) {
   if (drv.HasErrors()) {
     for (auto& errcode : drv.GetErrorCodes())
       for (auto& err : drv.GetErrorsByCode(errcode))
-        std::cerr << err.message << std::endl;
+        std::cerr << input_path << ':'
+                  << err.loc.begin.line << ':' << err.loc.end.column
+                  << ": " << err.message << '\n';
     return 1;
   }
 

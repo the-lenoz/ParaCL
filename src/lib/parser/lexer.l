@@ -7,6 +7,7 @@
   #include "driver.hpp"
   #include <cstdlib>
   #include <iostream>
+  #include <charconv>
 
   YY::ParaLexer::ParaLexer(Driver &drv)
     : drv_{drv}, yyFlexLexer(drv.GetIstream(), drv.GetOstream()) {}
@@ -15,9 +16,19 @@
   #define YY_DECL YY::Parser::symbol_type YY::ParaLexer::next_token()
 
   #undef yyterminate
-  #define yyterminate() return YY::Parser::make_END(loc)
+  #define yyterminate() do { loc.step(); return YY::Parser::make_END(loc); } while (false)
 
-  #define YY_USER_ACTION  loc.step(); loc.columns(yyleng);
+  #define YY_USER_ACTION                       \
+    do {                                       \
+      loc.step();                              \
+      for (int i = 0; i < yyleng; ++i) {       \
+        if (yytext[i] == '\n') {               \
+          loc.lines(1);                        \
+        } else {                               \
+          loc.columns(1);                      \
+        }                                      \
+      }                                        \
+    } while (false);
 
   int yyFlexLexer::yywrap() {
     return 1;
@@ -50,13 +61,26 @@
 "-" { return YY::Parser::make_MINUS(loc); }
 "*" { return YY::Parser::make_STAR(loc); }
 "/" { return YY::Parser::make_SLASH(loc); }
+"%" { return YY::Parser::make_PERCENT(loc); }
 
 "(" { return YY::Parser::make_LPAREN(loc); }
 ")" { return YY::Parser::make_RPAREN(loc); }
 
 "?" { return YY::Parser::make_QUESTION_MARK(loc); }
 
-[0-9]+ { return YY::Parser::make_INT_TOKEN(std::atoi(yytext), loc); }
+[0-9]+ {
+  int result = 0;
+  auto [ptr, ec] = std::from_chars(yytext, yytext + yyleng, result);
+  if (ec == std::errc::result_out_of_range) {
+      drv_.AddError(YY::ParseErrorCode::IntegerOverflowError,
+		   {loc, "OverwlowError: integer is too long: '" + std::string(yytext) + "'.\n"});
+  } else if (ec == std::errc::invalid_argument || ptr != yytext + yyleng) {
+    drv_.AddError(YY::ParseErrorCode::UnexpectedChar,
+                {loc, "Unexpected char: expected int, got '" + std::string(yytext) + "'.\n"});
+  }
+
+  return YY::Parser::make_INT_TOKEN(result, loc);
+}
 
 [A-Za-z_][A-Za-z_0-9]* { return YY::Parser::make_ID_TOKEN(yytext, loc); }
 

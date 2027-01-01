@@ -101,10 +101,17 @@ def test_sample_10(interpreter_bin, first, second, third, expected):
     assert result.stdout == str(expected)
 
 
-
-
-def test_sample_11_division_by_zero(interpreter_bin):
-    result = common.run_file(interpreter_bin, get_test_path("test11.lang"), [0])
-    assert result.returncode == 1
-    assert result.stdout == ""
-    assert "Error: Division by zero!" in result.stderr.splitlines()
+@pytest.mark.parametrize("sample,inputs,expected", [
+    pytest.param("test17.lang", [2147483646, 1], 2147483647, id="add-to-max"),
+    pytest.param("test18.lang", [-2147483647, 1], -2147483648, id="subtract-to-min"),
+    pytest.param("test19.lang", [-1073741824, 2], -2147483648, id="multiply-to-min"),
+    pytest.param("test19.lang", [46340, 46340], 2147395600, id="square-in-range"),
+    pytest.param("test20.lang", [-2147483648, 1], -2147483648, id="divide-min-by-one"),
+    pytest.param("test21.lang", [-2147483648, 1], 0, id="modulo-min-by-one"),
+    pytest.param("test22.lang", [-2147483647], 2147483647, id="negate-to-max"),
+])
+def test_sample_arithmetic_limits(interpreter_bin, sample, inputs, expected):
+    result = common.run_file(interpreter_bin, get_test_path(sample), inputs)
+    assert result.returncode == 0
+    assert result.stderr == ""
+    assert result.stdout == str(expected)

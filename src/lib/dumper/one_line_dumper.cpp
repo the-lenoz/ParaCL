@@ -1,6 +1,5 @@
 module;
 
-#include <cassert>
 #include <ostream>
 #include <print>
 
@@ -14,286 +13,265 @@ class OneLineDumper : public paracl_parser::Visitor {
   std::ostream& out_;
   size_t indent_ = 0;
 
-  void VisitQuestionMarkNode(
-      [[maybe_unused]] const paracl_parser::QuestionMarkNode* node) override {
-    assert(node);
-
+  void Visit(
+      [[maybe_unused]] const paracl_parser::QuestionMarkNode& node) override {
     std::println(out_, "{:{}}", "?", indent_);
   }
 
-  void VisitIdNode(const paracl_parser::IdNode* node) override {
-    assert(node);
-
+  void Visit(const paracl_parser::IdNode& node) override {
     std::println(out_, "{:{}}paracl_parser::IdNode{{{}}}", "", indent_,
-                 node->GetVarName());
+                 node.GetVarName());
   }
 
-  void VisitIntNode(const paracl_parser::IntNode* node) override {
-    assert(node);
-
+  void Visit(const paracl_parser::IntNode& node) override {
     std::println(out_, "{:{}}paracl_parser::IntNode{{{}}}", "", indent_,
-                 node->GetValue());
+                 node.GetValue());
   }
 
-  void VisitParenExprNode(const paracl_parser::ParenExprNode* node) override {
-    assert(node);
-
-    const auto* expr = node->GetExprPtr();
+  void Visit(const paracl_parser::ParenExprNode& node) override {
+    const auto& expr = node.GetExprRef();
 
     std::println(out_, "{:{}}paracl_parser::ParenExprNode:", "", indent_);
     indent_ += 2;
 
-    if (expr) expr->Accept(*this);
+    expr.Accept(*this);
 
     indent_ -= 2;
   }
 
-  void VisitUnaryMinusNode(const paracl_parser::UnaryMinusNode* node) override {
-    assert(node);
-
-    const auto* atom = node->GetAtomPtr();
+  void Visit(const paracl_parser::UnaryMinusNode& node) override {
+    const auto& atom = node.GetAtomRef();
 
     std::println(out_, "{:{}}paracl_parser::UnaryMinusNode:", "", indent_);
     indent_ += 2;
 
-    if (atom) atom->Accept(*this);
+    atom.Accept(*this);
 
     indent_ -= 2;
   }
 
-  void VisitUnaryPlusNode(const paracl_parser::UnaryPlusNode* node) override {
-    assert(node);
-
-    const auto* atom = node->GetAtomPtr();
+  void Visit(const paracl_parser::UnaryPlusNode& node) override {
+    const auto& atom = node.GetAtomRef();
 
     std::println(out_, "{:{}}paracl_parser::UnaryPlusNode:", "", indent_);
     indent_ += 2;
 
-    if (atom) atom->Accept(*this);
+    atom.Accept(*this);
 
     indent_ -= 2;
   }
 
-  void VisitMulNode(const paracl_parser::MulNode* node) override {
-    assert(node);
-
-    const auto* term = node->GetTermPtr();
-    const auto* atom = node->GetAtomPtr();
+  void Visit(const paracl_parser::MulNode& node) override {
+    const auto& term = node.GetTermRef();
+    const auto& atom = node.GetAtomRef();
 
     std::println(out_, "{:{}}paracl_parser::MulNode:", "", indent_);
     indent_ += 2;
 
-    if (term) term->Accept(*this);
-    if (atom) atom->Accept(*this);
+    term.Accept(*this);
+    atom.Accept(*this);
 
     indent_ -= 2;
   }
 
-  void VisitDivNode(const paracl_parser::DivNode* node) override {
-    assert(node);
-
-    const auto* term = node->GetTermPtr();
-    const auto* atom = node->GetAtomPtr();
+  void Visit(const paracl_parser::DivNode& node) override {
+    const auto& term = node.GetTermRef();
+    const auto& atom = node.GetAtomRef();
 
     std::println(out_, "{:{}}paracl_parser::DivNode:", "", indent_);
     indent_ += 2;
 
-    if (term) term->Accept(*this);
-    if (atom) atom->Accept(*this);
+    term.Accept(*this);
+    atom.Accept(*this);
 
     indent_ -= 2;
   }
 
-  void VisitAddNode(const paracl_parser::AddNode* node) override {
-    assert(node);
+  void Visit(const paracl_parser::ModNode& node) override {
+    const auto& term = node.GetTermRef();
+    const auto& atom = node.GetAtomRef();
 
-    const auto* arith = node->GetArithPtr();
-    const auto* term = node->GetTermPtr();
+    std::println(out_, "{:{}}paracl_parser::ModNode:", "", indent_);
+    indent_ += 2;
+
+    term.Accept(*this);
+    atom.Accept(*this);
+
+    indent_ -= 2;
+  }
+
+  void Visit(const paracl_parser::AddNode& node) override {
+    const auto& arith = node.GetArithRef();
+    const auto& term = node.GetTermRef();
 
     std::println(out_, "{:{}}paracl_parser::AddNode:", "", indent_);
     indent_ += 2;
 
-    if (arith) arith->Accept(*this);
-    if (term) term->Accept(*this);
+    arith.Accept(*this);
+    term.Accept(*this);
 
     indent_ -= 2;
   }
 
-  void VisitSubNode(const paracl_parser::SubNode* node) override {
-    assert(node);
-
-    const auto* arith = node->GetArithPtr();
-    const auto* term = node->GetTermPtr();
+  void Visit(const paracl_parser::SubNode& node) override {
+    const auto& arith = node.GetArithRef();
+    const auto& term = node.GetTermRef();
 
     std::println(out_, "{:{}}paracl_parser::SubNode:", "", indent_);
     indent_ += 2;
 
-    if (arith) arith->Accept(*this);
-    if (term) term->Accept(*this);
+    arith.Accept(*this);
+    term.Accept(*this);
 
     indent_ -= 2;
   }
 
-  void VisitEqNode(const paracl_parser::EqNode* node) override {
-    assert(node);
-
-    const auto* expr = node->GetExprPtr();
-    const auto* arith = node->GetArithPtr();
+  void Visit(const paracl_parser::EqNode& node) override {
+    const auto& expr = node.GetExprRef();
+    const auto& arith = node.GetArithRef();
 
     std::println(out_, "{:{}}paracl_parser::EqNode:", "", indent_);
     indent_ += 2;
 
-    if (expr) expr->Accept(*this);
-    if (arith) arith->Accept(*this);
+    expr.Accept(*this);
+    arith.Accept(*this);
 
     indent_ -= 2;
   }
 
-  void VisitNeqNode(const paracl_parser::NeqNode* node) override {
-    assert(node);
-
-    const auto* expr = node->GetExprPtr();
-    const auto* arith = node->GetArithPtr();
+  void Visit(const paracl_parser::NeqNode& node) override {
+    const auto& expr = node.GetExprRef();
+    const auto& arith = node.GetArithRef();
 
     std::println(out_, "{:{}}paracl_parser::NeqNode:", "", indent_);
     indent_ += 2;
 
-    if (expr) expr->Accept(*this);
-    if (arith) arith->Accept(*this);
+    expr.Accept(*this);
+    arith.Accept(*this);
 
     indent_ -= 2;
   }
 
-  void VisitLtNode(const paracl_parser::LtNode* node) override {
-    assert(node);
-
-    const auto* expr = node->GetExprPtr();
-    const auto* arith = node->GetArithPtr();
+  void Visit(const paracl_parser::LtNode& node) override {
+    const auto& expr = node.GetExprRef();
+    const auto& arith = node.GetArithRef();
 
     std::println(out_, "{:{}}paracl_parser::LtNode:", "", indent_);
     indent_ += 2;
 
-    if (expr) expr->Accept(*this);
-    if (arith) arith->Accept(*this);
+    expr.Accept(*this);
+    arith.Accept(*this);
 
     indent_ -= 2;
   }
 
-  void VisitGtNode(const paracl_parser::GtNode* node) override {
-    assert(node);
-
-    const auto* expr = node->GetExprPtr();
-    const auto* arith = node->GetArithPtr();
+  void Visit(const paracl_parser::GtNode& node) override {
+    const auto& expr = node.GetExprRef();
+    const auto& arith = node.GetArithRef();
 
     std::println(out_, "{:{}}paracl_parser::GtNode:", "", indent_);
     indent_ += 2;
 
-    if (expr) expr->Accept(*this);
-    if (arith) arith->Accept(*this);
+    expr.Accept(*this);
+    arith.Accept(*this);
 
     indent_ -= 2;
   }
 
-  void VisitLteNode(const paracl_parser::LteNode* node) override {
-    assert(node);
-
-    const auto* expr = node->GetExprPtr();
-    const auto* arith = node->GetArithPtr();
+  void Visit(const paracl_parser::LteNode& node) override {
+    const auto& expr = node.GetExprRef();
+    const auto& arith = node.GetArithRef();
 
     std::println(out_, "{:{}}paracl_parser::LteNode:", "", indent_);
     indent_ += 2;
 
-    if (expr) expr->Accept(*this);
-    if (arith) arith->Accept(*this);
+    expr.Accept(*this);
+    arith.Accept(*this);
 
     indent_ -= 2;
   }
 
-  void VisitGteNode(const paracl_parser::GteNode* node) override {
-    assert(node);
-
-    const auto* expr = node->GetExprPtr();
-    const auto* arith = node->GetArithPtr();
+  void Visit(const paracl_parser::GteNode& node) override {
+    const auto& expr = node.GetExprRef();
+    const auto& arith = node.GetArithRef();
 
     std::println(out_, "{:{}}paracl_parser::GteNode:", "", indent_);
     indent_ += 2;
 
-    if (expr) expr->Accept(*this);
-    if (arith) arith->Accept(*this);
+    expr.Accept(*this);
+    arith.Accept(*this);
 
     indent_ -= 2;
   }
 
-  void VisitBlockNode(const paracl_parser::BlockNode* node) override {
-    assert(node);
+  void Visit(const paracl_parser::ProgramNode& node) override {
+    std::println(out_, "{:{}}paracl_parser::ProgramNode:", "", indent_);
+    indent_ += 2;
 
-    const auto* block = node->GetBlockPtr();
-    const auto* stmt = node->GetStmtPtr();
+    for (const auto& stmt : node.GetStatements()) {
+      stmt.Accept(*this);
+    }
 
+    indent_ -= 2;
+  }
+
+  void Visit(const paracl_parser::BlockNode& node) override {
     std::println(out_, "{:{}}paracl_parser::BlockNode:", "", indent_);
     indent_ += 2;
 
-    if (block) block->Accept(*this);
-    if (stmt) stmt->Accept(*this);
+    for (const auto& stmt : node.GetStatements()) {
+      stmt.Accept(*this);
+    }
 
     indent_ -= 2;
   }
 
-  void VisitIfStmtNode(const paracl_parser::IfStmtNode* node) override {
-    assert(node);
-
-    const auto* expr = node->GetExprPtr();
-    const auto* block = node->GetBlockPtr();
+  void Visit(const paracl_parser::IfStmtNode& node) override {
+    const auto& expr = node.GetCondRef();
+    const auto& block = node.GetBodyRef();
 
     std::println(out_, "{:{}}paracl_parser::IfStmtNode:", "", indent_);
     indent_ += 2;
 
-    if (expr) expr->Accept(*this);
-    if (block) block->Accept(*this);
+    expr.Accept(*this);
+    block.Accept(*this);
 
     indent_ -= 2;
   }
 
-  void VisitWhileStmtNode(const paracl_parser::WhileStmtNode* node) override {
-    assert(node);
-
-    const auto* expr = node->GetExprPtr();
-    const auto* block = node->GetBlockPtr();
+  void Visit(const paracl_parser::WhileStmtNode& node) override {
+    const auto& expr = node.GetCondRef();
+    const auto& block = node.GetBodyRef();
 
     std::println(out_, "{:{}}paracl_parser::WhileStmtNode:", "", indent_);
     indent_ += 2;
 
-    if (expr) expr->Accept(*this);
-    if (block) block->Accept(*this);
+    expr.Accept(*this);
+    block.Accept(*this);
 
     indent_ -= 2;
   }
 
-  void VisitPrintStmtNode(const paracl_parser::PrintStmtNode* node) override {
-    assert(node);
-
-    const auto* expr = node->GetExprPtr();
+  void Visit(const paracl_parser::PrintStmtNode& node) override {
+    const auto& expr = node.GetExprRef();
 
     std::println(out_, "{:{}}paracl_parser::PrintStmtNode:", "", indent_);
     indent_ += 2;
 
-    if (expr) expr->Accept(*this);
+    expr.Accept(*this);
 
     indent_ -= 2;
   }
 
-  void VisitAssignmentStmtNode(
-      const paracl_parser::AssignmentStmtNode* node) override {
-    assert(node);
-
-    const auto* id = node->GetIdPtr();
-    const auto* expr = node->GetExprPtr();
+  void Visit(const paracl_parser::AssignmentNode& node) override {
+    const auto& id = node.GetIdRef();
+    const auto& expr = node.GetExprRef();
 
     std::println(out_, "{:{}}paracl_parser::AssignmentStmtNode:", "", indent_);
     indent_ += 2;
 
-    if (id) id->Accept(*this);
-    if (expr) expr->Accept(*this);
+    id.Accept(*this);
+    expr.Accept(*this);
 
     indent_ -= 2;
   }
@@ -302,11 +280,9 @@ class OneLineDumper : public paracl_parser::Visitor {
   explicit OneLineDumper(std::ostream& out) : out_(out) {}
 };
 
-void OneLineDump(std::ostream& out, const paracl_parser::ASTNode* ast) {
-  assert(ast);
-
+void OneLineDump(std::ostream& out, const paracl_parser::ASTNode& ast) {
   OneLineDumper dumper(out);
-  ast->Accept(dumper);
+  ast.Accept(dumper);
 }
 
 }  // namespace dumper

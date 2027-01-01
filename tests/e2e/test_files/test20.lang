@@ -1,0 +1,4 @@
+// AI generated: check division at signed integer limits.
+left = ?;
+right = ?;
+print left / right;

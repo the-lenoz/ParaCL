@@ -1,0 +1,4 @@
+// AI generated: check modulo at signed integer limits.
+left = ?;
+right = ?;
+print left % right;

@@ -29,26 +29,27 @@ TEST_P(ParserTestFixture, TestLexicalAnalysis) {
   driver.Parse();
 
   const auto ast = driver.TakeAST();
-  const auto actual = unit_test::Comparator::CollectTree(ast.get());
+  ASSERT_NE(ast, nullptr);
+  const auto actual = unit_test::Comparator::CollectTree(*ast);
   ASSERT_EQ(*actual, param.expected);
 }
 
 INSTANTIATE_TEST_SUITE_P(
     Driver, ParserTestFixture,
-    Values(DriverValue{"", {}},
-           DriverValue{" \t/* comment */ // comment\n", {}},
+    Values(DriverValue{"", {{typeid(ProgramNode)}}},
+           DriverValue{" \t/* comment */ // comment\n",
+                       {{typeid(ProgramNode)}}},
 
            DriverValue{"value = ?; print value;",
-                       {{typeid(BlockNode)},
-                        {typeid(BlockNode)},
-                        {typeid(AssignmentStmtNode)},
+                       {{typeid(ProgramNode)},
+                        {typeid(AssignmentNode)},
                         {typeid(IdNode), "value"},
                         {typeid(QuestionMarkNode)},
                         {typeid(PrintStmtNode)},
                         {typeid(IdNode), "value"}}},
 
            DriverValue{"print 1 + 2 * 3;",
-                       {{typeid(BlockNode)},
+                       {{typeid(ProgramNode)},
                         {typeid(PrintStmtNode)},
                         {typeid(AddNode)},
                         {typeid(IntNode), 1},
@@ -56,7 +57,7 @@ INSTANTIATE_TEST_SUITE_P(
                         {typeid(IntNode), 2},
                         {typeid(IntNode), 3}}},
            DriverValue{"print (1 + 2) * 3;",
-                       {{typeid(BlockNode)},
+                       {{typeid(ProgramNode)},
                         {typeid(PrintStmtNode)},
                         {typeid(MulNode)},
                         {typeid(ParenExprNode)},
@@ -65,7 +66,7 @@ INSTANTIATE_TEST_SUITE_P(
                         {typeid(IntNode), 2},
                         {typeid(IntNode), 3}}},
            DriverValue{"print 10 - 6 - 2;",
-                       {{typeid(BlockNode)},
+                       {{typeid(ProgramNode)},
                         {typeid(PrintStmtNode)},
                         {typeid(SubNode)},
                         {typeid(SubNode)},
@@ -73,7 +74,7 @@ INSTANTIATE_TEST_SUITE_P(
                         {typeid(IntNode), 6},
                         {typeid(IntNode), 2}}},
            DriverValue{"print 24 / 6 / 2;",
-                       {{typeid(BlockNode)},
+                       {{typeid(ProgramNode)},
                         {typeid(PrintStmtNode)},
                         {typeid(DivNode)},
                         {typeid(DivNode)},
@@ -81,14 +82,14 @@ INSTANTIATE_TEST_SUITE_P(
                         {typeid(IntNode), 6},
                         {typeid(IntNode), 2}}},
            DriverValue{"print -+x;",
-                       {{typeid(BlockNode)},
+                       {{typeid(ProgramNode)},
                         {typeid(PrintStmtNode)},
                         {typeid(UnaryMinusNode)},
                         {typeid(UnaryPlusNode)},
                         {typeid(IdNode), "x"}}},
 
            DriverValue{"print 1 + 2 == 3 != 4;",
-                       {{typeid(BlockNode)},
+                       {{typeid(ProgramNode)},
                         {typeid(PrintStmtNode)},
                         {typeid(NeqNode)},
                         {typeid(EqNode)},
@@ -98,8 +99,7 @@ INSTANTIATE_TEST_SUITE_P(
                         {typeid(IntNode), 3},
                         {typeid(IntNode), 4}}},
            DriverValue{"print a < b; print c >= d;",
-                       {{typeid(BlockNode)},
-                        {typeid(BlockNode)},
+                       {{typeid(ProgramNode)},
                         {typeid(PrintStmtNode)},
                         {typeid(LtNode)},
                         {typeid(IdNode), "a"},
@@ -109,7 +109,7 @@ INSTANTIATE_TEST_SUITE_P(
                         {typeid(IdNode), "c"},
                         {typeid(IdNode), "d"}}},
            DriverValue{"if (x > 0) { while (x <= 2) { print x; } }",
-                       {{typeid(BlockNode)},
+                       {{typeid(ProgramNode)},
                         {typeid(IfStmtNode)},
                         {typeid(ParenExprNode)},
                         {typeid(GtNode)},
@@ -125,9 +125,10 @@ INSTANTIATE_TEST_SUITE_P(
                         {typeid(PrintStmtNode)},
                         {typeid(IdNode), "x"}}},
            DriverValue{"while (0) {}",
-                       {{typeid(BlockNode)},
+                       {{typeid(ProgramNode)},
                         {typeid(WhileStmtNode)},
                         {typeid(ParenExprNode)},
-                        {typeid(IntNode), 0}}}));
+                        {typeid(IntNode), 0},
+                        {typeid(BlockNode)}}}));
 
 }  // namespace
