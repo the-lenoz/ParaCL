@@ -1,0 +1,3 @@
+// AI generated: check sign change at signed integer limits.
+value = ?;
+print -value;
