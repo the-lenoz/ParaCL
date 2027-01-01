@@ -85,4 +85,19 @@ export class Environment {
   ScopeMngr<var_type> variables_;
 };
 
+// RAII wrapper
+export class EnvCallback {
+ public:
+  EnvCallback(Environment& environment)
+    : environment_(environment) {
+
+      environment_.CreateScope();
+  }
+
+  ~EnvCallback() {
+    environment_.LeaveScope();
+  }
+ private:
+  Environment& environment_;
+};
 }  // namespace env

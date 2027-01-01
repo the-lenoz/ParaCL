@@ -1,5 +1,6 @@
 module;
 
+#include <string>
 #include <string_view>
 
 export module interpreter;
@@ -20,8 +21,11 @@ export class InterpreterVisitor : public paracl_parser::Visitor {
   int Eval(const paracl_parser::ASTNode& node);
 
   int GetVarValue(std::string_view var) {
-    auto* var_ptr = environment.FindVar(var);
-    if (!var_ptr) throw exception::InterpError{"Variable is not declared!"};
+    auto* var_ptr = environment_.FindVar(var);
+    if (!var_ptr) {
+      std::string log = "Undeclared Variable " + std::string(var);
+      throw exception::InterpError{log.data()};
+    }
     return *var_ptr;
   }
 
@@ -74,6 +78,6 @@ export class InterpreterVisitor : public paracl_parser::Visitor {
  private:
   int val_ = 0;
 
-  env::Environment environment;
+  env::Environment environment_;
 };
 }  // namespace interpreter
